@@ -1,7 +1,7 @@
 /* math.css — the layer Tailwind does not cover for BC Math Studio production.
    Responsibilities: 1) webfont fallback stacks 2) KaTeX tuning 3) dark theme
    overrides of the Tailwind color utilities 4) the PRINT worksheet (Stitch
-   screen 04: two-column inside a topic, page break per topic, graph-paper
+   screen 04 lineage: 1-column per user, page break per topic, graph-paper
    boxes, serif ink sheet) 5) a11y + motion. Color tokens in light mode live
    in the inline tailwind.config (copied verbatim from the approved mock). */
 
@@ -28,7 +28,9 @@ svg.tri text { font-family: "JetBrains Mono", ui-monospace, monospace; }
 @supports selector(:has(*)) {
   #grade-chips label:not(:has(input:checked)) { background-color: #f5f3f0; color: #43474f; }
   .thm label:has(input:checked) { background: #fff; color: #0e3566; box-shadow: 0 1px 2px rgb(0 0 0 / .10); }
+  #grade-chips label:has(:focus-visible), .thm label:has(:focus-visible) { outline: 2px solid var(--mw-focus, #2b4c7e); outline-offset: 2px; }
 }
+#grade-chips label:focus-within, .thm label:focus-within { outline: 2px solid var(--mw-focus, #2b4c7e); outline-offset: 2px; }
 .thm { border: 1px solid #c3c6d0; border-radius: 9999px; padding: 2px; }
 .thm label { border-radius: 9999px; padding: 3px 10px; font-size: 12px; font-weight: 500; }
 .thm input { position: absolute; opacity: 0; pointer-events: none; }
@@ -37,14 +39,14 @@ svg.tri text { font-family: "JetBrains Mono", ui-monospace, monospace; }
 #tps .topic-btn > span:first-child { min-width: 0; margin-right: 8px; }
 
 /* ===== 4. focus + motion ===== */
-:focus-visible { outline: 2px solid #2b4c7e; outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--mw-focus, #2b4c7e); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
 }
 
 /* ===== 5. DARK (screen only — wrapped so nothing here can reach paper) ===== */
 @media screen and (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) { color-scheme: dark; }
+  html:not([data-theme="light"]) { color-scheme: dark; --mw-focus: #9ebdf7; }
   html:not([data-theme="light"]) body { background-color: #0E141F; color: #E7ECF4; }
   html:not([data-theme="light"]) .bg-surface { background-color: #0E141F; color: #E7ECF4; }
   html:not([data-theme="light"]) .bg-surface\/90 { background-color: rgba(14, 20, 31, .92); }
@@ -67,9 +69,12 @@ svg.tri text { font-family: "JetBrains Mono", ui-monospace, monospace; }
   html:not([data-theme="light"]) .bg-primary-container { background-color: #24324E; }
   html:not([data-theme="light"]) .text-primary { color: #9EBDF7; }
   html:not([data-theme="light"]) .shadow-xl, html:not([data-theme="light"]) .shadow-sm { box-shadow: 0 0 0 1px #233046; }
+  html:not([data-theme="light"]) #grade-chips label:not(:has(input:checked)) { background-color: #182132; color: #a2aec2; }
+  html:not([data-theme="light"]) .thm label:has(input:checked) { background: #202938; color: #e7ecf4; }
+  html:not([data-theme="light"]) .id-attrib p { color: #a5aeb9; }
 }
 @media screen {
-html[data-theme="dark"] { color-scheme: dark; }
+html[data-theme="dark"] { color-scheme: dark; --mw-focus: #9ebdf7; }
 html[data-theme="dark"] body { background-color: #0E141F; color: #E7ECF4; }
 html[data-theme="dark"] .bg-surface { background-color: #0E141F; color: #E7ECF4; }
 html[data-theme="dark"] .bg-surface\/90 { background-color: rgba(14, 20, 31, .92); }
@@ -92,6 +97,9 @@ html[data-theme="dark"] .bg-primary { background-color: #3A67A8; }
 html[data-theme="dark"] .bg-primary-container { background-color: #24324E; }
 html[data-theme="dark"] .text-primary { color: #9EBDF7; }
 html[data-theme="dark"] .shadow-xl, html[data-theme="dark"] .shadow-sm { box-shadow: 0 0 0 1px #233046; }
+html[data-theme="dark"] #grade-chips label:not(:has(input:checked)) { background-color: #182132; color: #a2aec2; }
+html[data-theme="dark"] .thm label:has(input:checked) { background: #202938; color: #e7ecf4; }
+html[data-theme="dark"] .id-attrib p { color: #a5aeb9; }
 }
 
 /* Name/Date band: never on screen (print-only, see §6). !important beats tailwind .flex utility regardless of injection order. */
@@ -106,7 +114,7 @@ html[data-theme="dark"] .shadow-xl, html[data-theme="dark"] .shadow-sm { box-sha
   .no-print { display: none !important; }
 
   /* flatten app chrome around the sheet */
-  main, main .max-w-7xl, main .flex.flex-col.lg\:flex-row, main section.flex-1 { display: block !important; max-width: none !important; width: auto !important; margin: 0 !important; padding: 0 !important; gap: 0 !important; }
+  main, main .max-w-7xl, main .flex.flex-col.lg\:flex-row, main section.flex-1 { display: block !important; max-width: none !important; width: auto !important; margin: 0 !important; padding: 0 !important; gap: 0 !important; background: #fff !important; }
   #sheet { display: block !important; background: #fff !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; background-image: none !important; gap: 6mm !important; }
   #sheet > div { background: none !important; box-shadow: none !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; }
 
@@ -114,13 +122,13 @@ html[data-theme="dark"] .shadow-xl, html[data-theme="dark"] .shadow-sm { box-sha
   #ptitle { font-family: "Liberation Serif", "Times New Roman", serif !important; font-size: 16pt !important; font-weight: 700; margin: 0 0 3mm; color: #111 !important; }
   #sheet-eyebrow { color: #111 !important; letter-spacing: .12em; font-weight: 700; font-size: 9pt !important; }
   #sheet-number { color: #555 !important; font-size: 9pt !important; }
-  .ws-meta { display: flex !important; justify-content: space-between; margin: 0 0 8mm; padding: 3mm 0 0; border-top: .75pt solid #999; color: #111 !important; font-size: 11pt !important; }
+  .ws-meta { display: flex !important; justify-content: space-between; margin: 0 0 8mm; padding: 3mm 0 0; border-top: .75pt solid #999; background: none !important; color: #111 !important; font-size: 11pt !important; }
   body.no-header .ws-meta { display: none !important; }
   .ws-meta span span { color: #444 !important; background: none !important; }
   .fill { display: inline-block; min-width: 46mm; border-bottom: .75pt solid #111; height: 4mm; }
   .fill.sc { min-width: 14mm; }
 
-  /* two-column flow inside a topic; a page per topic */
+  /* 1-column inside a topic (writing space); a page per topic */
   #out { display: block !important; }
   .topic { display: block !important; gap: 0 !important; }
   .topic h2 { break-before: page; break-after: avoid; display: block !important; font-size: 10pt !important; letter-spacing: .1em; font-weight: 700; text-transform: uppercase; color: #111 !important; margin: 0 0 4mm; border-bottom: .75pt solid #111; padding-bottom: 1mm; }
@@ -133,6 +141,7 @@ html[data-theme="dark"] .shadow-xl, html[data-theme="dark"] .shadow-sm { box-sha
 
   /* equation chips print as ink text with a hairline frame */
   .font-math-md, .font-math-sm { font-family: "Liberation Serif", "Times New Roman", serif !important; color: #111 !important; }
+  /* NOTE: [class*=] matches substrings (incl. -lowest variants); safe while no such element lives in #out — extend the :not() list if that changes */
   #out [class*="bg-surface-container-low"]:not(.space):not(.sol), #out [class*="bg-primary-fixed"] { background: none !important; color: #111 !important; border: .5pt solid #999 !important; border-radius: 1mm; }
 
   /* graph-paper working boxes — print only when grid was ON (the one sanctioned exact-print element) */
@@ -156,9 +165,12 @@ html[data-theme="dark"] .shadow-xl, html[data-theme="dark"] .shadow-sm { box-sha
   #sheet > div:last-child span { color: #555 !important; font-size: 9pt !important; }
 }
 
-/* ===== 7. BC visual identity footer band (DESIGN.md v2.1: supporter at bottom, artwork colors only) ===== */
-#idfoot { display: flex; align-items: center; justify-content: center; gap: 16px; background: #ffffff; border-top: 1px solid #e2dfd9; padding: 24px; }
-#bclockup { height: 80px; width: auto; display: block; padding: 16px; box-sizing: content-box; }
+/* ===== 7. BC visual identity footer band (DESIGN.md v2.1: supporter at bottom, artwork colors only)
+   SIZE (user call 2026-12-01): canvas 72px => visible art ~46px. The official SVG ships with ~19%
+   built-in margin which IS the clear space (no extra padding). Ratified deviation from the 78px
+   letter-perfect minimum, matching gov.bc.ca's own footer scale; documented in PLAN.md. ===== */
+#idfoot { display: flex; align-items: center; justify-content: center; gap: 20px; background: #ffffff; border-top: 1px solid #e2dfd9; padding: 20px; }
+#bclockup { height: 72px; width: auto; display: block; }
 .id-attrib p { max-width: 44rem; text-align: center; font: 500 13px/1.55 "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif; color: #575f67; }
 .id-attrib p + p { font-size: 12px; margin-top: 4px; }
 @media screen and (prefers-color-scheme: dark) {
@@ -167,5 +179,5 @@ html[data-theme="dark"] .shadow-xl, html[data-theme="dark"] .shadow-sm { box-sha
 html[data-theme="dark"] #idfoot { background: #141c29; border-top-color: #2c3a52; }
 @media (max-width: 640px) {
   #idfoot { flex-direction: column; }
-  #bclockup { height: 78px; }
+  #bclockup { height: 72px; }
 }
