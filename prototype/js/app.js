@@ -37,29 +37,32 @@ const state = {
   selectedGrades: new Set(), // grade values as strings
 };
 
-const $id = (x) => document.getElementById(x);   // S−1: null-safe bus; each writer guards
-const els = {
-  curriculaChip: $id('curricula-chip'),
-  gradeRails: document.querySelector('grade-rails'),
-  topicMS: document.querySelector('topic-multiselect'),
-  countStepper: document.querySelector('count-stepper'),
-  paperOptions: document.querySelector('paper-options'),
-  paperSize: document.querySelector('paper-size'),
-  paperLabel: $id('paper-label'),
-  badgeDiff: $id('preview-badge-diff'),
-  badgeCount: $id('preview-badge-count'),
-  sheetActions: document.querySelector('sheet-actions'),
-  appBar: document.querySelector('app-bar'),
-  sheetNumber: $id('sheet-number'),
-  ptitle: $id('ptitle'),
-  wsHead: $id('ws-head'),
-  out: $id('out'),
-  diffSeg: $id('difficulty-group'),
-  sheet: $id('sheet'),
-  ptot: $id('ptot'),
-  sheetScore: document.querySelector('#ws-head b'),
-  file: $id('file'),
-};
+const $id = (x) => { const el = document.getElementById(x); if (!el) console.warn('[els] missing id: ' + x); return el; };   // S6: loud-null bus — a missing id is a wiring bug, not a runtime option
+const els = (function () {   // S6: property-getter bus — every lookup resolves LIVE, a deleted id warns then reads null; no stale refs
+  const G = {
+    get badgeDiff() { return $id('preview-badge-diff'); },
+    get badgeCount() { return $id('preview-badge-count'); },
+    get out() { return $id('out'); },
+    get sheet() { return $id('sheet'); },
+    get ptot() { return $id('ptot'); },
+    get ptitle() { return $id('ptitle'); },
+    get wsHead() { return $id('ws-head'); },
+    get sheetNumber() { return $id('sheet-number'); },
+    get sheetScore() { const h = $id('ws-head'); return h ? h.querySelector('b') : null; },
+    get file() { return $id('file'); },
+    get curriculaChip() { return $id('curricula-chip'); },
+    get paperLabel() { return $id('paper-label'); },
+    get countStepper() { return document.querySelector('count-stepper'); },
+    get diffSeg() { return document.querySelector('difficulty-segment'); },
+    get paperOptions() { return document.querySelector('paper-options'); },
+    get paperSize() { return document.querySelector('paper-size'); },
+    get appBar() { return document.querySelector('app-bar'); },
+    get sheetActions() { return document.querySelector('sheet-actions'); },
+    get gradeRails() { return document.querySelector('grade-rails'); },
+    get topicMS() { return document.querySelector('topic-multiselect'); },
+  };
+  return G;
+})();
 
 /* ===== rendering the rail ===== */
 function paintGrades() {   // catalog RESET semantics preserved: reload selects all grades
@@ -235,7 +238,7 @@ function boot() {
   els.ptitle.textContent = t.ptitle;
 
   if (query.get('n') === null) state.count = els.countStepper.value;              // storage-wins (component hydrated itself)
-  els.countStepper.value = state.count;                                  // URL-wins/normalize; never persists
+  else els.countStepper.value = state.count;                             // URL-wins; programmatic set never persists
   if (query.get('d') === null) state.difficulty = els.diffSeg.value;   // storage-wins (component hydrated itself)
   els.diffSeg.value = state.difficulty;                                 // URL-wins / normalize; programmatic set never persists
   state.selectedTopics = new Set(allTopicKeys());
