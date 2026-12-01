@@ -209,6 +209,35 @@ Existing v1/v2 CSS+engine stay live at /math/prototype/index.html untouched unti
 - Bugs caught & fixed during wiring: interpolate arg order; unseeded pool pick; missing `i++` in gen loop (→ 895-question sheet / 139 pages); headless chrome zombie contention + `pkill -f` self-match hazard (use bracketed patterns).
 - Production gates green: boot auto-generates; ?s=123456&n=5 → 14 topics/70 qa/140 marks/0 leaks; seeds reproducible + distinct; a=1 → body.key + 56 sol cards (n=4 run); topics= deep link → 2 sections/6 qa; print PDF 14 letter pages, 1/topic, 2-col inside topics, no rail leak; light+dark screenshots match Stitch.
 
+## 15. 2026-12-01 session log (user nits + EGM closure + identity + commits)
+
+**AA/AAA GATE RESULT (closed 2026-12-01, report /tmp/opencode/aa-aaa-review.md):** verdict was "not yet AA" on 4 structural defects; all fixed + verified live (49e2daa→3fc053b, pushed to origin). Contrast rechecks: variants label 8.42/7.19 ✓, active pill text 13.31/7.49 ✓. Identity band FINAL: 56px canvas (~125px wide art), 101px band, left-aligned signature row — after two "ginormous" rounds; deviation from 78px artwork minimum owner-approved, documented in math.css §7 + commit body.
+**REMAINING = AAA advisory backlog (user's call if wanted):** 1.4.6 token nudges (light attribution 6.49→≥7; white-on-#3A67A8 5.70; dark badges 6.78; active tab 4.54→≥5), 2.5.5 44px targets under (pointer:coarse), rem-based type scale (OS text zoom), ol/li question semantics, Generate-result announcement depth, print body-font specificity note.
+**SPEC RECONCILIATION owed to design-specialist (one batch):** DESIGN.md errata (rev viewBox, D4 ground, band bg naming) + F19/F20 print & dark-column drift + new shipped facts (status region, aria-pressed rows, tbl-wrap, band final size).
+**Note:** commit 3fc053b body has a cosmetic typo ("tbl-xcroll"); left as-is rather than rewrite pushed history.
+
+**2026-12-01 late session:** both review lanes CLOSED (identity: compliant-with-fixes; style: ship-with-fixes). All must-fixes landed + verified (commit after c2901a6). Reviewer follow-ups still open in spec-doc lane: DESIGN.md errata (rev viewBox, D4 ground #171E29→#141c29, band bg naming, stale Colors dark column F20, print §6 mechanism vs flow-footers F19) — batch into one design-specialist reconciliation AFTER AA/AAA gate results (fix spec once, not twice). **AA/AAA gate: RUNNING** (user-requested, see §16). Footer resized per user (72px canvas/~46px visible art, deviation logged + commented in math.css §7).
+
+**PENDING IMMEDIATELY AFTER OPEN REVIEW LANES RETURN:** *(all done 2026-12-01 — bundle shipped; see above)*
+1. **Bundle into ONE math.css patch** (after style-specialist reports; §7 is their audit surface):
+   a. [identity audit HIGH] dark attribution color: add `color:#a5aeb9` for `.id-attrib p` in BOTH theme blocks — verified: fixes 2.64→7.62:1 (AA+AAA).
+   b. [user] footer resize: SVG art bbox is 540×187 in a 645×289 canvas; drop redundant img padding + tighten band padding; target visible art ≈56–64px (gov-footer scale); note deviation vs 78px artwork minimum for design-specialist ratification (v-lockup alternative rejected: needs 134px height).
+   c. any style-lane must-fixes that touch §7/§5/§6.
+2. NEW REVIEW GATE (user-requested): WCAG 2.1 AA/AAA full-page review of the settled surface, incl. flagged sub-AA/AAA borderline: light attribution #575f67 on #ffffff = 6.49 (AA, not AAA), `.gt`/chip small-text pairs, 12px labels. Sequence: after bundle lands.
+3. design-specialist owns two DESIGN.md errata at next spec touch (rev viewBox 644.53×304.98; D4 ground #171E29→#141c29) + spec wording: band bg should name bg-surface-container-lowest, not bg-surface (audit item 4).
+
+User nits implemented & verified:
+- Name/Date band hidden on screen (`.ws-meta{display:none!important}`, print flex restored) — user req 1 ✓
+- Print: 1-column, generous 48mm graph boxes (data-grid keyed, alpha .28), per-topic footer + Sheet #, instruction line — user req 2 ✓
+- Block field removed (markup + CSS) — user req 3 ✓
+- BC visual identity: official "Supported by" artwork (gov zip, 4 SVGs in prototype/assets/), footer band pos/rev by theme, print text-only, limitation copy — user req 4 ✓ (bandview screenshots confirmed both variants)
+
+EGM closure: both goldfish lenses returned; every must-fix/should-fix resolved same day (dark-print pixel parity 246.5=246.5; grid ON/OFF 97.9KB/83.2KB; NaN→5; 139-page bug = missing i++). UX lens reviewed a pre-fix snapshot — P1/P2/P4/S1 were already fixed at report time (verified against live code). S4 kept mock parity (bg-primary-container is literally in mock 02's data-active-classes); documented as spec-vs-artifact contradiction, no change. S5 done. Offline-without-CDN remains a KNOWN GAP (tailwind CDN down = unstyled) — candidate: vendor compiled CSS; needs user decision (contradicts "keep cdn" choice).
+
+Commits on main (unpushed): ebd2b62 docs, 6a8edb3 feat engine, 92358cc feat mocks, 7bb9642 chore legacy, d577576 fix EGM+nits, 4e3bfa8 docs identity spec, c2901a6 feat identity band. PUSH awaiting user go.
+
+Review lanes RUNNING now: style-specialist (ses_dcd77d754ffeCUzbTnklY1Mad1) = cascade/print-isolation/a11y/perf review of math.css current; design-specialist (ses_dcd77b705ffesmnIt9QjxPSElI) = identity compliance goldfish vs official rules + own spec (incl. dark #575f67-on-#141c29 contrast self-check). Next action: triage their findings, fix musts, final gate battery, then user-facing summary.
+
 ## 11. State snapshot — 2026-11-27 ~06:05 (end of night session)
 
 - Files on disk: prototype/{index.html(+Google Fonts links), math.css(v1.1, 312 lines), math.js(tri() now currentColor; node --check OK), curriculum-grade8.js(TeX templates migrated)}; docs/DESIGN.md v2.0.0; references/{PLAN.md, STITCH→stitch/ captures+digest}; nothing committed to git (folder still `??` untracked).
