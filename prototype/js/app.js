@@ -8,6 +8,7 @@ import { esc, TEX } from './helpers.js';
 import { make } from './templates.js';
 import { loadCatalogs, mergedHelpers, resolveTopic, sheetTitles } from './catalog.js';
 import './components/practice-sheet.js';
+import './components/difficulty-segment.js';
 import './components/topic-section.js';
 
 const MIN_Q = 1, MAX_Q = 12;
@@ -47,6 +48,7 @@ const els = {
   ptitle: $id('ptitle'),
   wsHead: $id('ws-head'),
   out: $id('out'),
+  diffSeg: $id('difficulty-group'),
   sheet: $id('sheet'),
   ptot: $id('ptot'),
   sheetScore: document.querySelector('#ws-head b'),
@@ -209,18 +211,12 @@ function initTheme() {
   });
 }
 
-function paintDiff(){document.querySelectorAll('.diff-btn').forEach((x)=>{const active=+x.dataset.diff===state.difficulty;x.setAttribute('aria-pressed',String(active));x.className=`diff-btn py-space-xs px-space-sm rounded-lg font-label-sm text-label-sm transition-colors ${active?'bg-primary text-on-primary':'text-on-surface-variant hover:text-on-surface'}`;});}
-
 /* ===== wiring ===== */
 function bindRail() {
   els.count.addEventListener('input', () => { state.count = +els.count.value; els.countDisplay.textContent = state.count; });
   $id('inc-questions').addEventListener('click', () => { state.count = Math.min(MAX_Q, state.count + 1); els.count.value = state.count; els.countDisplay.textContent = state.count; });
   $id('dec-questions').addEventListener('click', () => { state.count = Math.max(MIN_Q, state.count - 1); els.count.value = state.count; els.countDisplay.textContent = state.count; });
-  document.querySelectorAll('.diff-btn').forEach((b) => b.addEventListener('click', () => {
-    state.difficulty = +b.dataset.diff;
-    paintDiff();
-    syncBadges(null, null);
-  }));
+  els.diffSeg.addEventListener('change', (e) => { state.difficulty = e.detail.value; syncBadges(null, null); });  // deferred regen (AM-1): chrome only
   els.optHeader.addEventListener('change', () => { state.header = els.optHeader.checked; syncChrome(); });
   els.optGrid.addEventListener('change', () => { state.grid = els.optGrid.checked; generate(); });
   els.optAnswers.addEventListener('change', () => { state.answers = els.optAnswers.checked; syncChrome(); generate(); });
@@ -262,6 +258,8 @@ function boot() {
   document.title = t.title;
   els.ptitle.textContent = t.ptitle;
 
+  if (query.get('d') === null) state.difficulty = els.diffSeg.value;   // storage-wins (component hydrated itself)
+  els.diffSeg.value = state.difficulty;                                 // URL-wins / normalize; programmatic set never persists
   state.selectedTopics = new Set(allTopicKeys());
   if (query.get('topics')) {
     state.selectedTopics = new Set(query.get('topics').split(',').map((s) => s.trim()));
@@ -277,7 +275,6 @@ function boot() {
   els.optHeader.checked = state.header;
   syncChrome();
   syncBadges(null, null);
-  paintDiff();
   generate();
 }
 
