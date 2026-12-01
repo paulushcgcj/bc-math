@@ -9,6 +9,8 @@ import { make } from './templates.js';
 import { loadCatalogs, mergedHelpers, resolveTopic, sheetTitles } from './catalog.js';
 import './components/practice-sheet.js';
 import './components/difficulty-segment.js';
+import './components/theme-toggle.js';
+import './components/count-stepper.js';
 import './components/topic-section.js';
 
 const MIN_Q = 1, MAX_Q = 12;
@@ -34,8 +36,7 @@ const els = {
   gradeHint: $id('grade-hint'),
   curriculaChip: $id('curricula-chip'),
   tps: $id('tps'),
-  count: $id('cnt'),
-  countDisplay: $id('question-count-display'),
+  countStepper: document.querySelector('count-stepper'),
   optHeader: $id('opt-header'),
   optGrid: $id('opt-grid'),
   optAnswers: $id('opt-answers'),
@@ -196,26 +197,10 @@ function generate() {
 }
 function syncUrl(){const p=new URLSearchParams();p.set('s',String(state.seed));p.set('n',String(state.count));p.set('d',String(state.difficulty));p.set('a',state.answers?'1':'0');p.set('grid',state.grid?'1':'0');p.set('h',state.header?'1':'0');p.set('topics',[...state.selectedTopics].join(','));history.replaceState(null,'',`${location.pathname}?${p.toString()}`);}
 
-/* ===== theme ===== */
-function applyTheme(value) {
-  if (value === 'light' || value === 'dark') document.documentElement.dataset.theme = value;
-  else delete document.documentElement.dataset.theme;
-  try { localStorage.setItem('mw-theme', value); } catch (_) { /* private mode */ }
-}
-function initTheme() {
-  let stored = 'auto';
-  try { stored = localStorage.getItem('mw-theme') || 'auto'; } catch (_) { /* ignore */ }
-  document.querySelectorAll('input[name=thm]').forEach((r) => {
-    r.checked = r.value === stored;
-    r.addEventListener('change', () => { if (r.checked) applyTheme(r.value); });
-  });
-}
 
 /* ===== wiring ===== */
 function bindRail() {
-  els.count.addEventListener('input', () => { state.count = +els.count.value; els.countDisplay.textContent = state.count; });
-  $id('inc-questions').addEventListener('click', () => { state.count = Math.min(MAX_Q, state.count + 1); els.count.value = state.count; els.countDisplay.textContent = state.count; });
-  $id('dec-questions').addEventListener('click', () => { state.count = Math.max(MIN_Q, state.count - 1); els.count.value = state.count; els.countDisplay.textContent = state.count; });
+  els.countStepper.addEventListener('change', (e) => { state.count = e.detail.value; });  // deferred regen (AM-1)
   els.diffSeg.addEventListener('change', (e) => { state.difficulty = e.detail.value; syncBadges(null, null); });  // deferred regen (AM-1): chrome only
   els.optHeader.addEventListener('change', () => { state.header = els.optHeader.checked; syncChrome(); });
   els.optGrid.addEventListener('change', () => { state.grid = els.optGrid.checked; generate(); });
@@ -258,6 +243,8 @@ function boot() {
   document.title = t.title;
   els.ptitle.textContent = t.ptitle;
 
+  if (query.get('n') === null) state.count = els.countStepper.value;              // storage-wins (component hydrated itself)
+  els.countStepper.value = state.count;                                  // URL-wins/normalize; never persists
   if (query.get('d') === null) state.difficulty = els.diffSeg.value;   // storage-wins (component hydrated itself)
   els.diffSeg.value = state.difficulty;                                 // URL-wins / normalize; programmatic set never persists
   state.selectedTopics = new Set(allTopicKeys());
@@ -267,10 +254,7 @@ function boot() {
 
   renderGradeChips();
   renderTopicList();
-  initTheme();
   bindRail();
-  els.count.value = state.count;
-  els.countDisplay.textContent = state.count;
   els.optGrid.checked = state.grid;
   els.optHeader.checked = state.header;
   syncChrome();

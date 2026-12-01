@@ -41,12 +41,8 @@
           data-key="key">Answer Key</button>
       </nav>
       <div class="flex items-center gap-space-md">
-        <span class="thm hidden sm:flex items-center gap-space-xs bg-surface-container-low rounded-lg p-space-xs"
-          role="radiogroup" aria-label="Color theme">
-          <label class="thm-opt"><input type="radio" name="thm" value="auto">Auto</label>
-          <label class="thm-opt"><input type="radio" name="thm" value="light">Light</label>
-          <label class="thm-opt"><input type="radio" name="thm" value="dark">Dark</label>
-        </span>
+        <theme-toggle class="thm hidden sm:flex items-center gap-space-xs bg-surface-container-low rounded-lg p-space-xs" role="radiogroup"
+          aria-label="Color theme"></theme-toggle>
         <button type="button" id="print-top"
           class="bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low font-label-lg text-label-lg px-space-md py-space-xs rounded-lg flex items-center gap-space-xs transition-colors"><span
             class="material-symbols-outlined text-[18px]">print</span>Print / Export PDF</button>
@@ -98,25 +94,7 @@
               <span class="font-label-lg text-label-lg text-on-surface">Difficulty Level</span>
               <difficulty-segment id="difficulty-group" class="grid grid-cols-3 gap-space-xs bg-surface-container-low p-space-xs rounded-lg" storage-key="mw-difficulty"></difficulty-segment>
             </div>
-            <div class="flex flex-col gap-space-sm">
-              <div class="flex items-center justify-between">
-                <label class="font-label-lg text-label-lg text-on-surface" for="cnt">Questions per topic</label>
-                <div class="flex items-center gap-space-xs bg-surface-container-low rounded-lg px-space-xs py-space-xs">
-                  <button id="dec-questions"
-                    class="w-7 h-7 rounded bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container flex items-center justify-center"
-                    type="button" aria-label="Fewer questions">−</button>
-                  <span id="question-count-display"
-                    class="font-math-md text-math-md text-on-surface w-6 text-center">5</span>
-                  <button id="inc-questions"
-                    class="w-7 h-7 rounded bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container flex items-center justify-center"
-                    type="button" aria-label="More questions">+</button>
-                </div>
-              </div>
-              <input type="range" id="cnt" min="1" max="12" value="5" class="w-full accent-primary"
-                aria-label="Questions per topic">
-              <div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
-                <span>1</span><span>6</span><span>12</span></div>
-            </div>
+            <count-stepper class="flex flex-col gap-space-sm"></count-stepper>
           </section>
 
           <section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
