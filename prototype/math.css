@@ -33,6 +33,10 @@ b,
   font-variant-numeric: tabular-nums;
 }
 
+/* ===== 1b. Web components base display (AM-7/WC-1 conventions (f)) ===== */
+:where(question-block, topic-section, practice-sheet, sheet-toolbar, app-bar, grade-rails, sheet-actions, theme-toggle, count-stepper, difficulty-segment, paper-options, topic-multiselect) { display: block; }
+/* display:contents is forbidden inside #out (pagination semantics) — see plan 03 S0 (f) */
+
 /* ===== 2. KaTeX ===== */
 .katex {
   color: inherit;

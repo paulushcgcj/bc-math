@@ -8,6 +8,7 @@ import { esc, TEX } from './helpers.js';
 import { make } from './templates.js';
 import { loadCatalogs, mergedHelpers, resolveTopic, sheetTitles } from './catalog.js';
 import { topicSectionHtml } from './sheet.js';
+import './components/question-block.js';
 
 const MIN_Q = 1, MAX_Q = 12;
 function clampCount(raw){const n=Number(raw);return Math.min(MAX_Q,Math.max(MIN_Q,raw!==null&&Number.isFinite(n)?Math.round(n):5));}
@@ -26,28 +27,29 @@ const state = {
   selectedGrades: new Set(), // grade values as strings
 };
 
+const $id = (x) => document.getElementById(x);   // S−1: null-safe bus; each writer guards
 const els = {
-  gradeChips: document.getElementById('grade-chips'),
-  gradeHint: document.getElementById('grade-hint'),
-  curriculaChip: document.getElementById('curricula-chip'),
-  tps: document.getElementById('tps'),
-  count: document.getElementById('cnt'),
-  countDisplay: document.getElementById('question-count-display'),
-  optHeader: document.getElementById('opt-header'),
-  optGrid: document.getElementById('opt-grid'),
-  optAnswers: document.getElementById('opt-answers'),
-  badgeDiff: document.getElementById('preview-badge-diff'),
-  badgeCount: document.getElementById('preview-badge-count'),
-  generate: document.getElementById('generate-btn'),
-  print: document.getElementById('print-btn'),
-  printTop: document.getElementById('print-top'),
-  sheetNumber: document.getElementById('sheet-number'),
-  ptitle: document.getElementById('ptitle'),
-  wsHead: document.getElementById('ws-head'),
-  out: document.getElementById('out'),
-  ptot: document.getElementById('ptot'),
+  gradeChips: $id('grade-chips'),
+  gradeHint: $id('grade-hint'),
+  curriculaChip: $id('curricula-chip'),
+  tps: $id('tps'),
+  count: $id('cnt'),
+  countDisplay: $id('question-count-display'),
+  optHeader: $id('opt-header'),
+  optGrid: $id('opt-grid'),
+  optAnswers: $id('opt-answers'),
+  badgeDiff: $id('preview-badge-diff'),
+  badgeCount: $id('preview-badge-count'),
+  generate: $id('generate-btn'),
+  print: $id('print-btn'),
+  printTop: $id('print-top'),
+  sheetNumber: $id('sheet-number'),
+  ptitle: $id('ptitle'),
+  wsHead: $id('ws-head'),
+  out: $id('out'),
+  ptot: $id('ptot'),
   sheetScore: document.querySelector('#ws-head b'),
-  file: document.getElementById('file'),
+  file: $id('file'),
   tabs: [...document.querySelectorAll('.tab-btn')],
 };
 
@@ -153,6 +155,7 @@ function generate() {
   });
   const multi = new Set(keys.map((k) => k.split(':')[0])).size > 1;
   const sections = [];
+  const flatQuestions = [];
   let n = 0, marks = 0;
   for (const key of keys) {
     const info = resolveTopic(key);
@@ -169,12 +172,15 @@ function generate() {
       if (!out || seen.has(out.q)) continue;
       seen.add(out.q);
       i++;
-      questions.push({ text: out.q, marks: out.marks, steps: out.s, answer: out.a, grid: state.grid, keyMode: state.answers });
-      n++; marks += out.marks;
+      n++;
+      questions.push({ n, text: out.q, marks: out.marks, steps: out.s, answer: out.a, grid: state.grid, keyMode: state.answers });
+      marks += out.marks;
     }
-    if (questions.length) sections.push(topicSectionHtml({ topic: info.topic, grade: info.grade, multi, startNumber: n - questions.length + 1, questions, sheetId }));
+    if (questions.length) { flatQuestions.push(...questions); sections.push(topicSectionHtml({ topic: info.topic, grade: info.grade, multi, count: questions.length, sheetId })); }
   }
   els.out.innerHTML = sections.join('') || '<p class="text-on-surface-variant">Pick at least one topic, then press Generate New Sheet.</p>';
+  // WC-1 hydration: property-down, synchronous render (H5 contract — renderMath follows in the same tick)
+  els.out.querySelectorAll('question-block').forEach((el, i) => { if (flatQuestions[i]) el.data = flatQuestions[i]; });
   renderMath(els.out);
   syncBadges(n, marks);
   syncUrl();
@@ -201,8 +207,8 @@ function paintDiff(){document.querySelectorAll('.diff-btn').forEach((x)=>{const 
 /* ===== wiring ===== */
 function bindRail() {
   els.count.addEventListener('input', () => { state.count = +els.count.value; els.countDisplay.textContent = state.count; });
-  document.getElementById('inc-questions').addEventListener('click', () => { state.count = Math.min(MAX_Q, state.count + 1); els.count.value = state.count; els.countDisplay.textContent = state.count; });
-  document.getElementById('dec-questions').addEventListener('click', () => { state.count = Math.max(MIN_Q, state.count - 1); els.count.value = state.count; els.countDisplay.textContent = state.count; });
+  $id('inc-questions').addEventListener('click', () => { state.count = Math.min(MAX_Q, state.count + 1); els.count.value = state.count; els.countDisplay.textContent = state.count; });
+  $id('dec-questions').addEventListener('click', () => { state.count = Math.max(MIN_Q, state.count - 1); els.count.value = state.count; els.countDisplay.textContent = state.count; });
   document.querySelectorAll('.diff-btn').forEach((b) => b.addEventListener('click', () => {
     state.difficulty = +b.dataset.diff;
     paintDiff();
@@ -216,7 +222,7 @@ function bindRail() {
   const doPrint = () => { if (!els.out.children.length) generate(); window.print(); };
   els.print.addEventListener('click', doPrint);
   els.printTop.addEventListener('click', doPrint);
-  document.getElementById('load-data-btn').addEventListener('click', () => els.file.click());
+  $id('load-data-btn').addEventListener('click', () => els.file.click());
   els.file.addEventListener('change', (e) => {
     const f = e.target.files[0];
     if (!f) return;
