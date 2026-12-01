@@ -1,7 +1,7 @@
 ---
 name: mathworks
-version: 2.0.0
-description: "BC Math Sheet Studio — the Stitch 'tactile paper' design system (warm desk canvas, white sheets, ink navy #0E3566, ruled 1px borders, graph-paper working boxes) mapped onto the shipped single-page BC Grade 8 practice-sheet generator. Light + dark screen, always-light serif print; KaTeX stays the math renderer."
+version: 2.1.0
+description: "BC Math Sheet Studio — the Stitch 'tactile paper' design system (warm desk canvas, white sheets, ink navy #0E3566, ruled 1px borders, graph-paper working boxes) mapped onto the shipped single-page BC Grade 8 practice-sheet generator. Light + dark screen, always-light serif print; KaTeX stays the math renderer. v2.1 adds the BC Government Visual Identity layer: the official 'Supported by the Province of BC' lockup lives in a screen footer band (light = pos / dark = rev), print stays text-only, and BCID colours are artwork-documentation tokens only — no existing token values change."
 colors:
   bg-page: "#FBF9F6"
   bg-surface: "#FFFFFF"
@@ -18,6 +18,10 @@ colors:
   on-primary: "#FFFFFF"
   grid-line: "#E2DFD9"
   focus: "#0E3566"
+  bcid-blue: "#234075"
+  bcid-gold: "#E3A82B"
+  bcid-rev-tint: "#7B8CAC"
+  bcid-solid-ink: "#231F20"
 typography:
   body:
     fontFamily: '"IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif'
@@ -73,6 +77,11 @@ components:
     textColor: "{colors.text-primary}"
     rounded: "{rounded.sm}"
     padding: "10px 14px"
+  id-footer-lockup:
+    backgroundColor: "{colors.bg-surface}"
+    textColor: "{colors.text-secondary}"
+    height: "80px"
+    padding: "16px"
 ---
 
 ## Overview
@@ -191,6 +200,94 @@ Paper depth is shadow, not tint. Light: rail card `0 1px 2px rgb(26 29 32 / .05)
 - **Value changes:** every Colors row per table A; `--radius-sm 6→4`, `--radius-md 10→8`; `h1#title` 22px sans → 30px serif; topic h2 color `--text-secondary`→`--primary-ink`; `.qa` boxed→unboxed-on-sheet; `.sol` green family→navy/`--bg-raised` family; body line-height 1.6→1.55; `#ptitle` centered→left + band rule.
 - **New in v2:** webfont `<link>`; desktop grid split (rail/sheet) ≥960px; sheet shadow on `#out`; `--grid-line` token; `.space` graph-paper background + scoped `print-color-adjust: exact`; `@page` margin-box footer; `.pr::before` eyebrow + ANSWER KEY pill; screen chip band on inline `.katex`; `#tps label` chip styling via `:has()`.
 - **Retired:** `--success*`, `--rule-dot` tokens; dotted print baseline; Atkinson Hyperlegible mention; the v1.1 blanket `exact` ban (now scoped, Print §5).
+
+## BC Government Visual Identity
+
+**v2.1 addendum — the identity layer on top of the locked v2 system; nothing above this section changes.** Sources verified live 2026-12-01: B.C. Visual Identity Program → *Design Guidelines* (page updated Nov 30 2026), *Download Marks* (updated Nov 20 2026), *BC Sans*, plus the public third-party PDF *Guidelines for Use of the Supported by BC Mark* (Feb 2024, read via pdftotext). Every asset URL below carries a curl-probe result; unverified items are listed, never assumed.
+
+**Load-bearing official rules (verified):**
+
+- The BC Mark = symbol (sun over mountains & sea) + "British Columbia" wordmark (custom Garamond) + keyline — inseparable; never re-typeset, recoloured, boxed, framed, tilted, shadowed, or set on busy/patterned grounds; scale proportionally only. **Vertical is the officially primary orientation; horizontal is for tight spaces.**
+- Background rule: light ground → positive two-colour version; **dark ground → the reverse version is mandatory**, and the sun must stay the lightest element.
+- Minimum sizes — bare BC Mark web: V > 50 px, H > 25 px tall. **"Supported by" lockup: H ≥ 78 px (web) / ≥ 14 mm (print); V ≥ 134 px (web) / ≥ 22 mm (print).**
+- Protective margin: clear space all around, "do not crowd". For the bare mark it is the "British"→"Columbia" interline distance; for the lockup the PDF states it qualitatively — the 15 %/16 px figure below is our reading of that rule at our rendered size, flagged as interpretation.
+- Palette (official + measured from the real SVGs): **BCID Blue PMS 288C = CMYK 100/80/6/32 = RGB 35/64/117 = #234075**; **BCID Gold PMS 130C = CMYK 0/30/100/0 = RGB 227/168/43 = #E3A82B**; reverse lockup paints white + #FFFFFF + a blue tint measured **#7B8CAC**; solid version is single-ink **#231F20**.
+- Typography (official): Adobe Garamond, Adobe Myriad, **BC Sans** — BC Sans is open-source (OFL), free for anyone; the *marks* are not.
+- Legal: BC Mark is Crown copyright + registered trademark; "using the BC Mark without official consent may result in legal action". Third parties must file the **Application for Third Party Use** before publication. The Main BC Mark artwork sets are **IDIR-restricted ("reserved for use by the Province only")** — the only publicly downloadable mark artwork is the **"Supported by the Province of BC"** suite, whose official placement guidance is explicit: **bottom of materials; "the top is typically reserved for the author"**.
+- Forms standard: printed forms use the **solid black** version (fax/scan/photocopy-safe). Stationery caveat on the same page: *"Desktop printers can't print the BC Mark accurately or professionally"* — desktop output vs official artwork is a real tension; resolved in D3.
+
+### Decisions (constraint reconciliations)
+
+| # | Question | Decision | Why |
+|---|---|---|---|
+| D1 | Header leading position, footer attribution, or both? | **Screen footer band only — never the app header.** | Official placement rule says bottom = supporter, top = author. The author's voice here is the Stitch serif `h1#title`, unchanged; a header mark would fake government authorship — the one look this prototype must not borrow. |
+| D2 | Shift palette to BCID colours, or keep navy? | **Keep `#0E3566` as primary — zero existing token changes. BCID values enter as new, art-only tokens.** | #234075 vs #0E3566 is a ~1 L*-step difference (adjacency ratio 1.20) — close enough to harmonise, far enough that renaming `--primary` would cascade every measured v2 contrast pair for zero brand gain. The mark carries its own colours and must never be retinted to match ours either. |
+| D3 | Print treatment on the worksheet? | **Text-only on paper — no artwork.** | Forms standard wants the solid black mark, but the stationery rule warns desktop printers can't reproduce the mark professionally, and a worksheet is desktop/photocopier output by definition. Print attribution remains the existing `@page` bottom-left line (Print §6), copy unchanged. The solid SVG still ships in the asset set for a user-elected opt-in (rules below). |
+| D4 | Dark-mode logo treatment? | **Reverse lockup on dark `--bg-surface`.** | Official rule mandates `rev` on dark grounds. Verified from the real SVG: background rect is `fill:none` (no white box), fills are #fff + #7B8CAC + #e3a82b (sun stays lightest ✓); tint vs `#171E29` = **4.93:1** ✓ AA graphics, white vs `#171E29` = 16.7:1. No publicly available reverse *bare* mark exists — the Supported-by rev suite is the only verified dark-safe artwork. |
+| D5 | Adopt BC Sans? | **No — Plex / Source Serif / JetBrains Mono stand; BC Sans documented as the future lever.** | BC Sans is required for *official* gov web properties; this is a personal prototype. Swapping now breaks the approved Stitch pairing and re-opens all type metrics for no gain. If a third-party application is ever filed, BC-Sans-for-UI belongs to that pass. Adoption path is legal + verified downloadable (OFL). |
+
+### Colours touched (before/after)
+
+| Token | Before | After | Role |
+|---|---|---|---|
+| *(all existing tokens)* | — | **unchanged** | Navy stays `primary`; dark column, print column, focus — untouched. |
+| `bcid-blue` | — | **#234075** (new) | Lockup artwork only. Measured: 10.19:1 on white, 9.69:1 on warm paper — decorative; never UI text/fill. |
+| `bcid-gold` | — | **#E3A82B** (new) | Artwork only. **2.12:1 on white → banned as text or lone accent anywhere in UI.** In-mark (vs blue) 4.80:1 ✓. |
+| `bcid-rev-tint` | — | **#7B8CAC** (new) | Artwork only — documents the reverse lockup's 60 % blue tint. |
+| `bcid-solid-ink` | — | **#231F20** (new) | Artwork only — the solid/print variant's single ink. 16.30:1 on white. |
+
+**Adjacency rule:** the two navies must never meet as adjacent UI fills (navy button beside a full-width BCID band reads "off-by-one, by accident"). The footer band is flat `--bg-surface`, so the eye reads "app chrome" vs "the mark", not a mismatched pair.
+
+### Placement spec — screen footer (implementation target: `index.html` + `math.css` via the owning specialist)
+
+- **Markup amendment:** the Overview clause *"the only permitted markup additions"* is hereby widened by exactly one item — `<footer id="idfoot" class="no-print">` as the last child of `<body>`, containing `<img id="bclockup">` + `<div class="id-attrib">` with two `<p>`. No other markup, ever, for identity. If markup changes are vetoed, **the mark does not ship** — embedding Crown-copyright artwork as CSS `content:`/inlined paths would be redistribution; an `<img>` reference is the sanctioned delivery shape.
+- **Band:** `background: var(--bg-surface)`; `border-top: 1px solid var(--border)`; centered flex row; `padding: var(--sp-5)` (24px); mark↔text gap `var(--sp-4)`. The band is a full-width page section — *not* a bordered container hugging the mark ("do not place the logos in a box": the hairline must stay ≥ clear-space from the artwork).
+- **Artwork:** `#bclockup { height: 80px; width: auto; display: block }` — meets the 78px web minimum; H viewBox 644.53×289.15 → ≈ 178×80 rendered. Light theme serves `assets/bcid-supported-h-rgb-pos.svg`; dark theme serves `assets/bcid-supported-h-rgb-rev.svg` — swap rides the existing three-block theme mechanism (`:root` / `prefers-color-scheme` / `[data-theme="dark"]`), print reset re-hides via `.no-print`. Below 640px: stack column, height stays ≥ 78px (hard floor — shrink the layout, never the mark).
+- **Clear space:** ≥ 16px on all sides of the artwork (official margin ≈ one wordmark interline ≈ 15 % of lockup height = 12px at 80px, rounded up to the `--sp-4` grid). Nothing — text, rule, button — inside that box.
+- **Never-on grounds:** warm desk canvas `#FBF9F6` (the artwork's built-in `#fff` negative spaces would faintly box), graph-paper strokes, `.space` boxes, photos/patterns. The band deliberately sits on pure white / dark surface so the `#fff` internals vanish.
+- **Alt text:** `alt="Supported by the Province of British Columbia"` (official accessibility guidance: short, describes the mark; tagline doubles as the required fallback text when the full mark cannot render).
+
+### Attribution lines (locked copy)
+
+- Footer line 1 — 13px `--text-secondary`: *"Not an official Government of British Columbia application — personal-use education prototype aligned with the B.C. Mathematics curriculum."*
+- Footer line 2 — 12px `--text-secondary` (keep `#575F67`/`#A5AEB9`; never lighten further): *"Marks ©/™ Province of British Columbia (Crown copyright, registered trademark) — shown for visual consistency in this non-government prototype; official third-party consent would be required for public deployment."*
+- Canonical one-liner for reuse (README/About): *"The BC Mark and 'Supported by the Province of British Columbia' are trademarks of the Province of British Columbia, used here for visual consistency in a non-government prototype; permission would be required for public use."*
+
+### Print treatment (final)
+
+No mark artwork (D3). The v2 `@page` bottom-left footer *"Aligned with the BC Mathematics curriculum"* (Print §6) is the print attribution — unchanged. **User-elected opt-in** (only if explicitly requested later): `bcid-supported-h-solid-pos.svg`, height ≥ 14 mm, as a real `<img>` block after the last topic's `</section>` equivalent (inside `#out` flow), rendered in solid ink `#231F20` on white — never repeated per-page, never in `body.key` header area, no `print-color-adjust` involvement (it is foreground ink, so it survives backgrounds-off — the correct behaviour for the official mark; this is the one identity element permitted on paper).
+
+### Asset manifest (verified download pass — parent executes; create `clients/math/prototype/assets/`)
+
+| Local filename | Source | Probe result (2026-12-01, curl) | Use |
+|---|---|---|---|
+| `bcid-supported-h-rgb-pos.svg` | member `BCID_Supported_H_RGB_pos.svg` (32,723 B) of `supportedby_english.zip` | zip 200 `application-x/force-download`, 8.3 MB; member verified after local extract: transparent bg, fills #234075/#e3a82b/#fff | screen, light |
+| `bcid-supported-h-rgb-rev.svg` | member `BCID_Supported_H_RGB_rev.svg` (32,723 B) of same zip | member verified: transparent bg, #fff/#7b8cac/#e3a82b | screen, dark |
+| `bcid-supported-v-rgb-pos.svg` | member `BCID_Supported_V_RGB_pos.svg` (33,651 B) | member verified: transparent bg, #234075/#e3a82b/#fff | optional — V is the officially *primary* orientation if a taller stacked footer is ever chosen (then height ≥ 134 px) |
+| `bcid-supported-h-solid-pos.svg` | member `BCID_Supported_H_Solid_pos.svg` (32,313 B) | member verified: single ink #231f20 | print-if-elected only (D3) |
+| `govbc-logo-h-rgb.png` | direct URL `https://www2.gov.bc.ca/images/BCID_H_rgb_pos.png` | **200, image/png, 848×327 RGBA** — the live gov.bc.ca header/footer mark (bare BCID horizontal lockup, light grounds only) | optional reference; not needed by the footer spec |
+| `use_of_supportedby_bcmark_feb2024.pdf` → `clients/math/references/bc-identity/` | `https://www2.gov.bc.ca/assets/gov/…/visid-pdfs/use_of_supportedby_bcmark_feb2024.pdf` | 200, application/pdf (read this pass) | the rules above, in source form |
+| `10828_bcid_colouraccessibility_v1.pdf` → same refs dir | `https://www2.gov.bc.ca/assets/gov/…/visid-pdfs/10828_bcid_colouraccessibility_v1.pdf` | 200, application/pdf | reference for future colour/contrast claims |
+| BC Sans woff2 (only if D5 flips) | GitHub raw `bcgov/bc-sans` → `packages/bc-sans/fonts/BCSans-{Regular,Bold,Light}.woff2`; also `bcsansfont_web.zip` on gov.bc.ca; npm `@bcgov/bc-sans` | GitHub raw 200 (209–254 KB ea); zip 200; npm registry 200 | documented adoption path, OFL-legal |
+
+ZIP base URL (one download → extract four members, rename to kebab-case): `https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/services-policies-for-government/policies-procedures-standards/web-content-development-guides/corporate-identity-assets/visid-files/supportedby_english.zip?forcedownload=true`
+
+### Could NOT verify (do not invent around these)
+
+- **Bare BC Mark artwork (any vector or reverse raster):** Main-BC-Mark full sets live on `intranet.gov.bc.ca` (IDIR-only). Public path probes → **404**: `/images/BCID_H_rgb_rev.png`, `/images/BCID_V_rgb_pos.png`, `/images/BCID_V_rgb_rev.png`, `/images/BCID_H_rgb_pos.svg`, `/images/BCID_H_solid_*.{png,svg}`, `/images/BCID_V_solid_pos.png`. Consequence: dark surfaces use the Supported-by **rev lockup** (verified) — there is no verified public dark-safe *bare* mark.
+- **Favicon/app-avatar "tiny alternate BC Mark":** IDIR "available upon request" only → this pass ships **no official mark as favicon/app icon** (app standards reserve it anyway).
+- **Ministry / CleanBC / StrongerBC mark sets:** not needed here; their zip URLs appear public on the Download Marks page but were not probed — out of scope.
+- **Numeric clear-space for the lockup:** qualitative only in the PDF; the 16px spec is flagged above as interpretation of the bare-mark rule at our size.
+
+### Identity-pass Do / Don't (additive to the global Do's and Don'ts)
+
+- ✅ Download only from the verified manifest URLs; extract the 4 SVG members from the zip; rename per manifest; place originals verbatim — never edit the SVG (no path/inlining, no class cleanup, no fill overrides).
+- ✅ `pos` on light `--bg-surface`, `rev` on dark `--bg-surface`; proportional height only (`height` + `width:auto`); clear space ≥ 16px; specified alt text; footer is the mark's only home.
+- ✅ Keep both attribution lines visible on screen; keep print text-only.
+- ❌ Never recolour, re-typeset, outline, filter, shadow, rotate, skew, stretch or crop the artwork; no `border-radius`/`box-shadow`/`filter` on `#bclockup`; never inline it as SVG markup.
+- ❌ Never place the mark in the app header, on `#FBF9F6`, on graph-paper or any busy ground, inside a bordered box, under 78px web / 14mm print, or on the printed worksheet unless the user explicitly elects the solid variant.
+- ❌ Never use `bcid-*` tokens for UI text, fills, borders or focus — they document the artwork palette only; gold is banned from UI entirely (2.1:1).
+- ❌ Never deploy this build publicly (or claim curriculum endorsement) without first filing the province's **Application for Third Party Use** (bcgovlogos@gov.bc.ca) — personal/local use is the sanctioned envelope of this delta.
 
 ## Do's and Don'ts (for the implementing specialist)
 
