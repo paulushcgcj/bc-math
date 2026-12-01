@@ -141,7 +141,7 @@ svg.tri text {
 .thm label {
   border-radius: 9999px;
   padding: 3px 10px;
-  font-size: 12px;
+  font-size: .75rem; /* 12px @ root 16 — 1.4.4: scales with user font setting */
   font-weight: 500;
 }
 
@@ -161,6 +161,52 @@ svg.tri text {
 :focus-visible {
   outline: 2px solid var(--mw-focus, #2b4c7e);
   outline-offset: 2px;
+}
+
+/* ===== 4b. AAA 2.5.5 target size — coarse pointers only. Hit areas reach
+   ≥44×44 CSS px; visual size is held by transparent pseudo-expansion.
+   Stacked rows get real min-height instead: overlapping ::before zones on
+   4px-gap neighbours would make taps ambiguous. ===== */
+@media screen and (pointer: coarse) {
+
+  #dec-questions,
+  #inc-questions,
+  .tab-btn,
+  .thm label,
+  #tps [data-tp],
+  label:has(> input[id^="opt-"]) {
+    position: relative;
+  }
+
+  #dec-questions::before,
+  #inc-questions::before,
+  .tab-btn::before,
+  .thm label::before,
+  #tps [data-tp]::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* full-width option rows: expand vertically only */
+  label:has(> input[id^="opt-"])::before {
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    min-height: 44px;
+  }
+
+  #grade-chips label,
+  #tps .topic-btn {
+    min-height: 44px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -193,7 +239,7 @@ svg.tri text {
   html:not([data-theme="light"]) .text-on-surface { color: #E6E8EB; }
   html:not([data-theme="light"]) .text-on-surface-variant,
   html:not([data-theme="light"]) .text-on-surface-variant\/60,
-  html:not([data-theme="light"]) .text-on-surface-variant\/40 { color: #A3A6AB; }
+  html:not([data-theme="light"]) .text-on-surface-variant\/40 { color: #C2C5CA; }
   html:not([data-theme="light"]) .border-outline-variant { border-color: #3A3D42; }
   html:not([data-theme="light"]) .bg-primary { background-color: #436798; }
   html:not([data-theme="light"]) .bg-primary:hover { background-color: #496FA1; }
@@ -205,12 +251,12 @@ svg.tri text {
   html:not([data-theme="light"]) .accent-primary { accent-color: #436798; }
   html:not([data-theme="light"]) .thm { border-color: #3A3D42; background: #24272A; }
   html:not([data-theme="light"]) .shadow-xl, html:not([data-theme="light"]) .shadow-sm { box-shadow: 0 0 0 1px #2C2F34; }
-  html:not([data-theme="light"]) #grade-chips label:not(:has(input:checked)) { background-color: #24272A; color: #A3A6AB; }
+  html:not([data-theme="light"]) #grade-chips label:not(:has(input:checked)) { background-color: #24272A; color: #C2C5CA; }
   html:not([data-theme="light"]) .thm label:has(input:checked) { background: #232F3E; color: #B0C6E1; box-shadow: inset 0 0 0 1.5px #B0CAE9; }
   html:not([data-theme="light"]) #sheet-eyebrow,
   html:not([data-theme="light"]) #out .topic h2 { color: #D9B27A; }
   html:not([data-theme="light"]) #idfoot { background: #191B1E; border-top-color: #3A3D42; }
-  html:not([data-theme="light"]) .id-attrib p { color: #A3A6AB; }
+  html:not([data-theme="light"]) .id-attrib p { color: #C2C5CA; }
   html:not([data-theme="light"]) #out .space { background-image: linear-gradient(to right, var(--ws-grid, rgba(195, 198, 208, .25)) 1px, transparent 1px), linear-gradient(to bottom, var(--ws-grid, rgba(195, 198, 208, .25)) 1px, transparent 1px); }
 }
 @media screen {
@@ -229,7 +275,7 @@ svg.tri text {
   html[data-theme="dark"] .text-on-surface { color: #E6E8EB; }
   html[data-theme="dark"] .text-on-surface-variant,
   html[data-theme="dark"] .text-on-surface-variant\/60,
-  html[data-theme="dark"] .text-on-surface-variant\/40 { color: #A3A6AB; }
+  html[data-theme="dark"] .text-on-surface-variant\/40 { color: #C2C5CA; }
   html[data-theme="dark"] .border-outline-variant { border-color: #3A3D42; }
   html[data-theme="dark"] .bg-primary { background-color: #436798; }
   html[data-theme="dark"] .bg-primary:hover { background-color: #496FA1; }
@@ -241,12 +287,12 @@ svg.tri text {
   html[data-theme="dark"] .accent-primary { accent-color: #436798; }
   html[data-theme="dark"] .thm { border-color: #3A3D42; background: #24272A; }
   html[data-theme="dark"] .shadow-xl, html[data-theme="dark"] .shadow-sm { box-shadow: 0 0 0 1px #2C2F34; }
-  html[data-theme="dark"] #grade-chips label:not(:has(input:checked)) { background-color: #24272A; color: #A3A6AB; }
+  html[data-theme="dark"] #grade-chips label:not(:has(input:checked)) { background-color: #24272A; color: #C2C5CA; }
   html[data-theme="dark"] .thm label:has(input:checked) { background: #232F3E; color: #B0C6E1; box-shadow: inset 0 0 0 1.5px #B0CAE9; }
   html[data-theme="dark"] #sheet-eyebrow,
   html[data-theme="dark"] #out .topic h2 { color: #D9B27A; }
   html[data-theme="dark"] #idfoot { background: #191B1E; border-top-color: #3A3D42; }
-  html[data-theme="dark"] .id-attrib p { color: #A3A6AB; }
+  html[data-theme="dark"] .id-attrib p { color: #C2C5CA; }
   html[data-theme="dark"] #out .space { background-image: linear-gradient(to right, var(--ws-grid, rgba(195, 198, 208, .25)) 1px, transparent 1px), linear-gradient(to bottom, var(--ws-grid, rgba(195, 198, 208, .25)) 1px, transparent 1px); }
 }
 
@@ -534,8 +580,24 @@ svg.tri text {
 }
 .id-attrib p {
   margin: 0;
-  font: 400 13px/1.55 "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  color: #575f67;
+  font: 400 .8125rem/1.55 "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif; /* 13px @ root 16 */
+  color: #4E555C; /* AAA 1.4.6: 7.56:1 on #fff (was #575f67, 6.49:1 — AA-only) */
 }
-.id-attrib p + p { font-size: 12px; margin-top: 4px; }
-.id-attrib .id-cr { font-size: 12px; margin-bottom: 10px; }
+.id-attrib p + p { font-size: .75rem; margin-top: 4px; }
+.id-attrib .id-cr { font-size: .75rem; margin-bottom: 10px; }
+
+/* ===== 8. AAA 1.4.4 resize — the Play-CDN tailwind.config ships px type
+   tokens (injected at runtime, later in document order). Re-express the
+   body/label/title utilities in rem (root 16px baseline) so text honours
+   browser font scaling. `body` prefix beats the injected (0,1,0) utility
+   without !important; line-height/weight/spacing from the utility survive
+   because only font-size is overridden. Screen-scoped: §6 print pt values
+   (all !important) are untouched. Computed sizes are identical at 100%. ===== */
+@media screen {
+  body .text-body-sm,
+  body .text-label-sm { font-size: .75rem; }   /* 12px */
+  body .text-body-md,
+  body .text-label-lg { font-size: .875rem; }  /* 14px */
+  body .text-body-lg,
+  body .text-title-md { font-size: 1rem; }     /* 16px */
+}
