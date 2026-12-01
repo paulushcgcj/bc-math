@@ -48,7 +48,7 @@ export const pfStr = (n) => Object.entries(pfc(n)).map(([p, e]) => (e > 1 ? pw(p
 
 /* ===== structural ===== */
 export const tbl = (xs, ys) =>
-  `<table class="t"><tr><th>x</th>${xs.map((x) => `<td>${x}</td>`).join('')}</tr><tr><th>y</th>${ys.map((y) => `<td>${y}</td>`).join('')}</tr></table>`;
+  `<div class="tbl-wrap"><table class="t"><tr><th>x</th>${xs.map((x) => `<td>${x}</td>`).join('')}</tr><tr><th>y</th>${ys.map((y) => `<td>${y}</td>`).join('')}</tr></table></div>`;
 export const eq = (m, b) => `y = ${m === 1 ? '' : m}x${b ? (b > 0 ? ` + ${b}` : ` − ${-b}`) : ''}`;
 export const tri = (a, b, c) =>
   `<br><svg class="tri" viewBox="-14 0 170 105" width="170"><polygon points="10,90 120,90 10,20" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 80h10v10" fill="none" stroke="currentColor"/><text x="50" y="102" font-size="11" fill="currentColor">${a}</text><text x="-14" y="55" font-size="11" fill="currentColor">${b}</text><text x="72" y="45" font-size="11" fill="currentColor">${c}</text></svg>`;

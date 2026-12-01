@@ -73,12 +73,13 @@ function renderTopicList() {
     const selected = state.selectedTopics.has(key);
     rows.push({ key, info, selected });
   }
+  const focusKey = document.activeElement?.dataset?.key;
   const tools = `<div class="flex gap-space-xs pb-space-xs">
 <button type="button" data-tp="all" class="font-label-sm text-label-sm text-primary hover:underline">All topics</button>
 <button type="button" data-tp="none" class="font-label-sm text-label-sm text-on-surface-variant hover:underline">None</button></div>`;
   els.tps.innerHTML = tools + (rows.length ? rows.map(({ key, info, selected }) => selected
-    ? `<button type="button" class="topic-btn selected text-left px-space-md py-space-sm rounded-lg bg-primary-fixed text-on-primary-fixed font-label-lg text-label-lg transition-colors flex items-center justify-between" data-key="${esc(key)}"><span class="truncate" title="${esc(info.topic.n)}">${esc(info.topic.n)}</span><span class="material-symbols-outlined text-[18px] shrink-0">check_circle</span></button>`
-    : `<button type="button" class="topic-btn text-left px-space-md py-space-sm rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-body-md text-body-md transition-colors flex items-center justify-between" data-key="${esc(key)}"><span class="truncate" title="${esc(info.topic.n)}">${esc(info.topic.n)}</span><span class="font-label-sm text-label-sm opacity-60 shrink-0 whitespace-nowrap">${info.items.length} variants</span></button>`).join('')
+    ? `<button type="button" aria-pressed="true" class="topic-btn selected text-left px-space-md py-space-sm rounded-lg bg-primary-fixed text-on-primary-fixed font-label-lg text-label-lg transition-colors flex items-center justify-between" data-key="${esc(key)}"><span class="truncate" title="${esc(info.topic.n)}">${esc(info.topic.n)}</span><span aria-hidden="true" class="material-symbols-outlined text-[18px] shrink-0">check_circle</span></button>`
+    : `<button type="button" aria-pressed="false" class="topic-btn text-left px-space-md py-space-sm rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-body-md text-body-md transition-colors flex items-center justify-between" data-key="${esc(key)}"><span class="truncate" title="${esc(info.topic.n)}">${esc(info.topic.n)}</span><span class="font-label-sm text-label-sm shrink-0 whitespace-nowrap">${info.items.length} variants</span></button>`).join('')
     : '<div class="px-space-md py-space-sm rounded-lg bg-surface-container-low text-on-surface-variant font-body-md text-body-md">No topics — load a curriculum file.</div>');
   els.tps.querySelectorAll('.topic-btn').forEach((b) => b.addEventListener('click', () => {
     const k = b.dataset.key;
@@ -93,6 +94,10 @@ function renderTopicList() {
     state.selectedTopics.clear();
     renderTopicList();
   });
+  if (focusKey) {
+    const restored = els.tps.querySelector(`.topic-btn[data-key="${CSS.escape(focusKey)}"]`);
+    if (restored) restored.focus();
+  }
 }
 
 function allTopicKeys() {
@@ -203,7 +208,7 @@ function initTheme() {
   paintLockup();
 }
 
-function paintDiff(){document.querySelectorAll('.diff-btn').forEach((x)=>{const active=+x.dataset.diff===state.difficulty;x.className=`diff-btn py-space-xs px-space-sm rounded-lg font-label-sm text-label-sm transition-colors ${active?'bg-primary text-on-primary':'text-on-surface-variant hover:text-on-surface'}`;});}
+function paintDiff(){document.querySelectorAll('.diff-btn').forEach((x)=>{const active=+x.dataset.diff===state.difficulty;x.setAttribute('aria-pressed',String(active));x.className=`diff-btn py-space-xs px-space-sm rounded-lg font-label-sm text-label-sm transition-colors ${active?'bg-primary text-on-primary':'text-on-surface-variant hover:text-on-surface'}`;});}
 
 /* ===== wiring ===== */
 function bindRail() {
