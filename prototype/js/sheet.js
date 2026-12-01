@@ -4,7 +4,7 @@
 import { esc } from './helpers.js';
 
 const GRID_STYLE =
-  'background-image: linear-gradient(to right, rgba(195,198,208,0.25) 1px, transparent 1px), linear-gradient(to bottom, rgba(195,198,208,0.25) 1px, transparent 1px); background-size: 16px 16px;';
+  'background-image: linear-gradient(to right, var(--ws-grid, rgba(195,198,208,0.25)) 1px, transparent 1px), linear-gradient(to bottom, var(--ws-grid, rgba(195,198,208,0.25)) 1px, transparent 1px); background-size: 16px 16px;';
 
 /** One question block: number + stem + workspace + (key card when in answer mode). */
 function questionHtml({ n, text, marks, steps, answer, grid, keyMode }) {

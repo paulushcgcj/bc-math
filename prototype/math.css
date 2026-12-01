@@ -173,202 +173,81 @@ svg.tri text {
   }
 }
 
-/* ===== 5. DARK (screen only — wrapped so nothing here can reach paper) ===== */
+/* ===== 5. DARK — "Graphite desk" (DESIGN.md v2.3 ratified proposal B):
+   near-neutral cool neutrals (H 250-265, C <= .012), blue ONLY on interactive roles,
+   brass is the single warm note and lives on exactly two eyebrow hooks.
+   Every dark rule exists twice (system + explicit) inside @media screen; nothing reaches paper. ===== */
 @media screen and (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) {
-    color-scheme: dark;
-    --mw-focus: #9ebdf7;
-  }
-
-  html:not([data-theme="light"]) body {
-    background-color: #0E141F;
-    color: #E7ECF4;
-  }
-
-  html:not([data-theme="light"]) .bg-surface {
-    background-color: #0E141F;
-    color: #E7ECF4;
-  }
-
-  html:not([data-theme="light"]) .bg-surface\/90 {
-    background-color: rgba(14, 20, 31, .92);
-  }
-
-  html:not([data-theme="light"]) .bg-surface-container-lowest {
-    background-color: #141C29;
-    color: #E7ECF4;
-  }
-
+  html:not([data-theme="light"]) { color-scheme: dark; --mw-focus: #B0CAE9; --ws-grid: rgba(230, 232, 235, .08); }
+  html:not([data-theme="light"]) body { background-color: #0E0F12; color: #E6E8EB; }
+  html:not([data-theme="light"]) .bg-surface { background-color: #0E0F12; color: #E6E8EB; }
+  html:not([data-theme="light"]) .bg-surface\/90 { background-color: rgba(14, 15, 18, .92); }
+  html:not([data-theme="light"]) .bg-surface-container-lowest,
   html:not([data-theme="light"]) .bg-surface-container-lowest\/85,
-  html:not([data-theme="light"]) .bg-surface-container-lowest\/90 {
-    background-color: rgba(20, 28, 41, .88);
-  }
-
-  html:not([data-theme="light"]) .bg-surface-container-low {
-    background-color: #182132;
-  }
-
+  html:not([data-theme="light"]) .bg-surface-container-lowest\/90 { background-color: #191B1E; color: #E6E8EB; }
+  html:not([data-theme="light"]) .bg-surface-container-low,
   html:not([data-theme="light"]) .bg-surface-container-low\/70,
   html:not([data-theme="light"]) .bg-surface-container-low\/40,
-  html:not([data-theme="light"]) .bg-surface-container-low\/30 {
-    background-color: rgba(24, 33, 50, .75);
-  }
-
-  html:not([data-theme="light"]) .bg-surface-container {
-    background-color: #1C2637;
-  }
-
-  html:not([data-theme="light"]) .bg-primary-fixed {
-    background-color: #24324E;
-  }
-
-  html:not([data-theme="light"]) .text-on-primary-fixed {
-    color: #A9C7FF;
-  }
-
-  html:not([data-theme="light"]) .text-on-surface {
-    color: #E7ECF4;
-  }
-
+  html:not([data-theme="light"]) .bg-surface-container-low\/30 { background-color: #24272A; }
+  html:not([data-theme="light"]) .bg-surface-container { background-color: #303338; }
+  html:not([data-theme="light"]) .text-on-surface { color: #E6E8EB; }
   html:not([data-theme="light"]) .text-on-surface-variant,
   html:not([data-theme="light"]) .text-on-surface-variant\/60,
-  html:not([data-theme="light"]) .text-on-surface-variant\/40 {
-    color: #A2AEC2;
-  }
-
-  html:not([data-theme="light"]) .border-outline-variant {
-    border-color: #2C3A52;
-  }
-
-  html:not([data-theme="light"]) .bg-primary {
-    background-color: #3A67A8;
-  }
-
-  html:not([data-theme="light"]) .bg-primary-container {
-    background-color: #24324E;
-  }
-
-  html:not([data-theme="light"]) .text-primary {
-    color: #9EBDF7;
-  }
-
-  html:not([data-theme="light"]) .shadow-xl,
-  html:not([data-theme="light"]) .shadow-sm {
-    box-shadow: 0 0 0 1px #233046;
-  }
-
-  html:not([data-theme="light"]) #grade-chips label:not(:has(input:checked)) {
-    background-color: #182132;
-    color: #a2aec2;
-  }
-
-  html:not([data-theme="light"]) .thm label:has(input:checked) {
-    background: #24324e;
-    color: #a9c7ff;
-    box-shadow: inset 0 0 0 1.5px #9ebdf7;
-  }
-
+  html:not([data-theme="light"]) .text-on-surface-variant\/40 { color: #A3A6AB; }
+  html:not([data-theme="light"]) .border-outline-variant { border-color: #3A3D42; }
+  html:not([data-theme="light"]) .bg-primary { background-color: #436798; }
+  html:not([data-theme="light"]) .bg-primary:hover { background-color: #496FA1; }
+  html:not([data-theme="light"]) .bg-primary-container { background-color: #496FA1; }
+  html:not([data-theme="light"]) .text-on-primary { color: #F2F3F6; }
+  html:not([data-theme="light"]) .text-primary { color: #A7BFDB; }
+  html:not([data-theme="light"]) .bg-primary-fixed { background-color: #232F3E; }
+  html:not([data-theme="light"]) .text-on-primary-fixed { color: #B0C6E1; }
+  html:not([data-theme="light"]) .accent-primary { accent-color: #436798; }
+  html:not([data-theme="light"]) .thm { border-color: #3A3D42; background: #24272A; }
+  html:not([data-theme="light"]) .shadow-xl, html:not([data-theme="light"]) .shadow-sm { box-shadow: 0 0 0 1px #2C2F34; }
+  html:not([data-theme="light"]) #grade-chips label:not(:has(input:checked)) { background-color: #24272A; color: #A3A6AB; }
+  html:not([data-theme="light"]) .thm label:has(input:checked) { background: #232F3E; color: #B0C6E1; box-shadow: inset 0 0 0 1.5px #B0CAE9; }
+  html:not([data-theme="light"]) #sheet-eyebrow,
+  html:not([data-theme="light"]) #out .topic h2 { color: #D9B27A; }
+  html:not([data-theme="light"]) #idfoot { background: #191B1E; border-top-color: #3A3D42; }
+  html:not([data-theme="light"]) .id-attrib p { color: #A3A6AB; }
+  html:not([data-theme="light"]) #out .space { background-image: linear-gradient(to right, var(--ws-grid, rgba(195, 198, 208, .25)) 1px, transparent 1px), linear-gradient(to bottom, var(--ws-grid, rgba(195, 198, 208, .25)) 1px, transparent 1px); }
 }
-
 @media screen {
-  html[data-theme="dark"] {
-    color-scheme: dark;
-    --mw-focus: #9ebdf7;
-  }
-
-  html[data-theme="dark"] body {
-    background-color: #0E141F;
-    color: #E7ECF4;
-  }
-
-  html[data-theme="dark"] .bg-surface {
-    background-color: #0E141F;
-    color: #E7ECF4;
-  }
-
-  html[data-theme="dark"] .bg-surface\/90 {
-    background-color: rgba(14, 20, 31, .92);
-  }
-
-  html[data-theme="dark"] .bg-surface-container-lowest {
-    background-color: #141C29;
-    color: #E7ECF4;
-  }
-
+  html[data-theme="dark"] { color-scheme: dark; --mw-focus: #B0CAE9; --ws-grid: rgba(230, 232, 235, .08); }
+  html[data-theme="dark"] body { background-color: #0E0F12; color: #E6E8EB; }
+  html[data-theme="dark"] .bg-surface { background-color: #0E0F12; color: #E6E8EB; }
+  html[data-theme="dark"] .bg-surface\/90 { background-color: rgba(14, 15, 18, .92); }
+  html[data-theme="dark"] .bg-surface-container-lowest,
   html[data-theme="dark"] .bg-surface-container-lowest\/85,
-  html[data-theme="dark"] .bg-surface-container-lowest\/90 {
-    background-color: rgba(20, 28, 41, .88);
-  }
-
-  html[data-theme="dark"] .bg-surface-container-low {
-    background-color: #182132;
-  }
-
+  html[data-theme="dark"] .bg-surface-container-lowest\/90 { background-color: #191B1E; color: #E6E8EB; }
+  html[data-theme="dark"] .bg-surface-container-low,
   html[data-theme="dark"] .bg-surface-container-low\/70,
   html[data-theme="dark"] .bg-surface-container-low\/40,
-  html[data-theme="dark"] .bg-surface-container-low\/30 {
-    background-color: rgba(24, 33, 50, .75);
-  }
-
-  html[data-theme="dark"] .bg-surface-container {
-    background-color: #1C2637;
-  }
-
-  html[data-theme="dark"] .bg-primary-fixed {
-    background-color: #24324E;
-  }
-
-  html[data-theme="dark"] .text-on-primary-fixed {
-    color: #A9C7FF;
-  }
-
-  html[data-theme="dark"] .text-on-surface {
-    color: #E7ECF4;
-  }
-
+  html[data-theme="dark"] .bg-surface-container-low\/30 { background-color: #24272A; }
+  html[data-theme="dark"] .bg-surface-container { background-color: #303338; }
+  html[data-theme="dark"] .text-on-surface { color: #E6E8EB; }
   html[data-theme="dark"] .text-on-surface-variant,
   html[data-theme="dark"] .text-on-surface-variant\/60,
-  html[data-theme="dark"] .text-on-surface-variant\/40 {
-    color: #A2AEC2;
-  }
-
-  html[data-theme="dark"] .border-outline-variant {
-    border-color: #2C3A52;
-  }
-
-  html[data-theme="dark"] .bg-primary {
-    background-color: #3A67A8;
-  }
-
-  html[data-theme="dark"] .bg-primary-container {
-    background-color: #24324E;
-  }
-
-  html[data-theme="dark"] .text-primary {
-    color: #9EBDF7;
-  }
-
-  html[data-theme="dark"] .shadow-xl,
-  html[data-theme="dark"] .shadow-sm {
-    box-shadow: 0 0 0 1px #233046;
-  }
-
-  html[data-theme="dark"] #grade-chips label:not(:has(input:checked)) {
-    background-color: #182132;
-    color: #a2aec2;
-  }
-
-  html[data-theme="dark"] .thm label:has(input:checked) {
-    background: #24324e;
-    color: #a9c7ff;
-    box-shadow: inset 0 0 0 1.5px #9ebdf7;
-  }
-
-}
-
-/* Name/Date band: never on screen (print-only, see §6). !important beats tailwind .flex utility regardless of injection order. */
-.ws-meta {
-  display: none !important;
+  html[data-theme="dark"] .text-on-surface-variant\/40 { color: #A3A6AB; }
+  html[data-theme="dark"] .border-outline-variant { border-color: #3A3D42; }
+  html[data-theme="dark"] .bg-primary { background-color: #436798; }
+  html[data-theme="dark"] .bg-primary:hover { background-color: #496FA1; }
+  html[data-theme="dark"] .bg-primary-container { background-color: #496FA1; }
+  html[data-theme="dark"] .text-on-primary { color: #F2F3F6; }
+  html[data-theme="dark"] .text-primary { color: #A7BFDB; }
+  html[data-theme="dark"] .bg-primary-fixed { background-color: #232F3E; }
+  html[data-theme="dark"] .text-on-primary-fixed { color: #B0C6E1; }
+  html[data-theme="dark"] .accent-primary { accent-color: #436798; }
+  html[data-theme="dark"] .thm { border-color: #3A3D42; background: #24272A; }
+  html[data-theme="dark"] .shadow-xl, html[data-theme="dark"] .shadow-sm { box-shadow: 0 0 0 1px #2C2F34; }
+  html[data-theme="dark"] #grade-chips label:not(:has(input:checked)) { background-color: #24272A; color: #A3A6AB; }
+  html[data-theme="dark"] .thm label:has(input:checked) { background: #232F3E; color: #B0C6E1; box-shadow: inset 0 0 0 1.5px #B0CAE9; }
+  html[data-theme="dark"] #sheet-eyebrow,
+  html[data-theme="dark"] #out .topic h2 { color: #D9B27A; }
+  html[data-theme="dark"] #idfoot { background: #191B1E; border-top-color: #3A3D42; }
+  html[data-theme="dark"] .id-attrib p { color: #A3A6AB; }
+  html[data-theme="dark"] #out .space { background-image: linear-gradient(to right, var(--ws-grid, rgba(195, 198, 208, .25)) 1px, transparent 1px), linear-gradient(to bottom, var(--ws-grid, rgba(195, 198, 208, .25)) 1px, transparent 1px); }
 }
 
 /* ===== 6. PRINT worksheet — always light; 1-column, generous writing space ===== */
@@ -641,13 +520,13 @@ svg.tri text {
 }
 
 /* ===== 7. Attribution band — TEXT ONLY.
-   Third-Party Branding matrix (owner, 2026-12-01): this prototype has no author/partner/supporter
-   relationship with the Province -> matrix branch 4: "provincial logos should NOT be included".
-   Artwork archived at references/bc-identity-archive/ (README = re-serve conditions).
-   Band: full-bleed ground + hairline; CONTENT kept on the 7xl column by the padding formula
-   (fixes the >1280px island seam; % resolves vs body, no 50vw scrollbar skew).
-   #141c29 / #2c3a52 mirror §5 dark surface-container-lowest + border tokens — no bespoke hexes.
-   All dark rules @media screen-wrapped so nothing can reach paper. ===== */
+   Third-Party Branding matrix (owner, 2026-12-01): no author/partner/supporter relationship
+   with the Province -> matrix branch 4: "provincial logos should NOT be included".
+   Artwork archived; do not re-serve without a matrix-verified relationship
+   (references/bc-identity-archive/README.md).
+   Band: full-bleed ground + hairline; content kept on the 7xl column by the padding formula
+   (% resolves against body, no 50vw scrollbar skew — fixes the >1280px island seam).
+   Dark values for this band live ONLY in §5 (mirror rule — no duplicate hexes here). ===== */
 #idfoot {
   background: #ffffff;
   border-top: 1px solid #e2dfd9;
@@ -660,12 +539,3 @@ svg.tri text {
 }
 .id-attrib p + p { font-size: 12px; margin-top: 4px; }
 .id-attrib .id-cr { font-size: 12px; margin-bottom: 10px; }
-
-@media screen and (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) #idfoot { background: #141c29; border-top-color: #2c3a52; }
-  html:not([data-theme="light"]) .id-attrib p { color: #a5aeb9; }
-}
-@media screen {
-  html[data-theme="dark"] #idfoot { background: #141c29; border-top-color: #2c3a52; }
-  html[data-theme="dark"] .id-attrib p { color: #a5aeb9; }
-}
