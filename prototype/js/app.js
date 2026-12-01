@@ -7,8 +7,7 @@ import { seedStream, R, P } from './prng.js';
 import { esc, TEX } from './helpers.js';
 import { make } from './templates.js';
 import { loadCatalogs, mergedHelpers, resolveTopic, sheetTitles } from './catalog.js';
-import { topicSectionHtml } from './sheet.js';
-import './components/question-block.js';
+import './components/topic-section.js';
 
 const MIN_Q = 1, MAX_Q = 12;
 function clampCount(raw){const n=Number(raw);return Math.min(MAX_Q,Math.max(MIN_Q,raw!==null&&Number.isFinite(n)?Math.round(n):5));}
@@ -47,6 +46,7 @@ const els = {
   ptitle: $id('ptitle'),
   wsHead: $id('ws-head'),
   out: $id('out'),
+  sheet: $id('sheet'),
   ptot: $id('ptot'),
   sheetScore: document.querySelector('#ws-head b'),
   file: $id('file'),
@@ -155,7 +155,6 @@ function generate() {
   });
   const multi = new Set(keys.map((k) => k.split(':')[0])).size > 1;
   const sections = [];
-  const flatQuestions = [];
   let n = 0, marks = 0;
   for (const key of keys) {
     const info = resolveTopic(key);
@@ -176,11 +175,18 @@ function generate() {
       questions.push({ n, text: out.q, marks: out.marks, steps: out.s, answer: out.a, grid: state.grid, keyMode: state.answers });
       marks += out.marks;
     }
-    if (questions.length) { flatQuestions.push(...questions); sections.push(topicSectionHtml({ topic: info.topic, grade: info.grade, multi, count: questions.length, sheetId })); }
+    if (questions.length) {
+      const el = document.createElement('topic-section');
+      el.className = 'topic flex flex-col gap-space-md';           // D6 host classes
+      el.data = { topic: info.topic, grade: info.grade, multi, questions, sheetId };
+      sections.push(el);
+    }
   }
-  els.out.innerHTML = sections.join('') || '<p class="text-on-surface-variant">Pick at least one topic, then press Generate New Sheet.</p>';
-  // WC-1 hydration: property-down, synchronous render (H5 contract — renderMath follows in the same tick)
-  els.out.querySelectorAll('question-block').forEach((el, i) => { if (flatQuestions[i]) el.data = flatQuestions[i]; });
+  els.out.replaceChildren(...sections);
+  if (els.sheet) els.sheet.dataset.print = state.answers ? 'key' : 'none';  // print-mode claim on the #sheet ancestor (ws-meta is its descendant — question-block.css.js scope)
+  if (!sections.length) els.out.innerHTML = '<p class="text-on-surface-variant">Pick at least one topic, then press Generate New Sheet.</p>';
+  // WC-2: each <topic-section> already hydrated its question-blocks synchronously (H5);
+  // one shared KaTeX pass over the live tree follows in the same tick.
   renderMath(els.out);
   syncBadges(n, marks);
   syncUrl();

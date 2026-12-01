@@ -1,0 +1,313 @@
+/* theme.css — cross-cutting design-system layer: fallback stacks, KaTeX tuning, chip/pill mechanics, focus & motion, coarse-pointer targets, and the DARK utility overrides (§5). Dark overrides target utility classnames used inside MANY components — that reach IS why this layer is global (see plan D1/AM-9). */
+
+/* ===== 1. font fallback stacks (offline degradation) ===== */
+.font-headline-sm,
+.font-headline-md,
+.font-headline-lg,
+#ptitle {
+  font-family: "Source Serif 4", Georgia, "Liberation Serif", "Times New Roman", serif;
+}
+
+.font-body-sm,
+.font-body-md,
+.font-body-lg,
+.font-label-sm,
+.font-label-lg,
+.font-title-md {
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.font-math-sm,
+.font-math-md {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+b,
+#ptot {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== 1b. Web components base display (AM-7/WC-1 conventions (f)) ===== */
+:where(question-block, topic-section, practice-sheet, sheet-toolbar, app-bar, grade-rails, sheet-actions, theme-toggle, count-stepper, difficulty-segment, paper-options, topic-multiselect) { display: block; }
+/* display:contents is forbidden inside #out (pagination semantics) — see plan 03 S0 (f) */
+
+/* ===== 2. KaTeX ===== */
+.katex {
+  color: inherit;
+  font-size: 1.06em;
+}
+
+#out p,
+.sol,
+.solution-steps>div {
+  line-height: 1.7;
+}
+
+#out .katex-display {
+  margin: 4px 0;
+  overflow-x: auto;
+}
+
+.fr {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: middle;
+  text-align: center;
+  margin: 0 3px;
+  line-height: 1.1;
+}
+
+.fr i {
+  font-style: normal;
+  border-bottom: 1.5px solid currentColor;
+  padding: 0 3px;
+}
+
+.fr b {
+  font-weight: 400;
+}
+
+.tbl-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+table.t {
+  border-collapse: collapse;
+  margin: 6px 0;
+}
+
+table.t td,
+table.t th {
+  border: 1px solid currentColor;
+  opacity: .9;
+  padding: 3px 12px;
+  text-align: center;
+}
+
+svg.tri text {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* ===== 3. hidden-but-focusable inputs + chips ===== */
+.sr-check {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+#grade-chips label,
+.thm label {
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+@supports selector(:has(*)) {
+  #grade-chips label:not(:has(input:checked)) {
+    background-color: #f5f3f0;
+    color: #43474f;
+  }
+
+  .thm label:has(input:checked) {
+    background: #d6e3ff;
+    color: #001b3d;
+    box-shadow: inset 0 0 0 1.5px #2b4c7e;
+  }
+
+  #grade-chips label:has(:focus-visible),
+  .thm label:has(:focus-visible) {
+    outline: 2px solid var(--mw-focus, #2b4c7e);
+    outline-offset: 2px;
+  }
+}
+
+#grade-chips label:focus-within,
+.thm label:focus-within {
+  outline: 2px solid var(--mw-focus, #2b4c7e);
+  outline-offset: 2px;
+}
+
+.thm {
+  border: 1px solid #c3c6d0;
+  border-radius: 9999px;
+  padding: 2px;
+}
+
+.thm label {
+  border-radius: 9999px;
+  padding: 3px 10px;
+  font-size: .75rem; /* 12px @ root 16 — 1.4.4: scales with user font setting */
+  font-weight: 500;
+}
+
+.thm input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Topic rows: breathing room between truncated label and variant count */
+#tps .topic-btn>span:first-child {
+  min-width: 0;
+  margin-right: 8px;
+}
+
+/* ===== 4. focus + motion ===== */
+:focus-visible {
+  outline: 2px solid var(--mw-focus, #2b4c7e);
+  outline-offset: 2px;
+}
+
+
+/* ===== 4b. AAA 2.5.5 target size — coarse pointers only. Hit areas reach
+   ≥44×44 CSS px; visual size is held by transparent pseudo-expansion.
+   Stacked rows get real min-height instead: overlapping ::before zones on
+   4px-gap neighbours would make taps ambiguous. ===== */
+@media screen and (pointer: coarse) {
+
+  #dec-questions,
+  #inc-questions,
+  .tab-btn,
+  .thm label,
+  #tps [data-tp],
+  label:has(> input[id^="opt-"]) {
+    position: relative;
+  }
+
+  #dec-questions::before,
+  #inc-questions::before,
+  .tab-btn::before,
+  .thm label::before,
+  #tps [data-tp]::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* full-width option rows: expand vertically only */
+  label:has(> input[id^="opt-"])::before {
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    min-height: 44px;
+  }
+
+  #grade-chips label,
+  #tps .topic-btn {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}
+
+/* ===== 5. DARK — "Graphite desk" (DESIGN.md v2.3 ratified proposal B):
+   near-neutral cool neutrals (H 250-265, C <= .012), blue ONLY on interactive roles,
+   brass is the single warm note and lives on exactly two eyebrow hooks.
+   Every dark rule exists twice (system + explicit) inside @media screen; nothing reaches paper. ===== */
+@media screen and (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) { color-scheme: dark; --mw-focus: #B0CAE9; --ws-grid: rgba(230, 232, 235, .08); }
+  html:not([data-theme="light"]) body { background-color: #0E0F12; color: #E6E8EB; }
+  html:not([data-theme="light"]) .bg-surface { background-color: #0E0F12; color: #E6E8EB; }
+  html:not([data-theme="light"]) .bg-surface\/90 { background-color: rgba(14, 15, 18, .92); }
+  html:not([data-theme="light"]) .bg-surface-container-lowest,
+  html:not([data-theme="light"]) .bg-surface-container-lowest\/85,
+  html:not([data-theme="light"]) .bg-surface-container-lowest\/90 { background-color: #191B1E; color: #E6E8EB; }
+  html:not([data-theme="light"]) .bg-surface-container-low,
+  html:not([data-theme="light"]) .bg-surface-container-low\/70,
+  html:not([data-theme="light"]) .bg-surface-container-low\/40,
+  html:not([data-theme="light"]) .bg-surface-container-low\/30 { background-color: #24272A; }
+  html:not([data-theme="light"]) .bg-surface-container { background-color: #303338; }
+  html:not([data-theme="light"]) .text-on-surface { color: #E6E8EB; }
+  html:not([data-theme="light"]) .text-on-surface-variant,
+  html:not([data-theme="light"]) .text-on-surface-variant\/60,
+  html:not([data-theme="light"]) .text-on-surface-variant\/40 { color: #C2C5CA; }
+  html:not([data-theme="light"]) .border-outline-variant { border-color: #3A3D42; }
+  html:not([data-theme="light"]) .bg-primary { background-color: #436798; }
+  html:not([data-theme="light"]) .bg-primary:hover { background-color: #496FA1; }
+  html:not([data-theme="light"]) .bg-primary-container { background-color: #496FA1; }
+  html:not([data-theme="light"]) .text-on-primary { color: #F2F3F6; }
+  html:not([data-theme="light"]) .text-primary { color: #A7BFDB; }
+  html:not([data-theme="light"]) .bg-primary-fixed { background-color: #232F3E; }
+  html:not([data-theme="light"]) .text-on-primary-fixed { color: #B0C6E1; }
+  html:not([data-theme="light"]) .accent-primary { accent-color: #436798; }
+  html:not([data-theme="light"]) .thm { border-color: #3A3D42; background: #24272A; }
+  html:not([data-theme="light"]) .shadow-xl, html:not([data-theme="light"]) .shadow-sm { box-shadow: 0 0 0 1px #2C2F34; }
+  html:not([data-theme="light"]) #grade-chips label:not(:has(input:checked)) { background-color: #24272A; color: #C2C5CA; }
+  html:not([data-theme="light"]) .thm label:has(input:checked) { background: #232F3E; color: #B0C6E1; box-shadow: inset 0 0 0 1.5px #B0CAE9; }
+  html:not([data-theme="light"]) #sheet-eyebrow,
+  html:not([data-theme="light"]) #out .topic h2 { color: #D9B27A; }
+  html:not([data-theme="light"]) #idfoot { background: #191B1E; border-top-color: #3A3D42; }
+  html:not([data-theme="light"]) .id-attrib p { color: #C2C5CA; }
+  html:not([data-theme="light"]) #out .space { background-image: linear-gradient(to right, var(--ws-grid, rgba(195, 198, 208, .25)) 1px, transparent 1px), linear-gradient(to bottom, var(--ws-grid, rgba(195, 198, 208, .25)) 1px, transparent 1px); }
+}
+@media screen {
+  html[data-theme="dark"] { color-scheme: dark; --mw-focus: #B0CAE9; --ws-grid: rgba(230, 232, 235, .08); }
+  html[data-theme="dark"] body { background-color: #0E0F12; color: #E6E8EB; }
+  html[data-theme="dark"] .bg-surface { background-color: #0E0F12; color: #E6E8EB; }
+  html[data-theme="dark"] .bg-surface\/90 { background-color: rgba(14, 15, 18, .92); }
+  html[data-theme="dark"] .bg-surface-container-lowest,
+  html[data-theme="dark"] .bg-surface-container-lowest\/85,
+  html[data-theme="dark"] .bg-surface-container-lowest\/90 { background-color: #191B1E; color: #E6E8EB; }
+  html[data-theme="dark"] .bg-surface-container-low,
+  html[data-theme="dark"] .bg-surface-container-low\/70,
+  html[data-theme="dark"] .bg-surface-container-low\/40,
+  html[data-theme="dark"] .bg-surface-container-low\/30 { background-color: #24272A; }
+  html[data-theme="dark"] .bg-surface-container { background-color: #303338; }
+  html[data-theme="dark"] .text-on-surface { color: #E6E8EB; }
+  html[data-theme="dark"] .text-on-surface-variant,
+  html[data-theme="dark"] .text-on-surface-variant\/60,
+  html[data-theme="dark"] .text-on-surface-variant\/40 { color: #C2C5CA; }
+  html[data-theme="dark"] .border-outline-variant { border-color: #3A3D42; }
+  html[data-theme="dark"] .bg-primary { background-color: #436798; }
+  html[data-theme="dark"] .bg-primary:hover { background-color: #496FA1; }
+  html[data-theme="dark"] .bg-primary-container { background-color: #496FA1; }
+  html[data-theme="dark"] .text-on-primary { color: #F2F3F6; }
+  html[data-theme="dark"] .text-primary { color: #A7BFDB; }
+  html[data-theme="dark"] .bg-primary-fixed { background-color: #232F3E; }
+  html[data-theme="dark"] .text-on-primary-fixed { color: #B0C6E1; }
+  html[data-theme="dark"] .accent-primary { accent-color: #436798; }
+  html[data-theme="dark"] .thm { border-color: #3A3D42; background: #24272A; }
+  html[data-theme="dark"] .shadow-xl, html[data-theme="dark"] .shadow-sm { box-shadow: 0 0 0 1px #2C2F34; }
+  html[data-theme="dark"] #grade-chips label:not(:has(input:checked)) { background-color: #24272A; color: #C2C5CA; }
+  html[data-theme="dark"] .thm label:has(input:checked) { background: #232F3E; color: #B0C6E1; box-shadow: inset 0 0 0 1.5px #B0CAE9; }
+  html[data-theme="dark"] #sheet-eyebrow,
+  html[data-theme="dark"] #out .topic h2 { color: #D9B27A; }
+  html[data-theme="dark"] #idfoot { background: #191B1E; border-top-color: #3A3D42; }
+  html[data-theme="dark"] .id-attrib p { color: #C2C5CA; }
+  html[data-theme="dark"] #out .space { background-image: linear-gradient(to right, var(--ws-grid, rgba(195, 198, 208, .25)) 1px, transparent 1px), linear-gradient(to bottom, var(--ws-grid, rgba(195, 198, 208, .25)) 1px, transparent 1px); }
+}
+
+/* ===== 8. AAA 1.4.4 resize — tw-config.js ships px type tokens (CDN today; compiled tailwind.css after AM-8 — keep until tokens move to rem)
+   tokens (injected at runtime, later in document order). Re-express the
+   body/label/title utilities in rem (root 16px baseline) so text honours
+   browser font scaling. `body` prefix beats the injected (0,1,0) utility
+   without !important; line-height/weight/spacing from the utility survive
+   because only font-size is overridden. Screen-scoped: §6 print pt values
+   (all !important) are untouched. Computed sizes are identical at 100%. ===== */
+@media screen {
+  body .text-body-sm,
+  body .text-label-sm { font-size: .75rem; }   /* 12px */
+  body .text-body-md,
+  body .text-label-lg { font-size: .875rem; }  /* 14px */
+  body .text-body-lg,
+  body .text-title-md { font-size: 1rem; }     /* 16px */
+}

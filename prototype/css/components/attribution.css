@@ -1,0 +1,22 @@
+/* attribution band — owns its modes (doctrine). Screen-side dark values ride theme.css §5. */
+
+/* ===== 7. Attribution band — TEXT ONLY.
+   Third-Party Branding matrix (owner, 2026-12-01): no author/partner/supporter relationship
+   with the Province -> matrix branch 4: "provincial logos should NOT be included".
+   Artwork archived; do not re-serve without a matrix-verified relationship
+   (references/bc-identity-archive/README.md).
+   Band: full-bleed ground + hairline; content kept on the 7xl column by the padding formula
+   (% resolves against body, no 50vw scrollbar skew — fixes the >1280px island seam).
+   Dark values for this band live ONLY in §5 (mirror rule — no duplicate hexes here). ===== */
+#idfoot {
+  background: #ffffff;
+  border-top: 1px solid #e2dfd9;
+  padding: 20px max(32px, calc(50% - 40rem + 32px));
+}
+.id-attrib p {
+  margin: 0;
+  font: 400 .8125rem/1.55 "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif; /* 13px @ root 16 */
+  color: #4E555C; /* AAA 1.4.6: 7.56:1 on #fff (was #575f67, 6.49:1 — AA-only) */
+}
+.id-attrib p + p { font-size: .75rem; margin-top: 4px; }
+.id-attrib .id-cr { font-size: .75rem; margin-bottom: 10px; }
