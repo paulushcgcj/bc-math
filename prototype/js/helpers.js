@@ -2,7 +2,9 @@
    LaTeX policy: fr/pw/rt emit KaTeX `\( … \)` when KaTeX is loaded and
    plain-HTML fallbacks otherwise, so sheets stay readable offline. */
 'use strict';
-import { R, P, until } from './prng.js';
+import { R, P, until, RNG as RNGSTREAM } from './prng.js';
+/** Template-callable stream (legacy global-RNG contract, e.g. fl sort trick). */
+const RNG = () => RNGSTREAM.f();
 
 /* ===== basics ===== */
 export const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
@@ -103,4 +105,4 @@ export function statsQ() {
 }
 
 /** The namespace data expressions see (before per-file helpers merge). */
-export const BASE_H = { R, P, until, gcd, lcm, N, sg, sum, usd, fr, pw, rt, fm, mix, pf, pfc, pfStr, tbl, eq, tri, fracQ, statsQ };
+export const BASE_H = { R, P, RNG, until, gcd, lcm, N, sg, sum, usd, fr, pw, rt, fm, mix, pf, pfc, pfStr, tbl, eq, tri, fracQ, statsQ };
