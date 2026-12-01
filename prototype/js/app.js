@@ -12,6 +12,7 @@ import './components/difficulty-segment.js';
 import './components/theme-toggle.js';
 import './components/count-stepper.js';
 import './components/app-bar.js';
+import './components/paper-size.js';
 import './components/paper-options.js';
 import './components/sheet-actions.js';
 import './components/topic-section.js';
@@ -27,6 +28,7 @@ const state = {
   count: clampCount(query.get('n')),
   answers: query.get('a') === '1',
   grid: query.get('grid') !== '0',
+  paper: query.get('p') === 'a4' ? 'a4' : 'letter',   // refined in boot (storage ladder)
   header: query.get('h') !== '0',
   seed: Number.isFinite(+query.get('s')) && query.get('s') !== null ? +query.get('s') : (Date.now() % 1000000),
   selectedTopics: new Set(), // "grade:id" keys
@@ -41,6 +43,8 @@ const els = {
   tps: $id('tps'),
   countStepper: document.querySelector('count-stepper'),
   paperOptions: document.querySelector('paper-options'),
+  paperSize: document.querySelector('paper-size'),
+  paperLabel: $id('paper-label'),
   badgeDiff: $id('preview-badge-diff'),
   badgeCount: $id('preview-badge-count'),
   sheetActions: document.querySelector('sheet-actions'),
@@ -115,6 +119,9 @@ function computeSheetId() {
   return `BC-${grades}-${String(state.seed % 1000).padStart(3, '0')}`;
 }
 
+const PAPER_LABEL = { letter: '• US Letter (8.5" × 11")', a4: '• A4 (210 × 297 mm)' };
+function syncPaper() { if (els.paperLabel) els.paperLabel.textContent = PAPER_LABEL[state.paper] || PAPER_LABEL.letter; }
+
 function syncBadges(totalQuestions, totalMarks) {
   els.badgeDiff.textContent = DIFF_LABEL[state.difficulty] || 'Mixed';
   els.badgeCount.textContent = totalQuestions == null ? '— questions' : `${totalQuestions} question${totalQuestions === 1 ? '' : 's'} · ${totalMarks} marks`;
@@ -187,7 +194,7 @@ function generate() {
   syncBadges(n, marks);
   syncUrl();
 }
-function syncUrl(){const p=new URLSearchParams();p.set('s',String(state.seed));p.set('n',String(state.count));p.set('d',String(state.difficulty));p.set('a',state.answers?'1':'0');p.set('grid',state.grid?'1':'0');p.set('h',state.header?'1':'0');p.set('topics',[...state.selectedTopics].join(','));history.replaceState(null,'',`${location.pathname}?${p.toString()}`);}
+function syncUrl(){const p=new URLSearchParams();p.set('s',String(state.seed));p.set('n',String(state.count));p.set('d',String(state.difficulty));p.set('a',state.answers?'1':'0');p.set('grid',state.grid?'1':'0');p.set('h',state.header?'1':'0');p.set('p',String(state.paper));p.set('topics',[...state.selectedTopics].join(','));history.replaceState(null,'',`${location.pathname}?${p.toString()}`);}
 
 
 /* ===== wiring ===== */
@@ -203,6 +210,7 @@ function bindRail() {
     else if (answersChanged) { syncChrome(); generate(); }
     else syncChrome();
   });
+  els.paperSize.addEventListener('paper-change', (e) => { state.paper = e.detail.value; syncPaper(); syncUrl(); });  // repagination is print-native: no regen needed
   els.appBar.addEventListener('mode-change', (e) => { state.answers = e.detail.mode === 'key'; syncChrome(); generate(); });  // tab switch regenerates (AM-1)
   els.sheetActions.addEventListener('generate-request', () => { state.seed = Date.now() % 1000000; generate(); });
   const doPrint = () => { if (!els.out.children.length) generate(); window.print(); };
@@ -253,6 +261,9 @@ function boot() {
   renderGradeChips();
   renderTopicList();
   bindRail();
+  if (query.get('p') === null) state.paper = els.paperSize.value;   // storage ladder
+  els.paperSize.value = state.paper;                                          // URL wins; never persists
+  syncPaper();
   els.paperOptions.values = { header: state.header, grid: state.grid, answers: state.answers };
   syncChrome();
   syncBadges(null, null);

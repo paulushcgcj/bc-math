@@ -14,6 +14,7 @@ export class PaperOptions extends HTMLElement {
   connectedCallback() {
     if (!this.childElementCount) this.innerHTML = `<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
             <span class="font-label-lg text-label-lg text-on-surface">Paper Options</span>
+<div class="flex flex-col gap-space-xs"><span class="font-body-md text-body-md text-on-surface">Paper Size</span><paper-size storage-key="mw-paper"></paper-size></div>
             <label class="flex items-center justify-between gap-space-md py-space-xs cursor-pointer"><span
                 class="font-body-md text-body-md text-on-surface">Show Name / Date Header</span><input type="checkbox"
                 id="opt-header" class="w-4 h-4 accent-primary" checked></label>
