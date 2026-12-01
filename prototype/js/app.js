@@ -10,13 +10,14 @@ import { loadCatalogs, mergedHelpers, resolveTopic, sheetTitles } from './catalo
 import { topicSectionHtml } from './sheet.js';
 
 const MIN_Q = 1, MAX_Q = 12;
+function clampCount(raw){const n=Number(raw);return Math.min(MAX_Q,Math.max(MIN_Q,raw!==null&&Number.isFinite(n)?Math.round(n):5));}
 const DIFF_LABEL = { 1: 'Standard', 3: 'Challenge', 0: 'Mixed' };
 
 const query = new URLSearchParams(location.search);
 
 const state = {
   difficulty: +(query.get('d') ?? 0),
-  count: Math.min(MAX_Q, Math.max(MIN_Q, +(query.get('n') || 5))),
+  count: clampCount(query.get('n')),
   answers: query.get('a') === '1',
   grid: query.get('grid') !== '0',
   header: query.get('h') !== '0',
@@ -55,7 +56,7 @@ function renderGradeChips() {
   const catalogs = loadCatalogs();
   state.selectedGrades = new Set(catalogs.map((c) => String(c.grade)));
   els.gradeChips.innerHTML = catalogs.map((c) =>
-    `<label class="grade-chip flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-primary-fixed text-on-primary-fixed font-label-lg text-label-lg cursor-pointer"><input type="checkbox" name="grd" value="${c.grade}" checked class="sr-check">${esc('Grade ' + c.grade)}</label>`).join('');
+    `<label class="grade-chip flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-primary-fixed text-on-primary-fixed font-label-lg text-label-lg cursor-pointer"><input type="checkbox" name="grd" value="${esc(String(c.grade))}" checked class="sr-check">${esc('Grade ' + c.grade)}</label>`).join('');
   els.gradeHint.textContent = `${catalogs.length} loaded`;
   els.curriculaChip.textContent = catalogs.length > 1 ? 'Mixed Grades' : 'BC Curricula';
   els.gradeChips.querySelectorAll('input').forEach((i) => i.addEventListener('change', () => {
@@ -76,8 +77,8 @@ function renderTopicList() {
 <button type="button" data-tp="all" class="font-label-sm text-label-sm text-primary hover:underline">All topics</button>
 <button type="button" data-tp="none" class="font-label-sm text-label-sm text-on-surface-variant hover:underline">None</button></div>`;
   els.tps.innerHTML = tools + (rows.length ? rows.map(({ key, info, selected }) => selected
-    ? `<button type="button" class="topic-btn selected text-left px-space-md py-space-sm rounded-lg bg-primary-fixed text-on-primary-fixed font-label-lg text-label-lg transition-colors flex items-center justify-between" data-key="${key}"><span class="truncate">${esc(info.topic.n)}</span><span class="material-symbols-outlined text-[18px] shrink-0">check_circle</span></button>`
-    : `<button type="button" class="topic-btn text-left px-space-md py-space-sm rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-body-md text-body-md transition-colors flex items-center justify-between" data-key="${key}"><span class="truncate">${esc(info.topic.n)}</span><span class="font-label-sm text-label-sm opacity-60">${info.items.length} kinds</span></button>`).join('')
+    ? `<button type="button" class="topic-btn selected text-left px-space-md py-space-sm rounded-lg bg-primary-fixed text-on-primary-fixed font-label-lg text-label-lg transition-colors flex items-center justify-between" data-key="${esc(key)}"><span class="truncate" title="${esc(info.topic.n)}">${esc(info.topic.n)}</span><span class="material-symbols-outlined text-[18px] shrink-0">check_circle</span></button>`
+    : `<button type="button" class="topic-btn text-left px-space-md py-space-sm rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-body-md text-body-md transition-colors flex items-center justify-between" data-key="${esc(key)}"><span class="truncate" title="${esc(info.topic.n)}">${esc(info.topic.n)}</span><span class="font-label-sm text-label-sm opacity-60 shrink-0 whitespace-nowrap">${info.items.length} variants</span></button>`).join('')
     : '<div class="px-space-md py-space-sm rounded-lg bg-surface-container-low text-on-surface-variant font-body-md text-body-md">No topics — load a curriculum file.</div>');
   els.tps.querySelectorAll('.topic-btn').forEach((b) => b.addEventListener('click', () => {
     const k = b.dataset.key;
@@ -99,17 +100,21 @@ function allTopicKeys() {
 }
 
 /* ===== badges / chrome ===== */
+function computeSheetId() {
+  const grades = [...state.selectedGrades].sort((a, b) => a - b).join('-') || '0';
+  return `BC-${grades}-${String(state.seed % 1000).padStart(3, '0')}`;
+}
+
 function syncBadges(totalQuestions, totalMarks) {
   els.badgeDiff.textContent = DIFF_LABEL[state.difficulty] || 'Mixed';
   els.badgeCount.textContent = totalQuestions == null ? '— questions' : `${totalQuestions} question${totalQuestions === 1 ? '' : 's'} · ${totalMarks} marks`;
   els.ptot.textContent = totalMarks ?? 0;
   if (els.sheetScore) els.sheetScore.textContent = totalMarks ?? 0;
-  const grades = [...state.selectedGrades].sort((a, b) => a - b).join('');
-  els.sheetNumber.textContent = `Sheet #BC-${grades}${String(state.seed % 1000).padStart(3, '0')}`;
+  els.sheetNumber.textContent = `Sheet #${computeSheetId()}`;
 }
 
 function syncChrome() {
-  els.wsHead.style.display = state.header ? '' : 'none';
+  document.body.classList.toggle('no-header', !state.header);
   document.body.classList.toggle('key', state.answers);
   els.optAnswers.checked = state.answers;
   els.tabs.forEach((t) => {
@@ -135,10 +140,11 @@ function renderMath(el) {
 
 function generate() {
   seedStream(state.seed);
+  const sheetId = computeSheetId();
   const H = mergedHelpers();
-  const keys = [...state.selectedTopics].filter((k) => {
+  const keys = allTopicKeys().filter((k) => {
     const info = resolveTopic(k);
-    return info && state.selectedGrades.has(String(info.grade));
+    return info && state.selectedGrades.has(String(info.grade)) && state.selectedTopics.has(k);
   });
   const multi = new Set(keys.map((k) => k.split(':')[0])).size > 1;
   const sections = [];
@@ -152,6 +158,7 @@ function generate() {
       const d = state.difficulty || R(1, 3); // Mixed rolls per question
       let pool = info.items.filter((it) => (it.lv || 1) <= d && d <= (it.mx || 3));
       if (!pool.length) pool = info.items;
+      if (!pool.length) break;
       const item = P(pool);
       const out = make(item, d, H);
       if (!out || seen.has(out.q)) continue;
@@ -160,12 +167,14 @@ function generate() {
       questions.push({ text: out.q, marks: out.marks, steps: out.s, answer: out.a, grid: state.grid, keyMode: state.answers });
       n++; marks += out.marks;
     }
-    if (questions.length) sections.push(topicSectionHtml({ topic: info.topic, grade: info.grade, multi, startNumber: n - questions.length + 1, questions }));
+    if (questions.length) sections.push(topicSectionHtml({ topic: info.topic, grade: info.grade, multi, startNumber: n - questions.length + 1, questions, sheetId }));
   }
   els.out.innerHTML = sections.join('') || '<p class="text-on-surface-variant">Pick at least one topic, then press Generate New Sheet.</p>';
   renderMath(els.out);
   syncBadges(n, marks);
+  syncUrl();
 }
+function syncUrl(){const p=new URLSearchParams();p.set('s',String(state.seed));p.set('n',String(state.count));p.set('d',String(state.difficulty));p.set('a',state.answers?'1':'0');p.set('grid',state.grid?'1':'0');p.set('h',state.header?'1':'0');p.set('topics',[...state.selectedTopics].join(','));history.replaceState(null,'',`${location.pathname}?${p.toString()}`);}
 
 /* ===== theme ===== */
 function applyTheme(value) {
@@ -182,6 +191,8 @@ function initTheme() {
   });
 }
 
+function paintDiff(){document.querySelectorAll('.diff-btn').forEach((x)=>{const active=+x.dataset.diff===state.difficulty;x.className=`diff-btn py-space-xs px-space-sm rounded-lg font-label-sm text-label-sm transition-colors ${active?'bg-primary text-on-primary':'text-on-surface-variant hover:text-on-surface'}`;});}
+
 /* ===== wiring ===== */
 function bindRail() {
   els.count.addEventListener('input', () => { state.count = +els.count.value; els.countDisplay.textContent = state.count; });
@@ -189,10 +200,7 @@ function bindRail() {
   document.getElementById('dec-questions').addEventListener('click', () => { state.count = Math.max(MIN_Q, state.count - 1); els.count.value = state.count; els.countDisplay.textContent = state.count; });
   document.querySelectorAll('.diff-btn').forEach((b) => b.addEventListener('click', () => {
     state.difficulty = +b.dataset.diff;
-    document.querySelectorAll('.diff-btn').forEach((x) => {
-      const active = x === b;
-      x.className = `diff-btn py-space-xs px-space-sm rounded-lg font-label-sm text-label-sm transition-colors ${active ? 'bg-primary text-on-primary' : 'text-on-surface-variant hover:text-on-surface'}`;
-    });
+    paintDiff();
     syncBadges(null, null);
   }));
   els.optHeader.addEventListener('change', () => { state.header = els.optHeader.checked; syncChrome(); });
@@ -251,6 +259,7 @@ function boot() {
   els.optHeader.checked = state.header;
   syncChrome();
   syncBadges(null, null);
+  paintDiff();
   generate();
 }
 

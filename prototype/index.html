@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BC Math Studio — Practice Sheet Generator</title>
-<script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"background":"#fbf9f6","on-secondary-fixed":"#151c23","on-surface-variant":"#43474f","on-tertiary-container":"#e7b369","primary-fixed":"#d6e3ff","primary-container":"#2b4c7e","surface-container-highest":"#e4e2df","on-surface":"#1b1c1a","inverse-surface":"#30312f","tertiary-fixed-dim":"#f3bd72","surface-tint":"#3f5f92","primary":"#0e3566","surface-container-low":"#f5f3f0","surface-variant":"#e4e2df","on-tertiary-fixed-variant":"#624000","surface-bright":"#fbf9f6","on-primary":"#ffffff","on-secondary-container":"#5d656d","on-secondary":"#ffffff","on-tertiary":"#ffffff","outline-variant":"#c3c6d0","on-primary-container":"#9ebdf7","secondary-fixed":"#dbe3ed","secondary-container":"#dbe3ed","inverse-on-surface":"#f2f0ed","tertiary-container":"#694400","surface-dim":"#dbdad7","surface-container":"#efeeeb","on-primary-fixed":"#001b3d","outline":"#747780","inverse-primary":"#a9c7ff","error":"#ba1a1a","secondary-fixed-dim":"#bfc7d0","on-error-container":"#93000a","on-secondary-fixed-variant":"#40484f","on-error":"#ffffff","surface-container-lowest":"#ffffff","surface":"#fbf9f6","on-background":"#1b1c1a","primary-fixed-dim":"#a9c7ff","on-tertiary-fixed":"#291800","surface-container-high":"#eae8e5","tertiary":"#4b2f00","tertiary-fixed":"#ffddb3","on-primary-fixed-variant":"#254778","error-container":"#ffdad6","secondary":"#575f67"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"gutter":"1.5rem","space-xl":"2.5rem","space-md":"1rem","space-xs":"0.25rem","space-lg":"1.5rem","margin":"2rem","space-sm":"0.5rem"},"fontFamily":{"headline-lg":["\"Source Serif 4\""],"label-sm":["IBM Plex Sans"],"title-md":["IBM Plex Sans"],"body-sm":["IBM Plex Sans"],"body-lg":["IBM Plex Sans"],"headline-md":["\"Source Serif 4\""],"label-lg":["IBM Plex Sans"],"headline-sm":["\"Source Serif 4\""],"math-md":["JetBrains Mono"],"body-md":["IBM Plex Sans"],"math-sm":["JetBrains Mono"],"headline-lg-mobile":["\"Source Serif 4\""]},"fontSize":{"headline-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"600"}],"label-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"500"}],"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"500"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"math-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"math-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"headline-lg-mobile":["28px",{"lineHeight":"34px","letterSpacing":"-0.015em","fontWeight":"600"}]}}}};</script>
+<script src="https://cdn.tailwindcss.com"></script><script src="js/tw-config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
 <script>(()=>{let t;try{t=localStorage.getItem('mw-theme')}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.theme=t})()</script>
 <link rel="stylesheet" href="math.css">
 </head>
-<body data-app="real" class="bg-surface font-body-md text-body-md text-on-surface">
+<body class="bg-surface font-body-md text-body-md text-on-surface">
 
 <!-- ===== App bar ===== -->
 <header class="no-print fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl border-b border-outline-variant">
@@ -121,7 +121,7 @@
 </div>
 
 <div id="sheet" class="relative bg-surface-container-lowest rounded-lg shadow-xl p-space-lg sm:p-space-xl flex flex-col gap-space-lg transition-all">
-<div class="flex flex-col gap-space-md bg-surface-container-lowest/90 p-space-sm rounded-lg no-print-when-off">
+<div class="flex flex-col gap-space-md bg-surface-container-lowest/90 p-space-sm rounded-lg">
 <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-space-xs">
 <div>
 <span id="sheet-eyebrow" class="font-label-sm text-label-sm text-primary uppercase tracking-wider">BC Mathematics • Practice Sheet</span>
@@ -129,8 +129,9 @@
 </div>
 <span id="sheet-number" class="font-math-sm text-math-sm text-on-surface-variant shrink-0">Sheet #BC-8000</span>
 </div>
-<p class="ws-meta flex flex-wrap gap-space-lg items-baseline justify-between bg-surface-container-low/70 px-space-md py-space-sm rounded" id="ws-head"><span class="flex items-baseline gap-space-sm"><span class="font-label-sm text-label-sm text-on-surface-variant">Name:</span><span class="fill"></span></span><span class="flex items-baseline gap-space-sm"><span class="font-label-sm text-label-sm text-on-surface-variant">Date:</span><span class="fill"></span></span><span class="flex items-baseline gap-space-sm"><span class="font-label-sm text-label-sm text-on-surface-variant">Block:</span><span class="fill blk"></span></span><span class="flex items-baseline gap-space-sm"><span class="font-label-sm text-label-sm text-on-surface-variant">Score:</span><span class="fill sc"></span>&nbsp;/&nbsp;<b class="font-math-sm text-math-sm">0</b></span></p>
+<p class="ws-meta flex flex-wrap gap-space-lg items-baseline justify-between bg-surface-container-low/70 px-space-md py-space-sm rounded" id="ws-head"><span class="flex items-baseline gap-space-sm"><span class="font-label-sm text-label-sm text-on-surface-variant">Name:</span><span class="fill"></span></span><span class="flex items-baseline gap-space-sm"><span class="font-label-sm text-label-sm text-on-surface-variant">Date:</span><span class="fill"></span></span><span class="flex items-baseline gap-space-sm"><span class="font-label-sm text-label-sm text-on-surface-variant">Score:</span><span class="fill sc"></span>&nbsp;/&nbsp;<b class="font-math-sm text-math-sm">0</b></span></p>
 </div>
+<p class="sheet-instructions font-body-sm text-body-sm text-on-surface-variant">Show all steps clearly in the workspace provided. Exact answers are preferred over rounded decimals.</p>
 <div id="out" class="relative z-10 flex flex-col gap-space-lg"></div>
 <div class="flex items-center justify-between pt-space-md border-t border-outline-variant">
 <span class="font-body-sm text-body-sm text-on-surface-variant">Aligned with the British Columbia Mathematics Curriculum</span>

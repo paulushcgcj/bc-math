@@ -8,9 +8,12 @@ const GRID_STYLE =
 
 /** One question block: number + stem + workspace + (key card when in answer mode). */
 function questionHtml({ n, text, marks, steps, answer, grid, keyMode }) {
-  const box = grid
-    ? `<div class="space workspace-box ml-8 h-24 rounded bg-surface-container-low/40" style="${GRID_STYLE}"></div>`
-    : `<div class="space workspace-box ml-8 h-24 rounded border border-outline-variant/60"></div>`;
+  // Answer-key view replaces the writing space with the worked solution: no empty box.
+  const box = keyMode
+    ? ''
+    : (grid
+      ? `<div class="space workspace-box ml-8 h-24 rounded bg-surface-container-low/40" data-grid="1" style="${GRID_STYLE}"></div>`
+      : `<div class="space workspace-box ml-8 h-24 rounded border border-outline-variant/60" data-grid="0"></div>`);
   const marksBadge = `<span class="marks font-label-sm text-label-sm text-on-surface-variant shrink-0">[${marks} mark${marks > 1 ? 's' : ''}]</span>`;
   const sol = keyMode
     ? `<div class="sol flex flex-col gap-space-sm bg-surface-container-low/30 rounded-xl p-space-md ml-8">
@@ -32,7 +35,7 @@ ${sol}
 }
 
 /** A whole topic section; when multi, h2 gains the grade chip. */
-export function topicSectionHtml({ topic, grade, multi, startNumber, questions }) {
+export function topicSectionHtml({ topic, grade, multi, startNumber, questions, sheetId }) {
   const rows = questions
     .map((q, i) => questionHtml({ n: startNumber + i, grid: q.grid, keyMode: q.keyMode, ...q }))
     .join('');
@@ -40,5 +43,6 @@ export function topicSectionHtml({ topic, grade, multi, startNumber, questions }
   return `<section class="topic flex flex-col gap-space-md">
 <h2 class="flex items-center gap-space-sm font-label-sm text-label-sm text-primary uppercase tracking-[0.12em]">${gt}<span>${esc(topic.n)}</span></h2>
 <div class="qgrid flex flex-col gap-space-md">${rows}</div>
+<div class="topic-foot flex items-center justify-between pt-space-md border-t border-outline-variant"><span class="font-body-sm text-body-sm text-on-surface-variant">Aligned with the British Columbia Mathematics Curriculum</span><span class="font-label-sm text-label-sm text-on-surface-variant">Sheet #${sheetId}</span></div>
 </section>`;
 }
