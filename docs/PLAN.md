@@ -257,4 +257,4 @@ Review lanes RUNNING now: style-specialist (ses_dcd77d754ffeCUzbTnklY1Mad1) = ca
 
 ## 16. Web Components migration plan (2026-12-01)
 
-Executable plan lives at `~/Plans/paulushc/client-works/web-components-migration/` (INDEX + slices S−1..S7 + gates G-0..G-6 + harnesses). Status: revised after unbiased code challenge + goldfish gate (needs-work → folded); re-review pending. Owner decisions AM-1 deferred-everywhere / AM-2 S7 self-host CSS later / AM-3 URL fidelity in S6. Entry gate: AAA lane merged → capture baselines → S−1+S0 first frozen session. Repo-side invariants this plan protects: print lane (§6 chains), §5 pair symmetry, seed reproducibility, deep links, brass/Graphite palette lock.
+Executable plan lives at `~/Plans/paulushc/client-works/web-components-migration/` (INDEX + slices S−1..S7 + gates G-0..G-6 + harnesses). Status: READY-FOR-OWNER-RATIFICATION (3 gate rounds closed; baselines measured at 089d493; fail-loud parity oracle verified). Awaiting owner: D7 cadence exception, full-2.5.5 sweep y/n, go for S-1+S0.
