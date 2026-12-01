@@ -169,20 +169,21 @@ html[data-theme="dark"] .id-attrib p + p { color: #8a94a6; }
 }
 
 /* ===== 7. BC visual identity footer band (DESIGN.md v2.1: supporter at bottom, artwork colors only)
-   SIZE (user calls 2026-12-01 x2): "ginormous" -> tightened twice; final = 56px canvas, left-aligned
-   signature row, 14px band padding (band ~84px tall). Visible art ≈26px: deliberate deviation below
-   the 78px artwork minimum, owner-approved for a non-government prototype (limitation line shipped);
-   official artwork unmodified. ===== */
-#idfoot { display: flex; align-items: center; justify-content: center; gap: 28px; background: #ffffff; border-top: 1px solid #e2dfd9; padding: 14px 24px; }
-#bclockup { height: 56px; width: auto; display: block; flex: none; }
-.id-attrib { max-width: 40rem; }
-.id-attrib p { text-align: left; font: 400 12px/1.5 "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif; color: #575f67; }
-.id-attrib p + p { font-size: 11px; color: #747780; margin-top: 3px; }
+   SIZE (owner calls 2026-12-01 x3): final = V lockup (officially the PRIMARY orientation), 44px
+   canvas in a left-aligned signature row (mark left, text right, vertically centered), 18px band
+   padding. Header also carries the same mark at 36px (#bcmark) — this OVERRIDES the official
+   "top is reserved for the author" placement rule; owner-approved deviation, counterbalanced by the
+   footer limitation lines. Artwork itself unmodified. ===== */
+#bcmark { height: 36px; width: auto; display: block; flex: none; }
+#idfoot { display: flex; align-items: center; justify-content: flex-start; gap: 26px; background: #ffffff; border-top: 1px solid #e2dfd9; padding: 18px 32px; max-width: 80rem; margin: 0 auto; }
+#bclockup { height: 44px; width: auto; display: block; flex: none; }
+.id-attrib { max-width: 46rem; }
+.id-attrib p { text-align: left; font: 400 13px/1.55 "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif; color: #575f67; }
+.id-attrib p + p { font-size: 12px; color: #575f67; margin-top: 4px; }
 @media screen and (prefers-color-scheme: dark) {
   html:not([data-theme="light"]) #idfoot { background: #141c29; border-top-color: #2c3a52; }
 }
 html[data-theme="dark"] #idfoot { background: #141c29; border-top-color: #2c3a52; }
-@media (max-width: 640px) {
-  #idfoot { flex-direction: column; gap: 12px; text-align: center; }
-  .id-attrib p { text-align: center; }
+@media (max-width: 560px) {
+  #idfoot { flex-direction: column; align-items: flex-start; gap: 12px; }
 }

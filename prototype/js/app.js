@@ -182,13 +182,15 @@ function generate() {
 function syncUrl(){const p=new URLSearchParams();p.set('s',String(state.seed));p.set('n',String(state.count));p.set('d',String(state.difficulty));p.set('a',state.answers?'1':'0');p.set('grid',state.grid?'1':'0');p.set('h',state.header?'1':'0');p.set('topics',[...state.selectedTopics].join(','));history.replaceState(null,'',`${location.pathname}?${p.toString()}`);}
 
 /* ===== theme ===== */
-const LOCKUP = { pos: 'assets/bcid-supported-h-rgb-pos.svg', rev: 'assets/bcid-supported-h-rgb-rev.svg' };
+const LOCKUP = { pos: 'assets/bcid-supported-v-rgb-pos.svg', rev: 'assets/bcid-supported-v-rgb-rev.svg' };
 const darkMQ = matchMedia('(prefers-color-scheme: dark)');
 function paintLockup() {
-  const img = document.getElementById('bclockup');
-  if (!img) return;
   const t = document.documentElement.dataset.theme;
-  img.src = (t === 'dark' || (!t && darkMQ.matches)) ? LOCKUP.rev : LOCKUP.pos;
+  const src = (t === 'dark' || (!t && darkMQ.matches)) ? LOCKUP.rev : LOCKUP.pos;
+  for (const id of ['bclockup', 'bcmark']) {
+    const img = document.getElementById(id);
+    if (img) img.src = src;
+  }
 }
 darkMQ.addEventListener('change', paintLockup);
 
