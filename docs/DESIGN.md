@@ -1,7 +1,7 @@
 ---
 name: mathworks
-version: 2.2.0
-description: "BC Math Sheet Studio — the Stitch 'tactile paper' design system (warm desk canvas, white sheets, ink navy #0E3566, ruled 1px borders, graph-paper working boxes) mapped onto the shipped single-page BC Grade 8 practice-sheet generator. Light + dark screen, always-light serif print; KaTeX stays the math renderer. v2.1 added a BC Government Visual Identity layer; v2.2 SUPERSEDES it per the official Third-Party Branding Policy question matrix (owner-pasted 2026-12-01; applied verdict branch 4 — provincial logos should NOT be included absent a verified relationship): zero Crown artwork on any surface, the screen footer is a TEXT-ONLY attribution band (full-bleed, inner 7xl column), print stays text-only; the same-day ratified H@78px lockup geometry survives only as a dormant, matrix-gated archive, and BCID colours are archived-artwork documentation tokens — no existing token values change."
+version: 2.3.0
+description: "BC Math Sheet Studio — the Stitch 'tactile paper' design system (warm desk canvas, white sheets, ink navy #0E3566, ruled 1px borders, graph-paper working boxes) mapped onto the shipped single-page BC Grade 8 practice-sheet generator. Light + dark screen, always-light serif print; KaTeX stays the math renderer. v2.1 added a BC Government Visual Identity layer; v2.2 SUPERSEDES it per the official Third-Party Branding Policy question matrix (owner-pasted 2026-12-01; applied verdict branch 4 — provincial logos should NOT be included absent a verified relationship): zero Crown artwork on any surface, the screen footer is a TEXT-ONLY attribution band (full-bleed, inner 7xl column), print stays text-only; the same-day ratified H@78px lockup geometry survives only as a dormant, matrix-gated archive, and BCID colours are archived-artwork documentation tokens — no existing token values change. v2.3 RATIFIES the dark deslop (owner 2026-12-01): dark column = the 'Graphite desk' system — near-neutral graphite neutrals (H 250-265, C <= 0.012) replacing the navy-family ruling; one quiet interactive blue accent; brass #D9B27A as the sole warm token, dark-only, exactly the two sheet-eyebrow hooks (J2, decoupled from the rejected warm-surface proposal); defect folds pinned in the dark column (thm hairline, dark form-accent #436798, on-primary #F2F3F6, lifting hover #496FA1); J4 header backdrop-blur removed from markup; print always-light invariant untouched."
 colors:
   bg-page: "#FBF9F6"
   bg-surface: "#FFFFFF"
@@ -18,6 +18,9 @@ colors:
   on-primary: "#FFFFFF"
   grid-line: "#E2DFD9"
   focus: "#0E3566"
+  primary-soft-ink: "#001B3D"
+  eyebrow: "#0E3566"
+  error: "#BA1A1A"
   bcid-blue: "#234075"
   bcid-gold: "#E3A82B"
   bcid-rev-tint: "#7B8CAC"
@@ -93,36 +96,53 @@ components:
 
 ## Colors
 
-v2 = Stitch palette. Light values below; dark authored by us from the same navy/graphite family (Stitch is light-only); print is always light, ink-frugal. Names kept from v1.1 so `math.css` diffs by value, not by variable.
+v2.3: light stays the Stitch palette verbatim. The dark column is the ratified **"Graphite desk"** system (dark-deslop Detect pass, `docs/DARK-DESLOP.md`; the rendered A/B comparison informed the owner's ratification of B) — near-neutral graphite neutrals, one quiet interactive blue accent, brass eyebrow ink as the *sole* warm token, dark-only. Print is always light, ink-frugal. Names carried from v1.1 so `math.css` diffs by value, not by variable; v2.3 adds the `--primary-soft-ink`, `--eyebrow`, `--error`, `--shadow-ring` roles the dark system needs.
 
 | Token | Light | Dark | Print | Stitch source | Purpose |
 |---|---|---|---|---|---|
-| `--bg-page` | `#FBF9F6` | `#101620` | `#FFFFFF` | background | desk canvas |
-| `--bg-surface` | `#FFFFFF` | `#171E29` | `#FFFFFF` | surface-container-lowest | cards, the sheet |
-| `--bg-raised` | `#F5F3F0` | `#1E2633` | — | surface-container-low | meta-field band, `.sol` band, KaTeX chip |
-| `--bg-hover` | `#EFEEEB` | `#232D3C` | — | surface-container | hover wash, selected-row pre-state |
-| `--text-primary` | `#1B1C1A` | `#E9ECF1` | `#111111` | on-surface | body ink |
-| `--text-secondary` | `#575F67` | `#A5AEB9` | `#555555` | secondary graphite | meta, captions, labels |
-| `--border` | `#E2DFD9` | `#2B3543` | `#999999` | rule / outline-variant | 1px ruled borders, grid line |
-| `--border-strong` | `#747780` | `#68727E` | `#111111` | outline | input borders ≥3:1 (1.4.11) |
-| `--primary` | `#0E3566` | `#86ABE8` | `#111111` | primary navy | CTA fill, checkbox accent, numbers |
-| `--primary-hover` | `#2B4C7E` | `#9EBDF7` | — | primary-container | button hover |
-| `--primary-ink` | `#0E3566` | `#9EBDF7` | `#111111` | on-primary-container | links, eyebrows, pressed-toggle text |
-| `--primary-soft` | `#D6E3FF` | `#23324C` | `#FFFFFF` | primary-fixed | selected chip, ANSWER chip, toggle ON |
-| `--on-primary` | `#FFFFFF` | `#0A1220` | `#FFFFFF` | on-primary | text on primary fill |
-| `--grid-line` | `#E2DFD9` | `#2B3543` | `#E2DFD9` | outline-variant @~45% | graph-paper strokes |
-| `--focus` | `#0E3566` | `#9EBDF7` | — | primary-container role | 2px ring, offset 2px |
+| `--bg-page` | `#FBF9F6` | `#0E0F12` | `#FFFFFF` | background | desk canvas |
+| `--bg-surface` | `#FFFFFF` | `#191B1E` | `#FFFFFF` | surface-container-lowest | cards, the sheet |
+| `--bg-raised` | `#F5F3F0` | `#24272A` | — | surface-container-low | meta-field band, `.sol` band, KaTeX chip |
+| `--bg-hover` | `#EFEEEB` | `#303338` | — | surface-container | hover wash, selected-row pre-state |
+| `--text-primary` | `#1B1C1A` | `#E6E8EB` | `#111111` | on-surface | body ink |
+| `--text-secondary` | `#575F67` | `#A3A6AB` | `#555555` | secondary graphite | meta, captions, labels |
+| `--border` | `#E2DFD9` | `#3A3D42` | `#999999` | rule / outline-variant | 1px ruled borders, grid line |
+| `--border-strong` | `#747780` | `#6B6F75` | `#111111` | outline | input borders ≥3:1 (1.4.11) |
+| `--primary` | `#0E3566` | `#436798` | `#111111` | primary navy | CTA fill; form-control accent follows it (F2 fold); question numbers |
+| `--primary-hover` | `#2B4C7E` | `#496FA1` | — | primary-container | button hover — v2.3 F5: dark hover *lifts* (the old `#24324E` slab darkened the CTA toward "disabled") |
+| `--primary-ink` | `#0E3566` | `#A7BFDB` | `#111111` | on-primary-container | links, pressed-toggle text; light-mode eyebrow ink; dark quiet-blue (C ≤ .05; J3: numbers use it) |
+| `--primary-soft` | `#D6E3FF` | `#232F3E` | `#FFFFFF` | primary-fixed | selected chip, ANSWER chip, toggle ON |
+| `--primary-soft-ink` | `#001B3D` | `#B0C6E1` | `#111111` | on-primary-fixed | ink on `--primary-soft` — 7.76:1 AAA (v2.3 row) |
+| `--on-primary` | `#FFFFFF` | `#F2F3F6` | `#FFFFFF` | on-primary | text on primary fill — pinned dark (F3 fold; was un-overridden white while docs claimed a never-built `#0A1220` pair) |
+| `--grid-line` | `#E2DFD9` | `--ws-grid: rgba(230,232,235,.08)` | `#E2DFD9` | outline-variant @~45% | graph-paper strokes; dark routed via the var, screen-only (J5); effective ≈ `#292C2F` on the sheet, decorative 1.23:1 — the print grid rule is unchanged |
+| `--focus` | `#0E3566` | `#B0CAE9` | — | primary-container role | 2px ring, offset 2px; ≥3 vs every surface it meets: 10.25 surface · 8.92 raised · 8.06 on soft |
+| `--eyebrow` | `#0E3566` | `#D9B27A` | — | tertiary family (v2.3) | sheet + topic eyebrow ink — **the sole warm token in dark**, bound to exactly `#sheet-eyebrow` and `.topic h2`; light eyebrows stay navy; never a surface/border/scrim/ring/control |
+| `--shadow-ring` | — (real shadow) | `#2C2F34` | — | shadow substitution | 1px ring replacing `.shadow-sm/.xl` in dark (1.28:1 whisper vs surface) |
+| `--error` | `#BA1A1A` | `#E66E68` | `#111111` | error | validation text (screen): 5.58 surface · 6.20 page |
 
-**Retired:** `--success`, `--success-tint`, `--success-text`, `--rule-dot` (solution boxes move to the navy chip family; dotted print baseline is replaced by graph-paper boxes). **Contrast (measured, sRGB):** L ink/surface 17.4, L ink/page 15.9, L secondary/surface 6.4, L white/navy 11.9, L navy/soft 8.6, L border-strong/page 4.4 (1.4.11 ✓), L focus/surface 10.9. D ink/surface 13.1, D secondary/surface 6.9, D on-primary/primary 7.4, D link/surface 7.8, D border-strong/surface 3.5 ✓. P ink/paper 18.8.
+Dark OKLCH authoring (exact; every hex above is its in-gamut sRGB round-trip): page `oklch(0.170 0.006 260)` · surface 0.220 0.007 · raised 0.270 0.008 · hover 0.320 0.009 · border 0.360 0.010 · border-strong 0.540 0.011 · ring 0.305 0.009 · ink 0.930 0.005 · secondary 0.725 0.008 — shared interactive set (identical in the rejected Proposal A): fill 0.510 0.088 256 · hover 0.535 0.090 256 · on-primary 0.965 0.004 260 · quiet-blue ink 0.795 0.048 253 · soft 0.300 0.033 255 · soft-ink 0.820 0.045 253 · focus 0.830 0.052 252 · error 0.680 0.150 25 · brass 0.785 0.085 76.
 
-**Theme system (identical to v1.1 — do not change):** `localStorage["mw-theme"] ∈ {auto,light,dark}`, `data-theme` on `<html>`, head boot script stays, CSS resolves with the same three blocks (`:root` light / `prefers-color-scheme` dark / `[data-theme="dark"]`), print re-declares **all** tokens to the Print column last, unscoped. Dark keeps the navy→ink-blue *hue family* with chroma drained; warm-paper hues (#FBF9F6, #F5F3F0) never appear in dark backgrounds.
+**Retired:** `--success`, `--success-tint`, `--success-text`, `--rule-dot` (solution boxes move to the navy chip family; dotted print baseline is replaced by graph-paper boxes). **Contrast (measured, sRGB):** L ink/surface 17.4, L ink/page 15.9, L secondary/surface 6.4, L white/navy 11.9, L navy/soft 8.6, L border-strong/page 4.4 (1.4.11 ✓), L focus/surface 10.9. **D (v2.3 Graphite):** ink/surface 14.06, ink/page 15.61, ink/raised 12.23, ink-on-header-scrim 15.50; secondary/surface 7.07, secondary/page 7.85, secondary/hover 5.19; quiet-blue ink/surface 9.14, /page 10.15; on-primary/primary 5.21 (hover 4.65); soft-ink/soft 7.76; focus/surface 10.25, /raised 8.92, /soft 8.06; border-strong/surface 3.42 ✓ (1.4.11); brass/surface 8.71, /raised 7.58; error/surface 5.58. Decorative pairs are intentionally quiet (border 1.58, ring 1.28, screen grid 1.23 — mirroring light `--border` at 1.18). P ink/paper 18.8.
+
+**Theme system (identical to v1.1 — do not change):** `localStorage["mw-theme"] ∈ {auto,light,dark}`, `data-theme` on `<html>`, head boot script stays, CSS resolves with the same three blocks (`:root` light / `prefers-color-scheme` dark / `[data-theme="dark"]`), print re-declares **all** tokens to the Print column last, unscoped. **Dark consistency rules (v2.3, ratified — supersede the prior navy-family ruling; history in the judgment record below):** **(1) Hue lock** — all dark neutrals live at H 250–265° with C ≤ 0.012: near-neutral graphite, never a tinted slab; chroma must not rise with lightness (v2.2 shipped a C .024→.054 ramp — the anti-pattern, fixed). **(2) One-accent rule** — blue only where a user can *act*: CTA fill, form accent, selected state, focus ring, links; interactive fills keep C .088–.090, blue *text* keeps C ≤ .05; blue never decorates eyebrows or editorial surfaces (rule 3 governs them). **(3) Warm is brass, nowhere else** — `--eyebrow` `#D9B27A` is the sole warm token in dark, bound to exactly the two hooks `#sheet-eyebrow` and `.topic h2`, dark-mode-only; light eyebrows stay navy `--primary-ink`; brass never enters surfaces, borders, scrims, rings, focus, or controls — and no warm hue enters any dark neutral. **(4) Ladder discipline** — page < surface < raised < hover < border, ΔL ≥ .045 per step, floor L .170 (no pure black), ink ceiling .930 (no pure white); scrims are the same solid at α (.92/.88/.75), never new hexes; the `/60` `/40` secondary flattening to one opaque value is deliberate (alpha-correct tiers would drop small text below AA). **(5) Pair floors** — body ink ≥ 7, secondary ≥ 4.5, interactive boundaries and focus ≥ 3; decorative hairlines (rules, shadow-ring, screen grid) stay intentionally quiet (1.2–1.6, mirroring light). Mirror discipline rides on the unchanged mechanism: the two dark CSS blocks stay value-identical and the §7 footer band mirrors §5 surface/border/secondary exactly.
+
+### Dark judgment record (v2.2 → v2.3)
+
+Owner verdict 2026-12-01 — "dark mode looks too AI" — ran through a curator Detect + palette pass; full findings, Removal Tests and the 1:1 selector fold map live in `docs/DARK-DESLOP.md`. Quantitative evidence: every light neutral sits warm (H 78–91°) while v2.2 dark chrome sat at H ≈ 260° with chroma *rising* up the ladder (canvas C .024 → selected-slab C .054) — flat cool near-black plus one saturated blue painted on ~8 roles. Notably, every v2.2 dark pair *passed* contrast: the defect was brand material and missing overrides (F1–F3, F5), never accessibility.
+
+- **Both palettes were authored and rendered side by side; the rendered A-vs-B comparison informed the choice — the owner ratified B "Graphite desk" over A "Lamplight"** — warmth stays out of dark surfaces — **and separately ratified J2 = yes: the brass eyebrow ink is kept**, decoupled from the rejected Proposal A by owner call. Net system: graphite materials, one quiet interactive blue family, exactly one warm accent role.
+- **J3** — dark question numbers stay quiet blue `#A7BFDB` (via `--primary-ink`); no demotion to secondary ink.
+- **J4** — app-bar `backdrop-blur-xl` removed from the header markup: blur behind the 92%-alpha token-bound scrim served no visible function. Scrim alpha unchanged (dark `bg-surface/90` = page at .92; ink-on-scrim 15.50).
+- **J5** — dark screen workspace grid `--ws-grid: rgba(230,232,235,.08)` (effective ≈ `#292C2F`, decorative 1.23:1), routed through the var with the light `rgba(195,198,208,.25)` fallback in `js/sheet.js`; the print graph-paper rule (§Print Worksheet 5) is untouched — its stylesheet-`!important` declaration keeps precedence over the inline style, so no dark value can reach paper.
+- **Defect folds carried into the dark column:** **F1** — the `.thm` container's hard-coded light `#c3c6d0` border gets a dark override = `--border` dark `#3A3D42`. **F2** — `accent-primary` gets a dark override = CTA fill `#436798`; native checkbox/slider states previously painted light-navy `#0E3566` at 1.4:1 on dark cards (verified computed in real Chrome), white glyph on the new value 5.78. **F3** — `--on-primary` dark pinned `#F2F3F6`: the un-overridden-white vs never-built-`#0A1220` disagreement is resolved; pair 5.21 AA. **F5** — dark `--primary-hover` becomes the *lifting* fill `#496FA1` so hover brightens the CTA (matching light's `#0E3566→#2B4C7E` behavior) instead of sinking to a slab. **F4 (doc↔CSS drift)** — ended by this ratification: the dark column above is the single source of dark truth; the `math.css` §5/§7 + `sheet.js` fold executes next via the owning specialist against DARK-DESLOP Proposal B's 1:1 table.
+- **Superseded ruling (recorded, no longer binding):** v2.2 held that dark stays in the navy→ink-blue hue family with tones of the warm paper excluded from dark backgrounds, and claimed the family's chroma was "drained". Measured against the build it failed its own premise (the dark ladder was the project's *most* chromatic neutrals) and severed dark from the brand material. Consistency rules 1–5 replace it; nothing about light or print changes.
 
 ## Typography
 
 **Webfonts — DECISION: adopt.** One `<link>` (no self-hosting, no npm): `Source Serif 4` 600;700, `IBM Plex Sans` 400;500;600, `JetBrains Mono` 400;500, `display=swap`. Honest degradation: offline, Georgia renders the serif roles, system sans the body, `ui-monospace` the mono role — layout is metric-similar and nothing breaks (same risk class KaTeX's CDN link already carries). `font-variant-numeric: tabular-nums` on all mono/meta values.
 
 - **Roles:** Source Serif 4 → `h1#title` 30/1.25/600, `#ptitle` (sheet title), card headings. IBM Plex Sans → all UI and question text 16/1.55. JetBrains Mono → **numeric/meta only**: `.q > b` question numbers (navy, like Stitch's `01.`), `#ptot`/Score value, `#ptitle` pill text — plus the raw-text offline math fallback (`.fr`, unrendered `\( \)` text): math *content* is always KaTeX (hard requirement 1); mono never replaces it.
-- **Eyebrows:** topic `h2` and the print band label are uppercase 12–13px/600, `letter-spacing .08em`, color `--primary-ink` (screen) — Stitch's `BC MATHEMATICS • PRACTICE SHEET` voice.
+- **Eyebrows:** topic `h2` and the print band label are uppercase 12–13px/600, `letter-spacing .08em`, color `--primary-ink` (screen, light) — Stitch's `BC MATHEMATICS • PRACTICE SHEET` voice. **v2.3 (J2):** in dark mode the two sheet-eyebrow hooks (`#sheet-eyebrow`, `.topic h2`) take `--eyebrow` brass `#D9B27A` — AAA on graphite (8.71 surface / 7.58 raised); light and print eyebrows unchanged.
 - **KaTeX rules (carried from v1.1, values kept):** `.q, .sol, .katex { color: inherit }` (no `.katex` color rules — theme+print correctness rides on this), `.katex { font-size: 1.12em }` screen / `1.05em` print, `.q, .sol li { line-height: 1.7 }`, `.katex-display { margin: 8px 0; overflow-x: auto }`, `.fr` border `currentColor`. **v2 addition — chip language around math, on screen only:** inline `.katex` inside `.q` and `.sol` sits on a `--bg-raised` chip: `padding: 1px 6px; border-radius: 4px; background: var(--bg-raised)`. Print: `background: none` (ink economy) — formulas stay black Computer Modern on white paper, optically matching the serif sheet.
 - **Print type (unchanged):** `"Times New Roman", "Liberation Serif", Georgia, serif`; sizes in pt only: `#ptitle` 16pt/700, topic `h2` 12pt/700 uppercase, question 12pt/1.5, steps 11pt/1.45, `table.t` 11pt, meta/footer 8–10pt. No webfont in print stacks — the sheet must look photocopied, not webbed.
 
@@ -136,7 +156,7 @@ Spacing scale unchanged: `--sp-1..7` = 4/8/12/16/24/32/48 (Stitch rhythm maps on
 
 ## Elevation & Depth
 
-Paper depth is shadow, not tint. Light: rail card `0 1px 2px rgb(26 29 32 / .05)`; `#out` sheet `0 4px 16px rgb(26 29 32 / .05)` (Stitch sheet shadow). Dark: no shadows — surface steps (`page < surface < raised`) and borders carry depth. Print: zero shadows, zero fills except the two sanctioned exceptions (graph grid; all chips are screen-only).
+Paper depth is shadow, not tint. Light: rail card `0 1px 2px rgb(26 29 32 / .05)`; `#out` sheet `0 4px 16px rgb(26 29 32 / .05)` (Stitch sheet shadow). Dark: no shadows — surface steps (`page < surface < raised < hover`, ΔL ≥ .045/step) and borders carry depth; the §5 `.shadow-sm/.xl` substitution is the 1px `--shadow-ring` `#2C2F34` (v2.3 re-value from `#233046` — same whisper role, no glow). Print: zero shadows, zero fills except the two sanctioned exceptions (graph grid; all chips are screen-only).
 
 ## Shapes
 
@@ -145,10 +165,10 @@ Paper depth is shadow, not tint. Light: rail card `0 1px 2px rgb(26 29 32 / .05)
 ## Components
 
 - **Buttons.** Primary (bare `.acts button`: Generate, Print questions): bg `--primary`, text `--on-primary`, 600, `9px 16px`, radius `sm`; hover `--primary-hover`; active `translateY(1px)`; min-height 38px, `inline-flex`, gap 7px; `svg.ic` inherits `currentColor` (`.ic{flex:none}`). Secondary (`.s`): `--bg-surface`, 1px `--border-strong`, text `--text-primary`; hover `--bg-hover`. Keep `.acts` as a wrapping row — the full-width navy CTA from screen 02 is **not** reproduced (markup gives no per-button hook to promote Generate alone; defer).
-- **Topic chips `#tps label` (bare grid → chips, req E):** each label gets `border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 4px 8px; background: var(--bg-surface)`; hover `--bg-hover`; selected via `#tps label:has(.tp:checked)` → bg `--primary-soft`, border-color `--primary`, text `--primary-ink`. `input[type=checkbox]{accent-color: var(--primary)}`. Auto/None `.s` buttons unchanged (secondary style).
+- **Topic chips `#tps label` (bare grid → chips, req E):** each label gets `border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 4px 8px; background: var(--bg-surface)`; hover `--bg-hover`; selected via `#tps label:has(.tp:checked)` → bg `--primary-soft`, border-color `--primary`, text `--primary-ink`. `input[type=checkbox]{accent-color: var(--primary)}` — v2.3 F2: the dark blocks add the `.accent-primary` override (dark `#436798`) so native controls follow `--primary` in both themes. Auto/None `.s` buttons unchanged (secondary style).
 - **Fields.** `#cnt`/`#lv`: `--bg-surface`, 1px `--border-strong`, radius `sm`, `7px 10px`; `#cnt{width:72px}`; `#file{display:none}`.
 - **Focus (unchanged):** `:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px }` — navy 2px in light. Never removed without substitute.
-- **Theme pill `.thm` (kept, restyled tokens only):** segmented radiogroup exactly as v1.1 mechanism (`:has()` pill bg, hidden-but-focusable radios, ring via label); selected pill = `--bg-surface` + 1px `--border` + `0 1px 2px rgb(26 29 32 /.10)`.
+- **Theme pill `.thm` (kept, restyled tokens only):** segmented radiogroup exactly as v1.1 mechanism (`:has()` pill bg, hidden-but-focusable radios, ring via label); selected pill = `--bg-surface` + 1px `--border` + `0 1px 2px rgb(26 29 32 /.10)`. **v2.3 folds:** dark container border override `#3A3D42` replaces the leaked hard-coded light `#c3c6d0` (F1); dark selected pill = `--primary-soft` `#232F3E` / ink `#B0C6E1` / inset ring `#B0CAE9`.
 - **Answers toggle `#ansbtn`:** state via `[aria-pressed="true"]` only → bg `--primary-soft`, border `--primary`, text `--primary-ink`.
 - **Question block `.qa` on the paper:** *unboxed flow content* (v2 change): no border/bg/shadow — it sits on the white sheet; `.qa { margin-bottom: var(--sp-4) }`; `.q > b` number → mono stack, color `--primary`, font-weight 500 (Stitch's navy `01.`). Topic `h2` = uppercase eyebrow (Typography) + bottom hairline.
 - **Working space `.space`:** **screen: `display:none` — unchanged hard requirement (no blank gaps).** **Print: graph-paper box** — `display:block; height:48mm; border: 0.5pt solid var(--grid-line); background: repeating-linear-gradient(to right, var(--grid-line) 0 0.5px, transparent 0.5px 5mm), repeating-linear-gradient(to bottom, var(--grid-line) 0 0.5px, transparent 0.5px 5mm); print-color-adjust: exact` (Print §5 governs the scoped exception). Hidden in `body.key`.
@@ -174,7 +194,7 @@ Paper depth is shadow, not tint. Light: rail card `0 1px 2px rgb(26 29 32 / .05)
 | Stitch element (screens 01–04) | Decision | Where it lands |
 |---|---|---|
 | Warm desk canvas + white sheet, navy #0E3566, rule #E2DFD9 | **Adopt** | Colors table (light) |
-| Dark mode (absent in Stitch) | **Author** | Colors table (dark column) |
+| Dark mode (absent in Stitch) | **Author** → **v2.3 re-author: ratified "Graphite desk" + brass-eyebrow exception (J2)** | Colors dark column, consistency rules 1–5, Dark judgment record |
 | Source Serif / IBM Plex / JetBrains Mono | **Adopt** w/ `<link>` + system fallbacks | Typography |
 | KaTeX equations in mono chips | **Adapt** — chip *band* around `.katex` (screen); mono stays meta/fallback-only | Typography |
 | 2-col packed questions (04) | **Adapt** — CSS `columns` within topic; `column-span: all` on h2 keeps topic breaks | Print §3 |
@@ -219,14 +239,14 @@ Paper depth is shadow, not tint. Light: rail card `0 1px 2px rgb(26 29 32 / .05)
 
 ### Decisions D1–D5 (v2.1 layer — SUPERSEDED by the matrix resolution; kept as design history)
 
-These decided *where a mark would live*; with no matrix-verified relationship every mark-location row is void as instruction. D2 (navy stays primary, BCID art-only) and the Colours table remain valid. Recorded verbatim:
+These decided *where a mark would live*; with no matrix-verified relationship every mark-location row is void as instruction. D2 (navy stays primary — for light and print; the v2.3 dark-column ratification is a separate, later owner decision recorded in §Colors) and the Colours table remain valid. Recorded verbatim:
 
 | # | Question | Decision | Why |
 |---|---|---|---|
 | D1 | Header leading position, footer attribution, or both? | **Screen footer band only — never the app header.** | Official placement rule says bottom = supporter, top = author. The author's voice here is the Stitch serif `h1#title`, unchanged; a header mark would fake government authorship — the one look this prototype must not borrow. |
 | D2 | Shift palette to BCID colours, or keep navy? | **Keep `#0E3566` as primary — zero existing token changes. BCID values enter as new, art-only tokens.** | #234075 vs #0E3566 is a ~1 L*-step difference (adjacency ratio 1.20) — close enough to harmonise, far enough that renaming `--primary` would cascade every measured v2 contrast pair for zero brand gain. The mark carries its own colours and must never be retinted to match ours either. |
 | D3 | Print treatment on the worksheet? | **Text-only on paper — no artwork.** | Forms standard wants the solid black mark, but the stationery rule warns desktop printers can't reproduce the mark professionally, and a worksheet is desktop/photocopier output by definition. Print attribution remains the existing `@page` bottom-left line (Print §6), copy unchanged. The solid SVG still ships in the asset set for a user-elected opt-in (rules below). |
-| D4 | Dark-mode logo treatment? | **Reverse lockup on dark `--bg-surface`.** | Official rule mandates `rev` on dark grounds. Verified from the real SVG: background rect is `fill:none` (no white box), fills are #fff + #7B8CAC + #e3a82b (sun stays lightest ✓); tint vs `#171E29` = **4.93:1** ✓ AA graphics, white vs `#171E29` = 16.7:1. No publicly available reverse *bare* mark exists — the Supported-by rev suite is the only verified dark-safe artwork. |
+| D4 | Dark-mode logo treatment? | **Reverse lockup on dark `--bg-surface`.** | Official rule mandates `rev` on dark grounds. Verified from the real SVG: background rect is `fill:none` (no white box), fills are #fff + #7B8CAC + #e3a82b (sun stays lightest ✓); tint vs `#171E29` = **4.93:1** ✓ AA graphics, white vs `#171E29` = 16.7:1. *(v2.3 note: dark surface is now `#191B1E`; the rev pair must re-measure against graphite before any future mark ships.)* No publicly available reverse *bare* mark exists — the Supported-by rev suite is the only verified dark-safe artwork. |
 | D5 | Adopt BC Sans? | **No — Plex / Source Serif / JetBrains Mono stand; BC Sans documented as the future lever.** | BC Sans is required for *official* gov web properties; this is a personal prototype. Swapping now breaks the approved Stitch pairing and re-opens all type metrics for no gain. If a third-party application is ever filed, BC-Sans-for-UI belongs to that pass. Adoption path is legal + verified downloadable (OFL). |
 
 ### Colours touched (before/after)
@@ -238,6 +258,8 @@ These decided *where a mark would live*; with no matrix-verified relationship ev
 | `bcid-gold` | — | **#E3A82B** (new) | Artwork only. **2.12:1 on white → banned as text or lone accent anywhere in UI.** In-mark (vs blue) 4.80:1 ✓. |
 | `bcid-rev-tint` | — | **#7B8CAC** (new) | Artwork only — documents the reverse lockup's 60 % blue tint. |
 | `bcid-solid-ink` | — | **#231F20** (new) | Artwork only — the solid/print variant's single ink. 16.30:1 on white. |
+
+> **v2.3 scope note:** the "*(all existing tokens) unchanged*" row held for the identity pass; v2.3 changes dark *values* only (§Colors Dark judgment record) — no token renamed or rewired, `bcid-*` stays untouched, orphaned and art-only, and the adjacency rule still holds.
 
 **Adjacency rule:** the two navies must never meet as adjacent UI fills (navy button beside a full-width BCID band reads "off-by-one, by accident"). Under v2.2 zero-marks the guard is stricter in practice: no `bcid-*` value enters any UI surface at all — the tokens document the **archived** artwork palette only, kept so the dormant geometry stays reproducible (they surface in lint as intentionally orphaned — do not "fix" by wiring them into UI, and do not delete before the archive is de-ratified).
 
@@ -256,7 +278,7 @@ These decided *where a mark would live*; with no matrix-verified relationship ev
 
 Preserved so a future matrix-verified relationship (GCPE approval) can start from a compliant spec — nothing here is license to use; re-answer the matrix first:
 
-- **Artwork:** H lockup canonical — `#bclockup { height: 78px; width: auto; display: block }`, the official web minimum exactly (viewBox 644.53×289.15 → ≈174×78 rendered). Light serves `bcid-supported-h-rgb-pos.svg`, dark `bcid-supported-h-rgb-rev.svg` (rev mandatory on dark grounds; measured 4.93:1 tint on `#171E29`), swap on the three-block theme mechanism. V ships only if a layout legitimately fits ≥134px; at 40/49px the embedded wordmark+tagline render illegibly — never below any floor.
+- **Artwork:** H lockup canonical — `#bclockup { height: 78px; width: auto; display: block }`, the official web minimum exactly (viewBox 644.53×289.15 → ≈174×78 rendered). Light serves `bcid-supported-h-rgb-pos.svg`, dark `bcid-supported-h-rgb-rev.svg` (rev mandatory on dark grounds; measured 4.93:1 tint on `#171E29` — historical v2.2 surface value; dark surface is `#191B1E` since v2.3, re-measure per the D4 note), swap on the three-block theme mechanism. V ships only if a layout legitimately fits ≥134px; at 40/49px the embedded wordmark+tagline render illegibly — never below any floor.
 - **Band row (then):** mark-left / text-right, flex `align-items:center`, gap `var(--sp-5)` 24px; clear space ≥16px (our flagged interpretation of the qualitative rule at 78px ≈ 12px, rounded up); ≤640px stack, gap 16px, 78px floor kept; alt `alt="Supported by the Province of British Columbia"`; never on warm canvas / graph-paper / busy grounds. The same full-bleed + inner-container band rule above governs.
 - **Copy (then):** line 1 kept; the v2.1 marks-copyright line 2 returns alongside artwork (it was accurate *about the marks*, just paired with the wrong relationship claim).
 - **Production must NOT host the artwork files today:** everything in `prototype/assets/` named `bcid-*` moves to `clients/math/references/bc-identity-archive/` — reference material, not served assets (no Crown artwork from a third-party prototype; the `<img>`-only delivery rule still applies *if* any ever ships).
@@ -314,10 +336,10 @@ Text-only, unchanged since v2.1/D3: no mark artwork on paper; the v2 `@page` bot
 ## Do's and Don'ts (for the implementing specialist)
 
 - ✅ Bind existing selectors exactly; the only markup additions permitted are the fonts `<link>` and (later, optional) a `Block:` span in `.ws-meta` — CSS must already tolerate 3 and 4 meta spans.
-- ✅ Re-verify the contrast pairs above when editing any hex; the dark column is *ours*, not Stitch's — keep warm paper hues out of dark surfaces.
+- ✅ Re-verify the contrast pairs above when editing any hex; the dark column is the ratified v2.3 Graphite system — consistency rules 1–5 (§Colors) govern every future dark value; the only sanctioned warm in dark is `--eyebrow` brass on its two hooks, never a surface, border, scrim, or control.
 - ✅ Keep print ink-frugal: fills banned everywhere except the scoped `.space` grid (Print §5) — never restore `exact` on chips/pills.
 - ✅ `.space` stays `display:none` on screen; KaTeX stays the only math renderer; `.katex` inherits color — no `.katex{color:…}` rules.
 - ❌ No tabs/shell/grades-6–12/saved-curricula work; no inventing marks data; no JS page-count hacks; no webfonts in print stacks; no `rem`/`px` print type; no emoji icons; no `outline:none` without substitute; don't move the head boot script.
 - ❌ Don't apply `columns:2` on screen `#out` — paper preview stays 1-col (compact, no blank gaps); 2-col is a print-only packing rule.
 
-STATUS: DESIGN.md v2.2.0 — FINAL per the Third-Party Branding Policy matrix (owner, 2026-12-01): zero Crown artwork on any surface — header is the author wordmark only, screen footer is the text-only attribution band (full-bleed + inner 7xl container; lines 12/13/12px `--text-secondary`; merged © row, locked non-official disclaimer, new King's-Printer curriculum credit), print text-only unchanged; the same-day "Reviewer geometry" (H@78px, pos/rev, full-bleed band) is archived as a dormant, matrix-gated appendix, `bcid-*` asset files move to `references/bc-identity-archive/` (unserved), tokens kept as archive documentation; deviation record logs the full arc incl. the still-valid header-constraint finding; escalation: GCPE / bcgovlogos@gov.bc.ca. Nothing above the identity addendum changed.
+STATUS: DESIGN.md v2.3.0 — dark ratified "Graphite desk" (owner 2026-12-01; DARK-DESLOP Detect pass; rendered A/B comparison informed B over A; J2 brass eyebrows kept by separate owner call — sole warm token, dark-only, two hooks; J3 quiet-blue numbers; J4 header backdrop-blur removed from markup; J5 `--ws-grid` .08, screen-only). Colors dark column + consistency rules 1–5 + Dark judgment record are now the single source of dark truth; defect folds F1/F2/F3/F5 documented there. Next: style-specialist executes the 1:1 `math.css` §5/§7 fold (+ one-line `sheet.js` var) from `docs/DARK-DESLOP.md` Proposal B; re-render check before close. Print always-light column and the @media-screen isolation invariant untouched; identity layer unchanged from v2.2 (zero marks; `bcid-*` still archived-artwork tokens, no value touched).

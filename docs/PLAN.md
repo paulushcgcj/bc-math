@@ -216,6 +216,13 @@ Existing v1/v2 CSS+engine stay live at /math/prototype/index.html untouched unti
 **SPEC RECONCILIATION owed to design-specialist (one batch):** DESIGN.md errata (rev viewBox, D4 ground, band bg naming) + F19/F20 print & dark-column drift + new shipped facts (status region, aria-pressed rows, tbl-wrap, band final size).
 **Note:** commit 3fc053b body has a cosmetic typo ("tbl-xcroll"); left as-is rather than rewrite pushed history.
 
+## 15. 2026-12-01 session log (user nits + EGM closure + identity + commits)
+
+**MATRIX SUPERSESSION CLOSED (pushed 8846047):** zero-mark policy implemented + verified (hairline full-bleed at 1600px, dark ground #141c29 exact, text on 7xl x=193; print clean of artwork; assets 404-verified, archived with re-gate README). Active nav tab fixed to digest-correct pair (12.21:1 light AAA / 5.70 dark). Harness stray files removed. DESIGN.md at v2.2.0 (design lane) = doc of record.
+**DARK DE-SLOP ARC CLOSED (v2.3.0 + code f958fc8):** owner verdict "too AI" -> curator detect pass confirmed (rising-chroma blue ladder = template fingerprint; 12 tiered findings) -> BOTH proposals rendered side-by-side for the owner -> ratified: **B "Graphite desk" + brass eyebrows decoupled (owner J2) + no header blur (J4) + --ws-grid .08 (J5)**. Implemented in math.css §5/§7 + sheet.js var hook + index.html; all 15 palette hexes verified present in BOTH doc and CSS; 7-pair contrast table all PASS (brass 8.71, CTA 5.21/4.65, body AAA); forced-dark print luminance 248.0 invariant held; superseded "warm never in dark" ruling removed from spec. DARK-DESLOP.md kept as decision evidence.
+
+**Formatter note:** workspace auto-formats css/html/js on write — anchor future patches on content regexes / full rewrites, never remembered line shapes.
+
 **2026-12-01 late session:** both review lanes CLOSED (identity: compliant-with-fixes; style: ship-with-fixes). All must-fixes landed + verified (commit after c2901a6). Reviewer follow-ups still open in spec-doc lane: DESIGN.md errata (rev viewBox, D4 ground #171E29→#141c29, band bg naming, stale Colors dark column F20, print §6 mechanism vs flow-footers F19) — batch into one design-specialist reconciliation AFTER AA/AAA gate results (fix spec once, not twice). **AA/AAA gate: RUNNING** (user-requested, see §16). Footer resized per user (72px canvas/~46px visible art, deviation logged + commented in math.css §7).
 
 **PENDING IMMEDIATELY AFTER OPEN REVIEW LANES RETURN:** *(all done 2026-12-01 — bundle shipped; see above)*
