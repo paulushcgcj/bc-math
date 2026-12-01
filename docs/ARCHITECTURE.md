@@ -32,7 +32,7 @@ results flow **up as bubbling CustomEvents**. All persisted state lives in exact
 | `<count-stepper>` | count-stepper.js | `.value` (clamps 1–12 here); `storage-key` attr | `change` `{value}` | `mw-count` | ids `#cnt`, `#inc-questions`, `#dec-questions`, `#question-count-display` (§4b hit targets, focus CSS) |
 | `<app-bar>` | app-bar.js | `.mode` (tab paint, silent) | `mode-change` `{mode}`, `print-request` | — | inner `<header class="no-print …">` (print chrome kill), `.tab-btn` (§4b, app-bar paints active pair), `#print-top` |
 | `<paper-options>` | paper-options.js | `.values` = `{header,grid,answers}` (silent paint); static `IDS` | `options-change` `{header,grid,answers}` | — (URL is its storage: `?h= ?grid= ?a=`) | ids `#opt-header/#opt-grid/#opt-answers` (§4b `label:has(> input[id^="opt-"])`; test hooks) |
-| `<paper-size>` | paper-size.js (nested in paper-options) | `.value` (`letter`\|`a4`); `storage-key` attr (set by the paper-options template: `mw-paper`) | `paper-change` `{value}` | `mw-paper` | injects `<style id="page-size-style">` (`@media print { @page { size: … } }`) cascading over print.css's Letter default; `.paper-btn` classes reuse the difficulty-segment primitive |
+| `<paper-size>` | paper-size.js (nested in paper-options) | `.value` (`letter`\|`a4`); `storage-key` attr (set by the paper-options template: `mw-paper`) | `paper-change` `{value}` | `mw-paper` | injects one `<style id="page-size-style">` block (`@media print { @page { size: …; margin: … } }`, per-format `MARGIN` letter 19/18/20 · a4 19/15/20 — A4 narrows the gutter, never rescales the grid, per DESIGN.md); cascades over print.css's Letter default; `.paper-btn` classes reuse the difficulty-segment primitive |
 | `<grade-rails>` | grade-rails.js | `.data` = catalogs (paints all chips CHECKED — catalog reload resets selection) | `grade-toggle` `{grade,on}` | — | `#grade-chips` + `.grade-chip` + `.sr-check` (§3 `:has()` rules, §4b min-height), `#grade-hint`, `#load-data-btn`, `#file` |
 | `<topic-multiselect>` | topic-multiselect.js | `.rows` = `[{key,name,variants,selected}]` (presentation-ready rows; catalog knowledge stays in the controller) | `topic-toggle` `{key}`, `topics-select` `{mode:'all'|'none'}` | — | `#tps`, `.topic-btn`, `[data-tp]` (§3 `#tps .topic-btn` spacing, §4b tool hit areas); focus restored across repaints |
 | `<sheet-actions>` | sheet-actions.js | — (stateless) | `generate-request`, `print-request` | — | ids `#generate-btn`, `#print-btn` (D6) |
@@ -156,7 +156,7 @@ process: google-chrome → chromium → chromium-browser; env `MATH_CHROME` forc
 | T9 | difficulty-segment: byte-exact classes, click persists+bubbles / programmatic set neither, URL-beats-storage precedence, phantom class gone from shell |
 | T10 | theme-toggle + count-stepper storage/purity/§5-hook contracts; controller's replaced imperative code is gone; page shell div balance (orphan-close regression, §7) |
 | T11 | app-bar header-landmark wrapper, paper-options user-path adopts LIVE DOM state (clobber-guard), per-option regen policy, shell balance |
-| T12 | paper-size injects `@page` size in print media, nests in the card, controller ladder + `?p=` param |
+| T12 | paper-size injects ONE print-media `@page` block (size + per-format margins), nests in the card, controller ladder + `?p=` param |
 | T13 | grade-rails markup verbatim, topic-multiselect takes rows not catalogs, one-way flow, rail toggles never regen |
 | T14 | S6 bus: getter-based registry (no snapshot map), `$id` warns `[els] missing id`, every used `els` member has a getter (badge-drop regression) |
 
@@ -207,7 +207,7 @@ and record the sha in `baselines/`.
 | favicon / OG tags / `<noscript>` | deferred | head metadata is minimal by design (index.html head) |
 | KaTeX vendoring for offline | deferred | KaTeX 0.19.1 is CDN today; `TEX()` HTML fallbacks (`fr/pw/rt`) keep sheets readable when it fails |
 | px→rem type tokens | deferred | move `tw-config.js` fontSize tokens to rem → deletes theme.css §8 (the WCAG 1.4.4 resize patch; AM-9 correction: it is NOT "cascade armor") |
-| A4 design QA | in flight | `<paper-size>` ships the `@page` control; A4-specific typography/pagination not yet reviewed |
+| A4 design QA | in flight | `<paper-size>` ships the `@page` size+margins control (per-format gutters landed `97a2504`: A4 15mm side, 180mm writing measure invariant); remaining A4 typography review tracked by design-specialist (`90-evidence/a4-print-qa.md` lane) |
 | A11y pass | queued | residual AAA advisories from the 2026-12-01 gate (PLAN §15 backlog list) |
 | suite re-gating | parked | restore freeze-gate duty when the chrome-158 wedge resolves; self-check recipe in `tests/README.md` §Browser binary |
 

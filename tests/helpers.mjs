@@ -264,6 +264,6 @@ export function appStderr(stderr) {
 export function pdfText(pdfPath) {
   const out = path.join(makeTempDir('pdftext-'), 't.txt');
   spawnSync('pdftotext', ['-layout', pdfPath, out], { timeout: SUBPROCESS_TIMEOUT_MS });
-  if (!fs.existsSync(out)) throw new Error(`pdfText: pdftotext produced nothing for ${pdfPath}`);
-  return fs.readFileSync(out, 'utf8');
+  if (!existsSync(out)) throw new Error(`pdfText: pdftotext produced nothing for ${pdfPath}`);
+  return readFileSync(out, 'utf8');
 }
