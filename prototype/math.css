@@ -268,13 +268,6 @@ svg.tri text {
     box-shadow: inset 0 0 0 1.5px #9ebdf7;
   }
 
-  html:not([data-theme="light"]) .id-attrib p {
-    color: #a5aeb9;
-  }
-
-  html:not([data-theme="light"]) .id-attrib p+p {
-    color: #8a94a6;
-  }
 }
 
 @media screen {
@@ -371,13 +364,6 @@ svg.tri text {
     box-shadow: inset 0 0 0 1.5px #9ebdf7;
   }
 
-  html[data-theme="dark"] .id-attrib p {
-    color: #a5aeb9;
-  }
-
-  html[data-theme="dark"] .id-attrib p+p {
-    color: #8a94a6;
-  }
 }
 
 /* Name/Date band: never on screen (print-only, see §6). !important beats tailwind .flex utility regardless of injection order. */
@@ -654,70 +640,32 @@ svg.tri text {
   }
 }
 
-/* ===== 7. BC visual identity footer band (DESIGN.md v2.1: supporter at bottom, artwork colors only)
-   SIZE (owner calls 2026-12-01 x3): final = V lockup (officially the PRIMARY orientation), 44px
-   canvas in a left-aligned signature row (mark left, text right, vertically centered), 18px band
-   padding. Header also carries the same mark at 36px (#bcmark) — this OVERRIDES the official
-   "top is reserved for the author" placement rule; owner-approved deviation, counterbalanced by the
-   footer limitation lines. Artwork itself unmodified. ===== */
-#bcmark {
-  height: 36px;
-  width: auto;
-  display: block;
-  flex: none;
-}
-
+/* ===== 7. Attribution band — TEXT ONLY.
+   Third-Party Branding matrix (owner, 2026-12-01): this prototype has no author/partner/supporter
+   relationship with the Province -> matrix branch 4: "provincial logos should NOT be included".
+   Artwork archived at references/bc-identity-archive/ (README = re-serve conditions).
+   Band: full-bleed ground + hairline; CONTENT kept on the 7xl column by the padding formula
+   (fixes the >1280px island seam; % resolves vs body, no 50vw scrollbar skew).
+   #141c29 / #2c3a52 mirror §5 dark surface-container-lowest + border tokens — no bespoke hexes.
+   All dark rules @media screen-wrapped so nothing can reach paper. ===== */
 #idfoot {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 26px;
   background: #ffffff;
   border-top: 1px solid #e2dfd9;
-  padding: 18px 32px;
-  max-width: 80rem;
-  margin: 0 auto;
+  padding: 20px max(32px, calc(50% - 40rem + 32px));
 }
-
-#bclockup {
-  height: 44px;
-  width: auto;
-  display: block;
-  flex: none;
-}
-
-.id-attrib {
-  max-width: 46rem;
-}
-
 .id-attrib p {
-  text-align: left;
+  margin: 0;
   font: 400 13px/1.55 "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   color: #575f67;
 }
-
-.id-attrib p+p {
-  font-size: 12px;
-  color: #575f67;
-  margin-top: 4px;
-}
+.id-attrib p + p { font-size: 12px; margin-top: 4px; }
+.id-attrib .id-cr { font-size: 12px; margin-bottom: 10px; }
 
 @media screen and (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) #idfoot {
-    background: #141c29;
-    border-top-color: #2c3a52;
-  }
+  html:not([data-theme="light"]) #idfoot { background: #141c29; border-top-color: #2c3a52; }
+  html:not([data-theme="light"]) .id-attrib p { color: #a5aeb9; }
 }
-
-html[data-theme="dark"] #idfoot {
-  background: #141c29;
-  border-top-color: #2c3a52;
-}
-
-@media (max-width: 560px) {
-  #idfoot {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
+@media screen {
+  html[data-theme="dark"] #idfoot { background: #141c29; border-top-color: #2c3a52; }
+  html[data-theme="dark"] .id-attrib p { color: #a5aeb9; }
 }
