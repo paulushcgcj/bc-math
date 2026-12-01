@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Practice</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" crossorigin="anonymous">
+<!-- Stitch 'BC Math Sheet Studio' type pairing; system stacks below cover offline -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script>(()=>{let t;try{t=localStorage.getItem('mw-theme')}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="math.css"></head><body>
+<div class="no-print"><h1 id="title">Math Practice</h1>
+<div class="ctl"><b>Topics</b> <button class="s" onclick="allT(1)">All</button><button class="s" onclick="allT(0)">None</button>
+<div class="grd" id="grd" role="group" aria-label="Grades on this sheet"></div>
+<div class="tps" id="tps"></div>
+<span class="fld"><label for="cnt">Questions per topic</label> <input type="number" id="cnt" value="5" min="1" max="30"></span>
+<span class="fld"><label for="lv">Level</label> <select id="lv"><option value="0">Mixed</option><option value="1">Easy</option><option value="2">Medium</option><option value="3">Hard</option></select></span>
+<span class="fld"><label for="seed">Seed</label> <input type="text" id="seed" size="6" maxlength="6" inputmode="numeric" placeholder="······"></span>
+<div class="acts">
+<button onclick="gen()">Generate</button>
+<button class="s" id="ansbtn" aria-pressed="false" onclick="toggleAns()">Show answers</button>
+<button onclick="pr(0)"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3h10v4H7zm-3 5h16a1.5 1.5 0 0 1 1.5 1.5V17H18v4H6v-4H2.5V9.5A1.5 1.5 0 0 1 4 8zm3 8h10v-3H7z"/></svg> Print questions only</button>
+<button class="s" onclick="pr(1)"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3h10v4H7zm-3 5h16a1.5 1.5 0 0 1 1.5 1.5V17H18v4H6v-4H2.5V9.5A1.5 1.5 0 0 1 4 8zm3 8h10v-3H7z"/></svg> Print answer key</button>
+<button class="s" onclick="document.getElementById('file').click()">Load data file…</button><input type="file" id="file" accept=".js" hidden>
+<span class="thm" role="radiogroup" aria-label="Color theme"><label><input type="radio" name="thm" value="auto">Auto</label><label><input type="radio" name="thm" value="light">Light</label><label><input type="radio" name="thm" value="dark">Dark</label></span>
+</div>
+<div class="note">Data is loaded from <code>curriculum-grade8.js</code> (same folder). Use “Load data file…” to switch to another curriculum file, e.g. grade 9. Every click on Generate creates brand-new numbers, so you can print a fresh sheet each time. For a clean print, keep Portrait and turn off “Headers and footers” in the print dialog.</div></div></div>
+<div class="pr"><h1 id="ptitle"></h1><p class="ws-meta"><span>Name: <span class="fill"></span></span><span>Date: <span class="fill"></span></span><span>Block: <span class="fill blk"></span></span><span>Score: <span class="fill sc"></span> / <span id="ptot">0</span></span></p></div>
+<div id="out"></div>
+<script src="curriculum-grade8.js"></script>
+<script src="math.js"></script>
+</body></html>

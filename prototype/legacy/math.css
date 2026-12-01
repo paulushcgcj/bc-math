@@ -1,0 +1,447 @@
+/* math.css — single implementation of clients/math/docs/DESIGN.md (mathworks v2.0.0).
+   Owned by style-specialist. Source of truth for every token hex/size: DESIGN.md "Colors".
+   Screen: "tactile paper" — warm desk canvas, white rail card + white sheet, navy #0E3566.
+   Theme: light/dark/auto three-block resolution (no flash — head boot script sets data-theme).
+   Print: always-light serif worksheet — ruled header band, 2-col packing within topics,
+   per-topic page breaks, graph-paper working boxes (one scoped print-color-adjust exact exception). */
+
+/* ============================================================================
+   1. TOKENS — invariant + light theme on :root (base block)
+   Dark values live only in the two dark blocks in section 2.
+   Print re-declares every token to the Print column in section 7 (last).
+   ============================================================================ */
+:root {
+  /* color — DESIGN.md v2 Colors table, Light column */
+  --bg-page: #FBF9F6;
+  --bg-surface: #FFFFFF;
+  --bg-raised: #F5F3F0;
+  --bg-hover: #EFEEEB;
+  --text-primary: #1B1C1A;
+  --text-secondary: #575F67;
+  --border: #E2DFD9;
+  --border-strong: #747780;
+  --primary: #0E3566;
+  --primary-hover: #2B4C7E;
+  --primary-ink: #0E3566;
+  --primary-soft: #D6E3FF;
+  --on-primary: #FFFFFF;
+  --grid-line: #E2DFD9;
+  --focus: #0E3566;
+  /* elevation — DESIGN.md "Elevation & Depth": paper depth is shadow, not tint */
+  --shadow: 0 1px 2px rgb(26 29 32 / .05);
+  --shadow-sheet: 0 4px 16px rgb(26 29 32 / .04);
+  color-scheme: light;
+
+  /* type — Google Fonts link in head (Source Serif 4 / IBM Plex Sans / JetBrains Mono);
+     full system fallbacks = same layout offline, degraded type only. Print never
+     consumes these webfonts (var(--font-print) is paper-safe). */
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --font-print: "Times New Roman", "Liberation Serif", Georgia, serif;
+
+  /* shape + space (theme-invariant) — DESIGN.md "Shapes": sm 4, md 8 */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-full: 999px;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
+}
+
+/* ============================================================================
+   2. THEME RESOLUTION — exactly three blocks (DESIGN.md "Theme system")
+   base :root is Light; auto-dark via media query; explicit dark via attribute.
+   Specificity note: both dark blocks resolve to (0,2,0); the print reset in
+   section 7 lists every theme state at (0,2,0)+ and is placed last so it wins.
+   Dark keeps the navy→ink-blue hue family; warm paper hues never appear here.
+   ============================================================================ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-page: #101620; --bg-surface: #171E29; --bg-raised: #1E2633; --bg-hover: #232D3C;
+    --text-primary: #E9ECF1; --text-secondary: #A5AEB9; --border: #2B3543; --border-strong: #68727E;
+    --primary: #86ABE8; --primary-hover: #9EBDF7; --primary-ink: #9EBDF7; --primary-soft: #23324C;
+    --on-primary: #0A1220; --grid-line: #2B3543; --focus: #9EBDF7;
+    --shadow: none; --shadow-sheet: none; /* dark depth = surface steps + borders, no shadows */
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg-page: #101620; --bg-surface: #171E29; --bg-raised: #1E2633; --bg-hover: #232D3C;
+  --text-primary: #E9ECF1; --text-secondary: #A5AEB9; --border: #2B3543; --border-strong: #68727E;
+  --primary: #86ABE8; --primary-hover: #9EBDF7; --primary-ink: #9EBDF7; --primary-soft: #23324C;
+  --on-primary: #0A1220; --grid-line: #2B3543; --focus: #9EBDF7;
+  --shadow: none; --shadow-sheet: none;
+  color-scheme: dark;
+}
+
+/* ============================================================================
+   3. BASE / DOCUMENT — screen ("tactile paper" desk canvas)
+   ============================================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  max-width: 52rem;
+  padding: var(--sp-5) 20px;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+}
+/* theme-change transition (150ms) — surfaces whose color/bg flip with the theme */
+body, .ctl, #tps label, .tgroup h3, .grade-chip, .fld input, .fld select, #seed,
+.ctl button, #ansbtn, .thm, .thm label, #out, #out h2, #out h2 .gt, .sol, .note,
+.note code, table.t, table.t th, table.t td, .q .katex, .sol .katex, .q .marks {
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* !important so this beats the id/class-scoped transition rule above */
+  *, *::before, *::after { transition: none !important; }
+}
+/* focus ring — never remove without a substitute */
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* KaTeX integration (DESIGN.md "KaTeX rules") — no .katex color rules; inherit only */
+.q, .sol, .katex { color: inherit; }
+.katex { font-size: 1.12em; }
+.q, .sol li { line-height: 1.7; }
+.katex-display { margin: 8px 0; overflow-x: auto; }
+/* v2 chip language — wrap-level band on inline formulas (screen only; internals untouched) */
+.q .katex, .sol .katex { padding: 1px 6px; border-radius: var(--radius-sm); background: var(--bg-raised); }
+
+/* ============================================================================
+   4. SCREEN — builder split (rail + sheet) at ≥960px; stacked below
+   ============================================================================ */
+@media (min-width: 960px) {
+  body {
+    display: grid;
+    grid-template-columns: minmax(320px, 380px) minmax(0, 1fr);
+    gap: var(--sp-6);
+    align-items: start;
+    max-width: 78rem;
+    padding: var(--sp-6) var(--sp-5);
+  }
+  .no-print { grid-column: 1; }
+  #out { grid-column: 2; margin-top: 0; }
+}
+
+.no-print h1#title { margin: 0 0 var(--sp-4); font-family: var(--font-display); font-size: 30px; font-weight: 600; line-height: 1.25; }
+
+/* config rail — one white ruled card */
+.ctl {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--sp-4);
+  margin-bottom: var(--sp-5);
+  box-shadow: var(--shadow);
+}
+.ctl > b { font-weight: 600; margin-right: var(--sp-2); }
+
+/* grade chip row (#grd) — navy tint when checked; radios hidden-but-focusable
+   like .thm, so the whole :has() block is @supports-guarded: no support = native
+   checkboxes stay visible inside plain chips (state remains perceivable). */
+#grd { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--sp-2); }
+#grd .grade-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; cursor: pointer; user-select: none;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--bg-surface); color: var(--text-primary);
+  font-size: 13px; font-weight: 500;
+}
+#grd .grade-chip:hover { background: var(--bg-hover); }
+@supports selector(:has(*)) {
+  #grd input[type="checkbox"] { appearance: none; -webkit-appearance: none; width: 0; height: 0; margin: 0; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+  #grd .grade-chip:has(input:checked) { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-ink); }
+  #grd .grade-chip:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 1px; }
+}
+
+/* topic grid — per-grade .tgroup containers inside #tps; display:contents lets the
+   h3 caption own a full grid row while the labels flow as chips underneath.
+   No .tgroup (pre-v2 markup) degrades to the same chip grid. */
+#tps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 6px var(--sp-2);
+  margin-top: var(--sp-2);
+}
+.tgroup { display: contents; }
+.tgroup h3 {
+  grid-column: 1 / -1;
+  margin: var(--sp-3) 0 0;
+  font-family: var(--font-display); font-size: 14px; font-weight: 600; line-height: 1.4;
+  color: var(--text-secondary);
+}
+#tps > .tgroup:first-child h3 { margin-top: 0; }
+#tps label {
+  display: flex; align-items: center; gap: var(--sp-2);
+  padding: 4px 8px; cursor: pointer;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--bg-surface); color: var(--text-primary); font-size: 14px;
+}
+#tps label:hover { background: var(--bg-hover); }
+#tps input[type="checkbox"] { accent-color: var(--primary); margin: 0; }
+@supports selector(:has(*)) {
+  #tps label:has(input:checked) { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-ink); }
+}
+
+/* fields */
+.fld { display: inline-flex; align-items: baseline; gap: 6px; margin: var(--sp-2) var(--sp-4) 0 0; }
+.fld > label { color: var(--text-secondary); font-size: 14px; }
+.fld input, .fld select {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  color: var(--text-primary);
+  font: inherit;
+}
+#cnt { width: 72px; }
+/* seed input — 6 characters of content (box-sizing:content-box keeps 6ch usable
+   with padding on top), mono type, tabular digits; blank = random (engine owns) */
+#seed {
+  box-sizing: content-box; width: 6ch; padding: 7px 8px;
+  background: var(--bg-surface); border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm); color: var(--text-primary);
+  font-family: var(--font-mono); font-size: 14px; font-variant-numeric: tabular-nums;
+}
+#cnt { font-variant-numeric: tabular-nums; }
+#seed::placeholder { color: var(--text-secondary); }
+
+/* action row */
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) 10px; margin-top: var(--sp-3); }
+.ctl button {
+  display: inline-flex; align-items: center; gap: 7px;
+  min-height: 38px; padding: 9px var(--sp-4);
+  border: 0; border-radius: var(--radius-sm);
+  background: var(--primary); color: var(--on-primary);
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+.ctl button:not(.s):hover { background: var(--primary-hover); }
+.ctl button.s { background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-strong); }
+.ctl button.s:hover { background: var(--bg-hover); }
+.ctl button:active { transform: translateY(1px); }
+.ic { flex: none; width: 15px; height: 15px; fill: currentColor; }
+#file { display: none; }
+
+/* Answers toggle — state driven ONLY by aria-pressed (never label text) */
+#ansbtn[aria-pressed="true"] { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-ink); }
+
+/* Theme segmented pill radiogroup — :has() enhancements guarded so no-support = plain radio trio */
+.thm {
+  display: inline-flex; padding: 2px;
+  border: 1px solid var(--border-strong); border-radius: var(--radius-full);
+  background: var(--bg-raised);
+}
+.thm label {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12.5px; padding: var(--sp-1) 10px;
+  border-radius: var(--radius-full);
+  color: var(--text-secondary); cursor: pointer; user-select: none;
+}
+@supports selector(:has(*)) {
+  .thm input[type="radio"] { appearance: none; -webkit-appearance: none; width: 0; height: 0; margin: 0; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+  .thm label:has(input:checked) { background: var(--bg-surface); color: var(--text-primary); box-shadow: 0 1px 2px rgb(26 29 32 / .10); }
+  .thm label:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 1px; }
+}
+
+.note { margin-top: var(--sp-3); max-width: 70ch; font-size: 13px; color: var(--text-secondary); }
+.note code {
+  font-family: var(--font-mono); font-size: 12px;
+  background: var(--bg-raised); border: 1px solid var(--border);
+  border-radius: 4px; padding: 1px 5px;
+}
+
+/* output sheet — literal paper on the desk */
+#out {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 28px 32px;
+  margin-top: var(--sp-5);
+  box-shadow: var(--shadow-sheet);
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+/* topic eyebrow (Stitch "BC MATHEMATICS" voice) */
+#out h2 { margin: var(--sp-5) 0 var(--sp-3); padding-bottom: var(--sp-2); border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600; line-height: 1.4; text-transform: uppercase; letter-spacing: .08em; color: var(--primary-ink); }
+#out > h2:first-child { margin-top: 0; }
+#out > p { color: var(--text-secondary); font-size: 14px; }
+/* grade tag chip inside the eyebrow ("Gr 7") — small navy outline, inherits span flow */
+#out h2 .gt {
+  display: inline-block; vertical-align: 2px; margin-right: var(--sp-2);
+  padding: 1px 7px; border: 1px solid var(--primary); border-radius: var(--radius-sm);
+  color: var(--primary-ink); font-size: 11px; font-weight: 600;
+  text-transform: none; letter-spacing: .02em;
+}
+
+/* question block — v2: unboxed flow content on the sheet */
+.qa { margin-bottom: var(--sp-4); }
+.q { font-size: 16px; line-height: 1.7; }
+.q > b { font-family: var(--font-mono); font-weight: 500; color: var(--primary); font-variant-numeric: tabular-nums; }
+/* [n marks] badge — right-aligned on the question line, graphite mono label-sm (screen) */
+.q .marks { float: right; margin-left: var(--sp-2); font-family: var(--font-mono); font-size: 13px; font-weight: 500; line-height: 1.5; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+/* Working space — HARD: no blank gaps on screen */
+.space { display: none; }
+
+/* Solution box — hidden until body.show */
+.sol { display: none; }
+body.show .sol {
+  display: block; margin-top: var(--sp-2); padding: 10px 14px;
+  background: var(--bg-raised); border-left: 3px solid var(--primary);
+  border-radius: var(--radius-sm); color: var(--text-primary);
+}
+.sol b:first-child { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--primary-ink); }
+.sol ol { margin: 6px 0 8px; padding-left: 22px; font-size: 14px; line-height: 1.7; color: var(--text-primary); }
+.sol ol li::marker { font-family: var(--font-mono); font-size: 13px; color: var(--text-secondary); }
+/* ANSWER chip band = --primary-soft on the label (Stitch #D6E3FF chip; markup has no
+   span around the answer value, so the chip rides the "Answer:" label — ledger) */
+.sol b:not(:first-child) { display: inline-block; background: var(--primary-soft); color: var(--primary-ink); border-radius: var(--radius-sm); padding: 0 6px; font-weight: 700; }
+
+/* Offline KaTeX fallback fraction (JS emits <span class=fr><i>n</i><b>d</b></span>) */
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.1; font-size: .9em; font-family: var(--font-mono); }
+.fr > i { border-bottom: 1.5px solid currentColor; padding: 0 .2em; font-style: normal; }
+.fr > b { padding: 0 .2em; font-weight: inherit; }
+
+/* Tables + triangle diagrams — theme-aware via currentColor */
+table.t { border-collapse: collapse; margin: var(--sp-2) 0; font-size: 15px; color: var(--text-primary); }
+table.t th, table.t td { border: 1px solid var(--border); padding: var(--sp-1) 10px; text-align: center; }
+table.t th { background: var(--bg-raised); font-weight: 600; }
+svg.tri { color: var(--text-primary); overflow: visible; }
+svg.tri polygon, svg.tri path { stroke: currentColor; }
+svg.tri text { fill: currentColor; font-family: var(--font-body); }
+
+/* Print-only header stays invisible on screen */
+.pr { display: none; }
+
+/* Responsive — <640px: single-column, ≥44px touch targets */
+@media (max-width: 639.98px) {
+  #tps { grid-template-columns: 1fr; }
+  #tps label, #grd .grade-chip { min-height: 44px; }
+  .acts { gap: var(--sp-2); }
+  .ctl button { flex: 1 1 auto; justify-content: center; min-height: 44px; }
+  .fld input, .fld select { min-height: 44px; }
+  #seed { min-height: 44px; }
+  .thm label { min-height: 44px; }
+}
+
+/* ============================================================================
+   5. PRINT HEADER (.pr) — reveal contract for section 7
+   ============================================================================ */
+/* (styles applied inside @media print only) */
+
+/* ============================================================================
+   6. NOTE — print is the worksheet spec; @media print overrides everything and
+   is placed LAST so no prefers-color-scheme / data-theme value survives to paper.
+   ============================================================================ */
+
+/* ============================================================================
+   7. PRINT WORKSHEET — always light, classic serif, ink-frugal (pt/mm only).
+   No webfonts on paper; no fills except the scoped .space grid (Print §5).
+   ============================================================================ */
+@media print {
+  /* 7a. Token reset — selector list matches every theme state at (0,2,0)+ and is
+     LAST in the file, so it beats the dark blocks regardless of the chosen theme.
+     "—" (unused-on-paper) tokens are neutralized so no dark value survives either. */
+  :root, :root:not([data-theme]), :root[data-theme="light"], :root[data-theme="dark"] {
+    --bg-page: #FFFFFF; --bg-surface: #FFFFFF; --bg-raised: #FFFFFF; --bg-hover: #FFFFFF;
+    --text-primary: #111111; --text-secondary: #555555; --border: #999999; --border-strong: #111111;
+    --primary: #111111; --primary-hover: #111111; --primary-ink: #111111; --primary-soft: #FFFFFF;
+    --on-primary: #FFFFFF; --grid-line: #E2DFD9; --focus: #111111;
+    --shadow: none; --shadow-sheet: none;
+    color-scheme: light;
+  }
+
+  /* 7b. Page geometry + document. Margin-box footer "Page n of m": supported in
+     Chrome/Edge 131+ only (MDN BCD, checked 2026-11); Firefox/Safari ignore the
+     nested rules entirely → no footer, browser headers/footers cover them (.note
+     copy stays honest for both groups). No JS page-count hack. */
+  @page {
+    size: Letter portrait;
+    margin: 19mm 18mm 20mm;
+    @bottom-left { content: "Aligned with the BC Mathematics curriculum"; font-family: "Times New Roman", "Liberation Serif", Georgia, serif; font-size: 8pt; color: #555555; }
+    @bottom-right { content: "Page " counter(page) " of " counter(pages); font-family: "Times New Roman", "Liberation Serif", Georgia, serif; font-size: 8pt; color: #555555; }
+  }
+  html { background: #FFFFFF; }
+  body {
+    display: block; max-width: none; padding: 0; margin: 0;
+    background: #FFFFFF; color: var(--text-primary);
+    font-family: var(--font-print); font-size: 12pt; line-height: 1.5;
+  }
+  /* default everything to economy; the ONE exception is .space (7f), which wins by
+     class specificity — never grant the exact keyword anywhere else */
+  * { print-color-adjust: economy; -webkit-print-color-adjust: economy; }
+
+  /* 7c. Hide the screen drafting table; reveal the print header band */
+  .no-print { display: none; }
+  .pr { display: block; padding-bottom: 3mm; margin-bottom: 6mm; border-bottom: 1mm solid var(--grid-line); }
+  /* eyebrow pill — hairline border, never a solid slab (ink-safe with backgrounds off) */
+  .pr::before {
+    content: "BC MATHEMATICS • PRACTICE SHEET";
+    display: inline-block; margin-bottom: 2.5mm;
+    font-size: 8pt; font-weight: 600; text-transform: uppercase; letter-spacing: .14em;
+    color: var(--text-secondary);
+    border: .75pt solid var(--border-strong); border-radius: 2mm; padding: .5mm 2mm;
+  }
+  body.key .pr::before { content: "ANSWER KEY"; }
+  #ptitle { margin: 0 0 2mm; font-family: var(--font-print); font-size: 16pt; font-weight: 700; text-align: left; color: var(--text-primary); }
+  p.ws-meta { display: flex; flex-wrap: wrap; gap: 2mm 8mm; margin: 0; font-family: var(--font-print); font-size: 10pt; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+  /* generic span layout: Name/Date/Score (v1) and a future Block: slot both fit */
+  .ws-meta > span { flex: 1 1 auto; min-width: 36mm; }
+  .fill { display: inline-block; min-width: 40mm; border-bottom: .75pt solid var(--border-strong); }
+  .fill.sc { min-width: 12mm; }
+  .fill.blk { min-width: 20mm; }
+  #ptot { font-size: 12pt; font-weight: 400; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+
+  /* 7d. Two-column packing WITHIN each topic + per-topic fresh page (hard req):
+     column-span:all isolates each h2 so break-before:page survives the packing;
+     the first topic flows under the header band. Fallback if an engine mishandles
+     columns × paged media: drop #out columns to 1 — still spec-compliant, taller. */
+  #out { display: block; max-width: none; margin: 0; padding: 0; background: #FFFFFF; border: 0; border-radius: 0; box-shadow: none; columns: 2; column-gap: 8mm; }
+  #out h2 { column-span: all; break-before: page; break-after: avoid; margin: 0 0 5mm; padding: 0; border: 0; font-size: 12pt; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text-primary); }
+  #out > h2:first-child { break-before: auto; }
+  #out h2 .gt { font-family: var(--font-print); font-size: 8pt; padding: 0 1.5mm; border: .75pt solid var(--border-strong); border-radius: 1mm; color: var(--text-primary); vertical-align: 1.5pt; letter-spacing: .05em; }
+
+  /* 7e. Question blocks — flow content on the paper, no fills/shadows */
+  .qa { break-inside: avoid; margin: 0 0 8mm; padding: 0; border: 0; background: none; box-shadow: none; }
+  .q { font-size: 12pt; line-height: 1.5; color: var(--text-primary); }
+  .q > b { font-family: var(--font-print); font-weight: 700; color: var(--text-primary); } /* mono webfonts never enter print */
+  .q .marks { float: right; margin-left: 2mm; font-family: var(--font-print); font-size: 8.5pt; font-weight: 400; color: var(--text-primary); border: .5pt solid var(--border-strong); border-radius: 1mm; padding: 0 1.5mm; }
+  #out > p { font-size: 12pt; color: var(--text-primary); }
+
+  /* 7f. Working space — graph-paper box (Print §5). The ONLY scoped exact value
+     in this file: gridlines are the sheet's functional
+     core, not decoration; ~30% alpha #E2DFD9 strokes on 5mm cells survive economy
+     printing as faint guides. If an engine still drops them, the 1px border keeps
+     it a working box. body.key hides it. */
+  .space {
+    display: block; height: 48mm; border: 1px solid var(--grid-line); border-radius: 0;
+    background:
+      repeating-linear-gradient(to right, color-mix(in srgb, var(--grid-line) 30%, transparent) 0 .5px, transparent .5px 5mm),
+      repeating-linear-gradient(to bottom, color-mix(in srgb, var(--grid-line) 30%, transparent) 0 .5px, transparent .5px 5mm);
+    print-color-adjust: exact;
+  }
+  body.key .space { display: none; }
+
+  /* 7g. Solutions — off for questions-only print (incl. body.show leak guard:
+     body.show .sol (0,2,0) must be re-listed here or it would beat a bare .sol);
+     ink-only hairline boxes for the answer key */
+  .sol, body.show .sol { display: none; background: none; }
+  body.key .sol { display: block; margin-top: 2mm; padding: 2mm 3mm; border: .75pt solid var(--border-strong); border-radius: 0; background: none; box-shadow: none; color: var(--text-primary); break-inside: avoid; }
+  body.key .sol b:first-child { font-size: 8.5pt; letter-spacing: .08em; color: var(--text-primary); }
+  body.key .sol ol { font-size: 11pt; line-height: 1.45; }
+  body.key .sol ol li::marker { font-family: var(--font-print); color: var(--text-secondary); }
+  /* ANSWER chip prints as a hairline box, never the #D6E3FF fill (screen-only) */
+  body.key .sol b:not(:first-child) { background: none; color: var(--text-primary); border: .5pt solid var(--border-strong); border-radius: 1mm; padding: 0 1.5mm; }
+
+  /* 7h. Math + fallback + tables/diagrams on the serif sheet (pt only, ink only) */
+  .katex { font-size: 1.05em; }
+  .q .katex, .sol .katex { background: none; padding: 0; } /* chip bands are screen-only; ink economy */
+  .q, .sol li { line-height: 1.5; }
+  .fr { color: var(--text-primary); font-family: var(--font-print); }
+  table.t { font-size: 11pt; color: var(--text-primary); }
+  table.t th, table.t td { border: .75pt solid var(--border-strong); padding: 1mm 3mm; }
+  table.t th { background: none; }
+  svg.tri { color: var(--text-primary); }
+  svg.tri text { font-family: var(--font-print); }
+}
