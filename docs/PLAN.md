@@ -188,7 +188,7 @@ User verdict: shipped v2 CSS ≠ Stitch design (left selector, colors, shell all
 1. **Approval step (NOW):** verbatim Stitch captures served as static mocks at `prototype/ui/` (builder/student-sheet/answer-key + launcher). Tailwind CDN + captured config + Google fonts + Material Symbols, exactly as Stitch shipped. Their inline scripts are cosmetic demos only; all replaced at wiring.
    Review: http://10.0.0.131:8008/math/prototype/ui/
 2. **After approval — DOM rebuild:** real `index.html` structure rebuilt 1:1 from approved mock DOM (nav shell, 340px rail cards, live-preview canvas, sheet header/footer). No styling improvisation.
-3. **After DOM — wiring:** engine v3 hooks map onto the new structure (grade select/chips per mock's Grade Level card + our multi-grade reality, big-idea rows → topic checkboxes per grade, difficulty 3-seg → lv, slider+stepper → cnt, paper options → show-answers/grid/print toggles, Generate → gen(), Live Preview → #out). Print output then styled to screen 04.
+3. **After DOM — wiring:** engine v3 hooks map onto the new structure (grade select/chips per mock's Grade Level card + our multi-grade reality, big-idea rows → topic checkboxes per grade, difficulty 3-seg → lv, slider+stepper → cnt, paper options → show-answers/grid/print toggles, Generate → gen(), Live Preview → #out). Print output then styled to screen 04 semantics, revised by owner to ONE-COLUMN (writing space) with per-topic page breaks.
 4. **Decision needed at wiring:** keep Tailwind runtime in the real page (guaranteed fidelity, needs CDN online) vs hand-port used utilities to plain CSS (offline-resilient, workspace tradition). Flag for user.
 Existing v1/v2 CSS+engine stay live at /math/prototype/index.html untouched until the new DOM passes approval.
 
@@ -198,7 +198,7 @@ Existing v1/v2 CSS+engine stay live at /math/prototype/index.html untouched unti
 2. ~~Lane 1/Lane 2~~ DONE-then-superseded for styling; engine v3 mechanics (seeds, marks, multi-grade) carry into the wiring step §12.3.
 2. Lane 1 math.css v2 (style-specialist; feed them: DESIGN.md v2.0 "Colors" v2 table + "Print Worksheet" + diff map A–G + §6 headline above) ∥ Lane 2 markup/JS (me/engine owner). Disjoint files, parallel-safe.
 3. Build `tools/extract-bc-curriculum.mjs` + JSON DB (postgres-free; plain Node) → wire `bcRef` into grade-8 file, then P1 grade-7 file.
-4. Engine v3 multi-catalog + selection UI → gates §7. Include the **columns×pagination audit** (print PDF in Chrome headless: verify 2-col packing never straddles a topic break).
+4. Engine v3 multi-catalog + selection UI → gates §7. Include the pagination audit (print PDF in Chrome headless: verify 1-col flow never straddles a topic break).
 5. Lane 4 EGM fresh-eyes → fix findings → final report vs requirements.
 6. Session-end: Memory summarize; update this plan's §1/§6 status rows if layout changes.
 
@@ -253,3 +253,8 @@ Review lanes RUNNING now: style-specialist (ses_dcd77d754ffeCUzbTnklY1Mad1) = ca
 - Playwright caveats learned: MetaMask extension breaks locator actionability → drive via page.evaluate(gen(); el.click()); CDP printToPDF blocked in MCP session → use `chromium --headless=new --print-to-pdf` from shell for §7 gate 3.
 - Baselines: /tmp/opencode/math-baselines/ (before-* + partial after-* from v1); backups /tmp/opencode/math-pre-consolidation/. tmp = volatile — if gone, re-capture before-shots are impossible; after-shots regenerate anytime.
 - No open subagents running; nothing blocked. Next actor: user answers §8 → kick off Lane 1 delegation.
+
+
+## 16. Web Components migration plan (2026-12-01)
+
+Executable plan lives at `~/Plans/paulushc/client-works/web-components-migration/` (INDEX + slices S−1..S7 + gates G-0..G-6 + harnesses). Status: revised after unbiased code challenge + goldfish gate (needs-work → folded); re-review pending. Owner decisions AM-1 deferred-everywhere / AM-2 S7 self-host CSS later / AM-3 URL fidelity in S6. Entry gate: AAA lane merged → capture baselines → S−1+S0 first frozen session. Repo-side invariants this plan protects: print lane (§6 chains), §5 pair symmetry, seed reproducibility, deep links, brass/Graphite palette lock.
