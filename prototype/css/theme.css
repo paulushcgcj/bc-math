@@ -209,6 +209,25 @@ svg.tri text {
   }
 }
 
+/* ===== 4b. skip link (WCAG 2.4.1) — offscreen until focused; lands on the
+   sheet host (tabindex=-1 makes the custom element a valid focus target). ===== */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: #0e3566;
+  color: #ffffff;
+  padding: .5rem 1rem;
+  border-radius: .25rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: .5rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
 
   *,

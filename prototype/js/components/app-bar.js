@@ -27,7 +27,7 @@ export class AppBar extends HTMLElement {
         <theme-toggle class="thm hidden sm:flex items-center gap-space-xs bg-surface-container-low rounded-lg p-space-xs" role="radiogroup"
           aria-label="Color theme"></theme-toggle>
         <button type="button" id="print-top"
-          class="bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low font-label-lg text-label-lg px-space-md py-space-xs rounded-lg flex items-center gap-space-xs transition-colors"><span
+          class="bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low font-label-lg text-label-lg px-space-md py-space-xs rounded-lg flex items-center gap-space-xs transition-colors"><span aria-hidden="true"
             class="material-symbols-outlined text-[18px]">print</span>Print / Export PDF</button>
       </div>
     </div>

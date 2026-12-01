@@ -24,6 +24,8 @@ export class PaperSize extends HTMLElement {
       this.innerHTML = `<div class="grid grid-cols-2 gap-space-xs bg-surface-container-low p-space-xs rounded-lg">` +
         FORMATS.map(([v, label]) => `<button class="${BTN}" data-paper="${v}" type="button">${label}</button>`).join('') +
         `</div>`;
+      this.setAttribute('role', 'group');
+      this.setAttribute('aria-label', 'Paper size');
     }
     if (this.__value == null) this.__value = this.#stored();
     this.#apply();

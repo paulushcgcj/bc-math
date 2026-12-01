@@ -18,13 +18,13 @@ export class GradeRails extends HTMLElement {
     if (!this.childElementCount) {
       this.innerHTML = `<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
             <div class="flex items-center justify-between">
-              <label class="font-label-lg text-label-lg text-on-surface" for="grade-select">Grades on this sheet</label>
-              <span class="font-label-sm text-label-sm text-primary" id="grade-hint">Loaded</span>
+              <span class="font-label-lg text-label-lg text-on-surface" id="grade-group-label">Grades on this sheet</span>
+              <span class="font-label-sm text-label-sm text-primary" id="grade-hint" aria-live="polite">Loaded</span>
             </div>
-            <div id="grade-chips" class="flex flex-wrap gap-space-xs"></div>
+            <div id="grade-chips" class="flex flex-wrap gap-space-xs" role="group" aria-labelledby="grade-group-label"></div>
             <button
               class="text-left px-space-md py-space-sm rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-body-md text-body-md transition-colors flex items-center gap-space-xs"
-              id="load-data-btn" type="button"><span
+              id="load-data-btn" type="button"><span aria-hidden="true"
                 class="material-symbols-outlined text-[18px]">upload_file</span>Load another grade file…</button>
             <input type="file" id="file" accept=".js" hidden>
           </section>`;

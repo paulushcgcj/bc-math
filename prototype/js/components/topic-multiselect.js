@@ -20,7 +20,7 @@ export class TopicMultiselect extends HTMLElement {
               <span class="font-label-lg text-label-lg text-on-surface">Topics <span
                   class="text-on-surface-variant font-body-sm text-body-sm">(select any — each starts a new
                   page)</span></span>
-              <span class="material-symbols-outlined text-on-surface-variant text-[18px]">menu_book</span>
+              <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant text-[18px]">menu_book</span>
             </div>
             <div class="flex flex-col gap-space-xs" id="tps"></div>
           </section>`;
