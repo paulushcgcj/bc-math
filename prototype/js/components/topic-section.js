@@ -1,7 +1,10 @@
 /* <topic-section> — WC-2 (AM-7): composes question-blocks, owns its heading and
    print footer. Self-sufficient for its content: given .data it renders heading,
    children (creating + hydrating each <question-block> synchronously), and footer.
-   Root class string is byte-identical to the legacy <section class="topic…">
+   WC-3b: question grid is a real <ol> (role=list for Safari's list-style:none
+   semantics strip; start=first global number) with question-blocks wrapped in
+   <li class="q-item"> — AT hears "item 7 of 29", pixels stay identical because
+   Tailwind preflight already resets ol/li markers/padding. Root class string is byte-identical to the legacy <section class="topic…">
    output (D6) so §5/§6 print + spacing selectors keep matching. No events. */
 import { esc } from '../helpers.js';
 import './question-block.js';
@@ -18,13 +21,16 @@ export class TopicSection extends HTMLElement {
       ? `<span class="gt font-label-sm text-label-sm text-on-primary bg-primary px-space-sm py-px rounded">${esc('Gr ' + d.grade)}</span>`
       : '';
     this.innerHTML = `<h2 class="flex items-center gap-space-sm font-label-sm text-label-sm text-primary uppercase tracking-[0.12em]">${gt}<span>${esc(d.topic.n)}</span></h2>
-<div class="qgrid flex flex-col gap-space-md"></div>
+<ol class="qgrid list-none flex flex-col gap-space-md" role="list"${d.questions.length ? ` start="${d.questions[0].n}"` : ""}></ol>
 <div class="topic-foot flex items-center justify-between pt-space-md border-t border-outline-variant"><span class="font-body-sm text-body-sm text-on-surface-variant">Aligned with the British Columbia Mathematics Curriculum</span><span class="font-label-sm text-label-sm text-on-surface-variant">Sheet #${esc(d.sheetId)}</span></div>`;
     const grid = this.querySelector('.qgrid');
     for (const q of d.questions) {
+      const li = document.createElement('li');
+      li.className = 'q-item break-inside-avoid';           // WC-3b: list semantics; visual zero (preflight already resets ol/li)
       const qb = document.createElement('question-block');
       qb.className = 'qa break-inside-avoid flex flex-col gap-space-sm'; // D6 class continuity
-      grid.appendChild(qb);
+      li.appendChild(qb);
+      grid.appendChild(li);
       qb.data = q; // synchronous render inside the detached tree; attach-ready
     }
   }

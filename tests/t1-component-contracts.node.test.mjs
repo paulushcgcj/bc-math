@@ -57,3 +57,12 @@ test('T1 theme.css :where display rule covers both custom-element tags', async (
     'the :where rule must include BOTH question-block and topic-section with display: block',
   );
 });
+
+test('T1 WC-3b: topic-section grid is a real ordered list with li-wrapped questions', async () => {
+  const ce = await fetchText('js/components/topic-section.js');
+  assert.match(ce, /<ol class="qgrid list-none/, 'qgrid must be <ol> with list-none');
+  assert.match(ce, /role="list"/, 'explicit list role (Safari strips implicit role when list-style is none)');
+  assert.match(ce, /start="\$\{d\.questions\[0\]\.n\}"/, 'ol numbering starts at the section\'s first global question number');
+  assert.match(ce, /li\.className = 'q-item break-inside-avoid'/, 'each question sits in an li that survives page breaks');
+  assert.match(ce, /qb\.className = 'qa break-inside-avoid flex flex-col gap-space-sm'/, 'D6: qa class string untouched on the component host');
+});
