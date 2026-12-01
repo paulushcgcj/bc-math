@@ -77,7 +77,7 @@
             </div>
             <div id="grade-chips" class="flex flex-wrap gap-space-xs"></div>
             <button
-              class="topic-btn text-left px-space-md py-space-sm rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-body-md text-body-md transition-colors flex items-center gap-space-xs"
+              class="text-left px-space-md py-space-sm rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-body-md text-body-md transition-colors flex items-center gap-space-xs"
               id="load-data-btn" type="button"><span
                 class="material-symbols-outlined text-[18px]">upload_file</span>Load another grade file…</button>
             <input type="file" id="file" accept=".js" hidden>
@@ -96,18 +96,7 @@
           <section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
             <div class="flex flex-col gap-space-sm">
               <span class="font-label-lg text-label-lg text-on-surface">Difficulty Level</span>
-              <div class="grid grid-cols-3 gap-space-xs bg-surface-container-low p-space-xs rounded-lg"
-                id="difficulty-group">
-                <button
-                  class="diff-btn py-space-xs px-space-sm rounded-lg font-label-sm text-label-sm transition-colors"
-                  data-diff="1" type="button">Standard</button>
-                <button
-                  class="diff-btn py-space-xs px-space-sm rounded-lg font-label-sm text-label-sm transition-colors"
-                  data-diff="3" type="button">Challenge</button>
-                <button
-                  class="diff-btn py-space-xs px-space-sm rounded-lg font-label-sm text-label-sm transition-colors"
-                  data-diff="0" type="button">Mixed</button>
-              </div>
+              <difficulty-segment id="difficulty-group" class="grid grid-cols-3 gap-space-xs bg-surface-container-low p-space-xs rounded-lg" storage-key="mw-difficulty"></difficulty-segment>
             </div>
             <div class="flex flex-col gap-space-sm">
               <div class="flex items-center justify-between">
