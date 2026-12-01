@@ -11,6 +11,9 @@ import './components/practice-sheet.js';
 import './components/difficulty-segment.js';
 import './components/theme-toggle.js';
 import './components/count-stepper.js';
+import './components/app-bar.js';
+import './components/paper-options.js';
+import './components/sheet-actions.js';
 import './components/topic-section.js';
 
 const MIN_Q = 1, MAX_Q = 12;
@@ -37,14 +40,11 @@ const els = {
   curriculaChip: $id('curricula-chip'),
   tps: $id('tps'),
   countStepper: document.querySelector('count-stepper'),
-  optHeader: $id('opt-header'),
-  optGrid: $id('opt-grid'),
-  optAnswers: $id('opt-answers'),
+  paperOptions: document.querySelector('paper-options'),
   badgeDiff: $id('preview-badge-diff'),
   badgeCount: $id('preview-badge-count'),
-  generate: $id('generate-btn'),
-  print: $id('print-btn'),
-  printTop: $id('print-top'),
+  sheetActions: document.querySelector('sheet-actions'),
+  appBar: document.querySelector('app-bar'),
   sheetNumber: $id('sheet-number'),
   ptitle: $id('ptitle'),
   wsHead: $id('ws-head'),
@@ -54,7 +54,6 @@ const els = {
   ptot: $id('ptot'),
   sheetScore: document.querySelector('#ws-head b'),
   file: $id('file'),
-  tabs: [...document.querySelectorAll('.tab-btn')],
 };
 
 /* ===== rendering the rail ===== */
@@ -127,15 +126,8 @@ function syncBadges(totalQuestions, totalMarks) {
 function syncChrome() {
   document.body.classList.toggle('no-header', !state.header);
   document.body.classList.toggle('key', state.answers);
-  els.optAnswers.checked = state.answers;
-  els.tabs.forEach((t) => {
-    const active = (t.dataset.key === 'key') === state.answers;
-    t.classList.toggle('bg-primary', active);
-    t.classList.toggle('text-on-primary', active);
-    t.classList.toggle('font-bold', active);
-    t.classList.toggle('text-on-surface-variant', !active);
-    t.setAttribute('aria-current', active ? 'page' : 'false');
-  });
+  if (els.paperOptions) els.paperOptions.values = { header: state.header, grid: state.grid, answers: state.answers };  // silent paint (purity)
+  if (els.appBar) els.appBar.mode = state.answers ? 'key' : 'student';                                                    // tabs paint inside app-bar
 }
 
 /* ===== generation ===== */
@@ -202,14 +194,20 @@ function syncUrl(){const p=new URLSearchParams();p.set('s',String(state.seed));p
 function bindRail() {
   els.countStepper.addEventListener('change', (e) => { state.count = e.detail.value; });  // deferred regen (AM-1)
   els.diffSeg.addEventListener('change', (e) => { state.difficulty = e.detail.value; syncBadges(null, null); });  // deferred regen (AM-1): chrome only
-  els.optHeader.addEventListener('change', () => { state.header = els.optHeader.checked; syncChrome(); });
-  els.optGrid.addEventListener('change', () => { state.grid = els.optGrid.checked; generate(); });
-  els.optAnswers.addEventListener('change', () => { state.answers = els.optAnswers.checked; syncChrome(); generate(); });
-  els.tabs.forEach((t) => t.addEventListener('click', () => { state.answers = t.dataset.key === 'key'; syncChrome(); generate(); }));
-  els.generate.addEventListener('click', () => { state.seed = Date.now() % 1000000; generate(); });
+  els.paperOptions.addEventListener('options-change', (e) => {   // per-option regen policy stays in the controller (AM-1)
+    const v = e.detail;
+    const gridChanged = v.grid !== state.grid;
+    const answersChanged = v.answers !== state.answers;
+    state.header = v.header; state.grid = v.grid; state.answers = v.answers;
+    if (gridChanged) generate();
+    else if (answersChanged) { syncChrome(); generate(); }
+    else syncChrome();
+  });
+  els.appBar.addEventListener('mode-change', (e) => { state.answers = e.detail.mode === 'key'; syncChrome(); generate(); });  // tab switch regenerates (AM-1)
+  els.sheetActions.addEventListener('generate-request', () => { state.seed = Date.now() % 1000000; generate(); });
   const doPrint = () => { if (!els.out.children.length) generate(); window.print(); };
-  els.print.addEventListener('click', doPrint);
-  els.printTop.addEventListener('click', doPrint);
+  els.sheetActions.addEventListener('print-request', doPrint);
+  els.appBar.addEventListener('print-request', doPrint);
   $id('load-data-btn').addEventListener('click', () => els.file.click());
   els.file.addEventListener('change', (e) => {
     const f = e.target.files[0];
@@ -255,8 +253,7 @@ function boot() {
   renderGradeChips();
   renderTopicList();
   bindRail();
-  els.optGrid.checked = state.grid;
-  els.optHeader.checked = state.header;
+  els.paperOptions.values = { header: state.header, grid: state.grid, answers: state.answers };
   syncChrome();
   syncBadges(null, null);
   generate();

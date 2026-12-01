@@ -27,28 +27,7 @@
 <body class="bg-surface font-body-md text-body-md text-on-surface">
 
   <!-- ===== App bar ===== -->
-  <header class="no-print fixed top-0 w-full z-50 bg-surface/90 border-b border-outline-variant">
-    <div class="h-16 max-w-7xl mx-auto px-margin flex items-center justify-between gap-gutter">
-      <div class="flex items-center gap-space-sm">
-        <span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">BC Math Studio</span>
-      </div>
-      <nav class="hidden md:flex items-center gap-space-sm" aria-label="Views">
-        <button type="button"
-          class="tab-btn px-space-md py-space-xs rounded-lg font-label-lg text-label-lg transition-colors"
-          data-key="student" aria-current="page">Student Sheet</button>
-        <button type="button"
-          class="tab-btn px-space-md py-space-xs rounded-lg font-label-lg text-label-lg transition-colors"
-          data-key="key">Answer Key</button>
-      </nav>
-      <div class="flex items-center gap-space-md">
-        <theme-toggle class="thm hidden sm:flex items-center gap-space-xs bg-surface-container-low rounded-lg p-space-xs" role="radiogroup"
-          aria-label="Color theme"></theme-toggle>
-        <button type="button" id="print-top"
-          class="bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low font-label-lg text-label-lg px-space-md py-space-xs rounded-lg flex items-center gap-space-xs transition-colors"><span
-            class="material-symbols-outlined text-[18px]">print</span>Print / Export PDF</button>
-      </div>
-    </div>
-  </header>
+  <app-bar></app-bar>
 
   <main class="w-full pt-16 bg-surface min-h-screen">
     <div class="max-w-7xl mx-auto w-full px-margin py-space-lg">
@@ -97,28 +76,9 @@
             <count-stepper class="flex flex-col gap-space-sm"></count-stepper>
           </section>
 
-          <section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
-            <span class="font-label-lg text-label-lg text-on-surface">Paper Options</span>
-            <label class="flex items-center justify-between gap-space-md py-space-xs cursor-pointer"><span
-                class="font-body-md text-body-md text-on-surface">Show Name / Date Header</span><input type="checkbox"
-                id="opt-header" class="w-4 h-4 accent-primary" checked></label>
-            <label class="flex items-center justify-between gap-space-md py-space-xs cursor-pointer"><span
-                class="font-body-md text-body-md text-on-surface">Include Workspace Grid</span><input type="checkbox"
-                id="opt-grid" class="w-4 h-4 accent-primary" checked></label>
-            <label class="flex items-center justify-between gap-space-md py-space-xs cursor-pointer"><span
-                class="font-body-md text-body-md text-on-surface">Toggle Answer Key</span><input type="checkbox"
-                id="opt-answers" class="w-4 h-4 accent-primary"></label>
-          </section>
+          <paper-options></paper-options>
 
-          <section class="flex flex-col gap-space-sm">
-            <button id="generate-btn"
-              class="w-full bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg py-space-sm px-space-md rounded-lg shadow-sm flex items-center justify-center gap-space-sm transition-colors"
-              type="button"><span class="material-symbols-outlined text-[18px]">refresh</span>Generate New
-              Sheet</button>
-            <button id="print-btn"
-              class="w-full bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low text-on-surface font-label-lg text-label-lg py-space-sm px-space-md rounded-lg flex items-center justify-center gap-space-sm transition-colors"
-              type="button"><span class="material-symbols-outlined text-[18px]">print</span>Print this sheet</button>
-          </section>
+          <sheet-actions></sheet-actions>
         </aside>
 
         <!-- ===== Live sheet ===== -->
