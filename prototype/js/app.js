@@ -177,10 +177,21 @@ function generate() {
 function syncUrl(){const p=new URLSearchParams();p.set('s',String(state.seed));p.set('n',String(state.count));p.set('d',String(state.difficulty));p.set('a',state.answers?'1':'0');p.set('grid',state.grid?'1':'0');p.set('h',state.header?'1':'0');p.set('topics',[...state.selectedTopics].join(','));history.replaceState(null,'',`${location.pathname}?${p.toString()}`);}
 
 /* ===== theme ===== */
+const LOCKUP = { pos: 'assets/bcid-supported-h-rgb-pos.svg', rev: 'assets/bcid-supported-h-rgb-rev.svg' };
+const darkMQ = matchMedia('(prefers-color-scheme: dark)');
+function paintLockup() {
+  const img = document.getElementById('bclockup');
+  if (!img) return;
+  const t = document.documentElement.dataset.theme;
+  img.src = (t === 'dark' || (!t && darkMQ.matches)) ? LOCKUP.rev : LOCKUP.pos;
+}
+darkMQ.addEventListener('change', paintLockup);
+
 function applyTheme(value) {
   if (value === 'light' || value === 'dark') document.documentElement.dataset.theme = value;
   else delete document.documentElement.dataset.theme;
   try { localStorage.setItem('mw-theme', value); } catch (_) { /* private mode */ }
+  paintLockup();
 }
 function initTheme() {
   let stored = 'auto';
@@ -189,6 +200,7 @@ function initTheme() {
     r.checked = r.value === stored;
     r.addEventListener('change', () => { if (r.checked) applyTheme(r.value); });
   });
+  paintLockup();
 }
 
 function paintDiff(){document.querySelectorAll('.diff-btn').forEach((x)=>{const active=+x.dataset.diff===state.difficulty;x.className=`diff-btn py-space-xs px-space-sm rounded-lg font-label-sm text-label-sm transition-colors ${active?'bg-primary text-on-primary':'text-on-surface-variant hover:text-on-surface'}`;});}

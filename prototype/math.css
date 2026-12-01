@@ -33,6 +33,9 @@ svg.tri text { font-family: "JetBrains Mono", ui-monospace, monospace; }
 .thm label { border-radius: 9999px; padding: 3px 10px; font-size: 12px; font-weight: 500; }
 .thm input { position: absolute; opacity: 0; pointer-events: none; }
 
+/* Topic rows: breathing room between truncated label and variant count */
+#tps .topic-btn > span:first-child { min-width: 0; margin-right: 8px; }
+
 /* ===== 4. focus + motion ===== */
 :focus-visible { outline: 2px solid #2b4c7e; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
@@ -151,4 +154,18 @@ html[data-theme="dark"] .shadow-xl, html[data-theme="dark"] .shadow-sm { box-sha
 
   #sheet > div:last-child { border-top: .75pt solid #999 !important; margin-top: 4mm; }
   #sheet > div:last-child span { color: #555 !important; font-size: 9pt !important; }
+}
+
+/* ===== 7. BC visual identity footer band (DESIGN.md v2.1: supporter at bottom, artwork colors only) ===== */
+#idfoot { display: flex; align-items: center; justify-content: center; gap: 16px; background: #ffffff; border-top: 1px solid #e2dfd9; padding: 24px; }
+#bclockup { height: 80px; width: auto; display: block; padding: 16px; box-sizing: content-box; }
+.id-attrib p { max-width: 44rem; text-align: center; font: 500 13px/1.55 "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif; color: #575f67; }
+.id-attrib p + p { font-size: 12px; margin-top: 4px; }
+@media screen and (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) #idfoot { background: #141c29; border-top-color: #2c3a52; }
+}
+html[data-theme="dark"] #idfoot { background: #141c29; border-top-color: #2c3a52; }
+@media (max-width: 640px) {
+  #idfoot { flex-direction: column; }
+  #bclockup { height: 78px; }
 }
