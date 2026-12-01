@@ -8,6 +8,8 @@ test('T12 component injects @page size in print media and owns both formats', as
   const ce = await fetchText('js/components/paper-size.js');
   assert.match(ce, /@media print \{ @page \{ size: \$\{SIZE\[this\.value\]\}/, 'later @page merges over print.css default');
   assert.match(ce, /letter: 'Letter portrait', a4: 'A4 portrait'/);
+  assert.match(ce, /letter: '19mm 18mm 20mm', a4: '19mm 15mm 20mm'/, 'A4 gutter fix: 180mm measure both formats (design invariant)');
+  assert.match(ce, /size: \$\{SIZE\[this\.value\]\}; margin: \$\{MARGIN\[this\.value\]\}/, 'both declarations in one injected @page block');
   assert.match(ce, /localStorage\.setItem\(this\.#key/, 'user choice persists (device config class)');
   const setter = ce.match(/^ {2}set value\(v\).*$/m);
   assert.ok(setter && !setter[0].includes('setItem'), 'programmatic set never persists');

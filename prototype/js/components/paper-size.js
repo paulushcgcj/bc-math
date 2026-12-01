@@ -13,6 +13,9 @@
    paints WITHOUT persisting/firing. */
 const FORMATS = [['letter', 'US Letter'], ['a4', 'A4']];
 const SIZE = { letter: 'Letter portrait', a4: 'A4 portrait' };
+// A4 QA 2026-12-01: gutters narrow 3mm per side on A4 so BOTH formats keep the
+// 180mm writing measure = 36 full 5mm graph columns (never rescale the grid, move the gutter).
+const MARGIN = { letter: '19mm 18mm 20mm', a4: '19mm 15mm 20mm' };
 const BTN = 'paper-btn py-space-xs px-space-sm rounded-lg font-label-sm text-label-sm transition-colors text-center';
 
 export class PaperSize extends HTMLElement {
@@ -48,7 +51,7 @@ export class PaperSize extends HTMLElement {
   #apply() {
     let st = document.getElementById('page-size-style');
     if (!st) { st = document.createElement('style'); st.id = 'page-size-style'; document.head.appendChild(st); }
-    st.textContent = `@media print { @page { size: ${SIZE[this.value]}; } }`;
+    st.textContent = `@media print { @page { size: ${SIZE[this.value]}; margin: ${MARGIN[this.value]}; } }`;
     this.querySelectorAll('.paper-btn').forEach((x) => {
       const active = x.dataset.paper === this.value;
       x.setAttribute('aria-pressed', String(active));

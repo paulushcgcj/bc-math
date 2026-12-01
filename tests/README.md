@@ -18,3 +18,11 @@ Never run these files in parallel (node's default). Each test file spawns a full
 
 ## Browser binary (2026-12-01 outage, root-caused)
 google-chrome 158.0.8127.88 networking can die host-wide after a Wi-Fi reassociation: `data:` URLs still work, every fresh launch hangs on every HTTP page (even 127.0.0.1) with ~zero CPU — curl keeps working, the user's long-running browser keeps working, but no NEW chrome instance can load anything. Not sandbox (--no-sandbox hangs), not proxy, not background-networking, not the server. `chromium` (snap) is unaffected. helpers.mjs therefore PROBES the binary once per process (25 s cap each, google-chrome → chromium → chromium-browser; env `MATH_CHROME` forces one). If tests suddenly all-timeout at exactly 4×120 s: run `timeout 40 google-chrome --headless=new --dump-dom http://localhost:8008/math/prototype/ >/dev/null; echo $?` — 124 = chrome sick, suite self-heals to chromium.
+
+## Manual gate harness — ./harness (vendored 2026-12-01)
+The bash/python gate scripts now live in this repo at `./harness` (plan-folder originals kept):
+- `harness/content-parity.py <url> [baseline]` — G-0 content parity vs `harness/g0-baseline.json` (paths anchor to the script dir; `--write` re-captures only at a freeze commit; browser = `$CHROME_BIN`, default `chromium`).
+- `harness/imgdiff.py a.png b.png` — G-2 mean per-pixel delta gate (PASS ≤ 3/255).
+- `harness/capture-baselines.sh [base-url]` — re-captures `harness/baselines/*.png` + PDF page counts at a freeze; prototype source resolves repo-relative.
+- `harness/baselines/` — light/dark 1600×1500 pixel baselines + provenance README (plan companions: page-counts/git-sha stay in the plan folder; T5 pins 29/4 here).
+Usage examples and the T1–T14 contract list: `../docs/ARCHITECTURE.md` §6. Snap-chromium output lane rule: write only to $HOME-visible dirs (the repo path qualifies), never /tmp.

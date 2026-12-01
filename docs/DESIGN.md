@@ -152,7 +152,7 @@ Spacing scale unchanged: `--sp-1..7` = 4/8/12/16/24/32/48 (Stitch rhythm maps on
 
 **Screen ≥960px — builder split (screen 02's language, one page):** `body { display: grid; grid-template-columns: minmax(320px, 380px) minmax(0, 1fr); gap: var(--sp-6); max-width: 78rem; padding: var(--sp-6) var(--sp-5) }`. `.no-print` → column 1 = config rail: `h1#title` serif + `.ctl` as one white ruled card (`--bg-surface`, 1px `--border`, radius `md`, `--sp-4` padding, card shadow); `#out` → column 2 = the paper: white sheet (`--bg-surface`, 1px `--border`, radius `md`, padding `28px 32px`, sheet shadow below) with `max-width: 720px; margin-inline: auto`. Print header `.pr` stays `display:none` on screen as today. **<960px:** single column stack; touch targets ≥44px.
 
-**Print:** `@page { size: Letter portrait; margin: 19mm 18mm 20mm }`; `body { display: block; max-width: none; padding: 0 }`. Sheet header band → 2-col questions within topic → topic page breaks (see Print Worksheet).
+**Print:** `@page { size: Letter portrait; margin: 19mm 18mm 20mm }` (no-JS default; `<paper-size>` may override size+gutter per format); `body { display: block; max-width: none; padding: 0 }`. Sheet header band → 2-col questions within topic → topic page breaks (see Print Worksheet).
 
 ## Elevation & Depth
 
@@ -178,7 +178,9 @@ Paper depth is shadow, not tint. Light: rail card `0 1px 2px rgb(26 29 32 / .05)
 
 ## Print Worksheet
 
-`@media print` overrides everything above; `body.key` swaps to answer-key mode. Reconciled from screen 04 (the printed-page truth) + screen 03 (answer key), filtered through the shipped requirements.
+`@media print` overrides everything above; `body.key` swaps to answer-key mode. Reconciled from screen 04 (the printed-page truth)
+
+**Format gutters (A4 QA 2026-12-01):** `<paper-size>` injects per-format `@page` margins — Letter `19mm 18mm 20mm` (also the static print.css default), A4 `19mm 15mm 20mm` — so the writing measure is format-invariant at **180mm = 36 full 5 mm graph columns** on both papers. The rule: never rescale the grid to the paper; narrow the gutter. + screen 03 (answer key), filtered through the shipped requirements.
 
 1. **Token reset** (unchanged): every token re-declared to the Print column, unscoped, last. No theme may survive into print.
 2. **Sheet header band `.pr`:** `display:block`. `.pr::before { content: "STUDENT PRACTICE SHEET" }` / `body.key .pr::before { content: "ANSWER KEY" }` — eyebrow 8pt uppercase tracked `#555`. The key pill (req D): the `::before` is NOT a solid fill (a black slab wastes ink and may drop when backgrounds are off) — pill via `border: 0.75pt solid #111; padding: 0.5mm 2mm; border-radius: 2mm`, inline at the end of the eyebrow row. `#ptitle` 16pt serif 700, **left-aligned** (Stitch 04), band closed by a 1mm bottom rule `#E2DFD9`. `p.ws-meta`: flex row, gap `8mm`, each `> span` `flex: 1 1 auto; min-width: 36mm` so a future `Block:` span slots in; `.fill { border-bottom: 1px solid #111; min-width: 40mm }`, `.fill.sc { min-width: 12mm }`, Score value (`#ptot`) tabular 12pt. "Score: ___ / N" is the existing Score span — adopted as-is.
