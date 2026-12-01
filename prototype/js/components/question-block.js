@@ -4,10 +4,6 @@
    reads globals. State flows only through .data (property API, never attrs — L1).
    Class strings are byte-identical to the legacy sheet.js template so every
    math.css §3/§5/§6 selector keeps matching (D6). No events: it has no user input. */
-import { ensureStyle } from './question-block.css.js';
-
-ensureStyle();
-
 export const GRID_STYLE =
   'background-image: linear-gradient(to right, var(--ws-grid, rgba(195,198,208,0.25)) 1px, transparent 1px), linear-gradient(to bottom, var(--ws-grid, rgba(195,198,208,0.25)) 1px, transparent 1px); background-size: 16px 16px;';
 

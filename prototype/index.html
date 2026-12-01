@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="css/theme.css">
     <link rel="stylesheet" href="css/print.css">
     <link rel="stylesheet" href="css/components/attribution.css">
+    <link rel="stylesheet" href="css/components/sheet-band.css">
 </head>
 
 <body class="bg-surface font-body-md text-body-md text-on-surface">
@@ -172,8 +173,7 @@
             </div>
           </div>
 
-          <div id="sheet"
-            class="relative bg-surface-container-lowest rounded-lg shadow-xl p-space-lg sm:p-space-xl flex flex-col gap-space-lg transition-all">
+          <practice-sheet id="sheet" class="relative bg-surface-container-lowest rounded-lg shadow-xl p-space-lg sm:p-space-xl flex flex-col gap-space-lg transition-all">
             <div class="flex flex-col gap-space-md bg-surface-container-lowest/90 p-space-sm rounded-lg">
               <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-space-xs">
                 <div>
@@ -197,8 +197,7 @@
             <p class="sheet-instructions font-body-sm text-body-sm text-on-surface-variant">Show all steps clearly in
               the workspace provided. Exact answers are preferred over rounded decimals.</p>
             <div id="out" class="relative z-10 flex flex-col gap-space-lg"></div>
-</div>
-        </section>
+          </practice-sheet>
 
       </div>
     </div>

@@ -7,6 +7,7 @@ import { seedStream, R, P } from './prng.js';
 import { esc, TEX } from './helpers.js';
 import { make } from './templates.js';
 import { loadCatalogs, mergedHelpers, resolveTopic, sheetTitles } from './catalog.js';
+import './components/practice-sheet.js';
 import './components/topic-section.js';
 
 const MIN_Q = 1, MAX_Q = 12;
@@ -183,7 +184,7 @@ function generate() {
     }
   }
   els.out.replaceChildren(...sections);
-  if (els.sheet) els.sheet.dataset.print = state.answers ? 'key' : 'none';  // print-mode claim on the #sheet ancestor (ws-meta is its descendant — question-block.css.js scope)
+  if (els.sheet) els.sheet.mode = state.answers ? 'key' : 'student';  // WC-3a: mode is component state; sheet-band.css owns the rules
   if (!sections.length) els.out.innerHTML = '<p class="text-on-surface-variant">Pick at least one topic, then press Generate New Sheet.</p>';
   // WC-2: each <topic-section> already hydrated its question-blocks synchronously (H5);
   // one shared KaTeX pass over the live tree follows in the same tick.
