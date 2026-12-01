@@ -15,6 +15,8 @@ import './components/app-bar.js';
 import './components/paper-size.js';
 import './components/paper-options.js';
 import './components/sheet-actions.js';
+import './components/grade-rails.js';
+import './components/topic-multiselect.js';
 import './components/topic-section.js';
 
 const MIN_Q = 1, MAX_Q = 12;
@@ -37,10 +39,9 @@ const state = {
 
 const $id = (x) => document.getElementById(x);   // S−1: null-safe bus; each writer guards
 const els = {
-  gradeChips: $id('grade-chips'),
-  gradeHint: $id('grade-hint'),
   curriculaChip: $id('curricula-chip'),
-  tps: $id('tps'),
+  gradeRails: document.querySelector('grade-rails'),
+  topicMS: document.querySelector('topic-multiselect'),
   countStepper: document.querySelector('count-stepper'),
   paperOptions: document.querySelector('paper-options'),
   paperSize: document.querySelector('paper-size'),
@@ -61,53 +62,23 @@ const els = {
 };
 
 /* ===== rendering the rail ===== */
-function renderGradeChips() {
+function paintGrades() {   // catalog RESET semantics preserved: reload selects all grades
   const catalogs = loadCatalogs();
   state.selectedGrades = new Set(catalogs.map((c) => String(c.grade)));
-  els.gradeChips.innerHTML = catalogs.map((c) =>
-    `<label class="grade-chip flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-primary-fixed text-on-primary-fixed font-label-lg text-label-lg cursor-pointer"><input type="checkbox" name="grd" value="${esc(String(c.grade))}" checked class="sr-check">${esc('Grade ' + c.grade)}</label>`).join('');
-  els.gradeHint.textContent = `${catalogs.length} loaded`;
-  els.curriculaChip.textContent = catalogs.length > 1 ? 'Mixed Grades' : 'BC Curricula';
-  els.gradeChips.querySelectorAll('input').forEach((i) => i.addEventListener('change', () => {
-    if (i.checked) state.selectedGrades.add(i.value); else state.selectedGrades.delete(i.value);
-    renderTopicList();
-  }));
+  if (els.gradeRails) els.gradeRails.data = catalogs;
+  if (els.curriculaChip) els.curriculaChip.textContent = catalogs.length > 1 ? 'Mixed Grades' : 'BC Curricula';
 }
 
-function renderTopicList() {
+function topicRows() {   // catalog KNOWLEDGE stays in the controller; the component gets presentation-ready rows
   const rows = [];
   for (const key of allTopicKeys()) {
     const info = resolveTopic(key);
     if (!info || !state.selectedGrades.has(String(info.grade))) continue;
-    const selected = state.selectedTopics.has(key);
-    rows.push({ key, info, selected });
+    rows.push({ key, name: info.topic.n, variants: info.items.length, selected: state.selectedTopics.has(key) });
   }
-  const focusKey = document.activeElement?.dataset?.key;
-  const tools = `<div class="flex gap-space-xs pb-space-xs">
-<button type="button" data-tp="all" class="font-label-sm text-label-sm text-primary hover:underline">All topics</button>
-<button type="button" data-tp="none" class="font-label-sm text-label-sm text-on-surface-variant hover:underline">None</button></div>`;
-  els.tps.innerHTML = tools + (rows.length ? rows.map(({ key, info, selected }) => selected
-    ? `<button type="button" aria-pressed="true" class="topic-btn selected text-left px-space-md py-space-sm rounded-lg bg-primary-fixed text-on-primary-fixed font-label-lg text-label-lg transition-colors flex items-center justify-between" data-key="${esc(key)}"><span class="truncate" title="${esc(info.topic.n)}">${esc(info.topic.n)}</span><span aria-hidden="true" class="material-symbols-outlined text-[18px] shrink-0">check_circle</span></button>`
-    : `<button type="button" aria-pressed="false" class="topic-btn text-left px-space-md py-space-sm rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-body-md text-body-md transition-colors flex items-center justify-between" data-key="${esc(key)}"><span class="truncate" title="${esc(info.topic.n)}">${esc(info.topic.n)}</span><span class="font-label-sm text-label-sm shrink-0 whitespace-nowrap">${info.items.length} variants</span></button>`).join('')
-    : '<div class="px-space-md py-space-sm rounded-lg bg-surface-container-low text-on-surface-variant font-body-md text-body-md">No topics — load a curriculum file.</div>');
-  els.tps.querySelectorAll('.topic-btn').forEach((b) => b.addEventListener('click', () => {
-    const k = b.dataset.key;
-    if (state.selectedTopics.has(k)) state.selectedTopics.delete(k); else state.selectedTopics.add(k);
-    renderTopicList();
-  }));
-  els.tps.querySelector('[data-tp="all"]').addEventListener('click', () => {
-    els.tps.querySelectorAll('.topic-btn').forEach((b) => state.selectedTopics.add(b.dataset.key));
-    renderTopicList();
-  });
-  els.tps.querySelector('[data-tp="none"]').addEventListener('click', () => {
-    state.selectedTopics.clear();
-    renderTopicList();
-  });
-  if (focusKey) {
-    const restored = els.tps.querySelector(`.topic-btn[data-key="${CSS.escape(focusKey)}"]`);
-    if (restored) restored.focus();
-  }
+  return rows;
 }
+function refreshTopics() { if (els.topicMS) els.topicMS.rows = topicRows(); }
 
 function allTopicKeys() {
   return loadCatalogs().flatMap((c) => c.topics.map((t) => `${c.grade}:${t.id}`));
@@ -210,6 +181,20 @@ function bindRail() {
     else if (answersChanged) { syncChrome(); generate(); }
     else syncChrome();
   });
+  els.gradeRails.addEventListener('grade-toggle', (e) => {
+    if (e.detail.on) state.selectedGrades.add(e.detail.grade); else state.selectedGrades.delete(e.detail.grade);
+    refreshTopics();   // grade filter reshapes the topic list; NO sheet regen (AM-1)
+  });
+  els.topicMS.addEventListener('topic-toggle', (e) => {
+    const k = e.detail.key;
+    if (state.selectedTopics.has(k)) state.selectedTopics.delete(k); else state.selectedTopics.add(k);
+    refreshTopics();
+  });
+  els.topicMS.addEventListener('topics-select', (e) => {
+    if (e.detail.mode === 'all') topicRows().forEach((r) => state.selectedTopics.add(r.key));
+    else state.selectedTopics.clear();
+    refreshTopics();
+  });
   els.paperSize.addEventListener('paper-change', (e) => { state.paper = e.detail.value; syncPaper(); syncUrl(); });  // repagination is print-native: no regen needed
   els.appBar.addEventListener('mode-change', (e) => { state.answers = e.detail.mode === 'key'; syncChrome(); generate(); });  // tab switch regenerates (AM-1)
   els.sheetActions.addEventListener('generate-request', () => { state.seed = Date.now() % 1000000; generate(); });
@@ -224,8 +209,8 @@ function bindRail() {
     reader.onload = () => {
       try {
         new Function(reader.result)();
-        renderGradeChips();
-        renderTopicList();
+        paintGrades();
+        refreshTopics();
         const t = sheetTitles();
         document.title = t.title;
         els.ptitle.textContent = t.ptitle;
@@ -258,8 +243,8 @@ function boot() {
     state.selectedTopics = new Set(query.get('topics').split(',').map((s) => s.trim()));
   }
 
-  renderGradeChips();
-  renderTopicList();
+  paintGrades();
+  refreshTopics();
   bindRail();
   if (query.get('p') === null) state.paper = els.paperSize.value;   // storage ladder
   els.paperSize.value = state.paper;                                          // URL wins; never persists
