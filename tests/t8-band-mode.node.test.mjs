@@ -28,8 +28,8 @@ test('claim lands on #sheet ancestor via mapped els (S-1 registry completeness)'
 test('mode rules are component-scoped, not global', async () => {
   const scoped = await fetchText('js/components/question-block.css.js');
   assert.match(scoped, /\[data-print="key"\] \.ws-meta \{ display: none !important; \}/);
-  const global = await fetchText('math.css');
-  const printIdx = global.indexOf('@media print');
-  const screenSide = global.slice(0, printIdx).match(/\.ws-meta\s*\{/);
-  assert.ok(!screenSide, 'math.css must not carry screen-side .ws-meta rules — components own their modes');
+  const global = await fetchText('css/theme.css');
+  assert.ok(!/\.ws-meta\s*\{[^}]*display:\s*none/.test(global), 'theme layer must not carry band display rules — components own their modes');
+  const linked = await fetchText('index.html');
+  assert.ok(linked.indexOf('tailwind.css') < linked.indexOf('css/theme.css'), 'AM-9 link order: compiled utilities before the theme layer');
 });

@@ -1,5 +1,5 @@
 /* T1 — component contracts: the class-string / call-order contracts the print
-   CSS (math.css §3/§5/§6) and the H5 KaTeX race fix depend on. Checked on the
+   CSS (css/theme.css + css/print.css after AM-9) and the H5 KaTeX race fix depend on. Checked on the
    served TEXT (what Caddy delivers), not the DOM: these are source contracts. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -47,10 +47,10 @@ test('T1 question-block.js renders synchronously on .data set (H5 print-race con
   );
 });
 
-test('T1 math.css :where display rule covers both custom-element tags', async () => {
-  const css = await fetchText('math.css');
+test('T1 theme.css :where display rule covers both custom-element tags', async () => {
+  const css = await fetchText('css/theme.css');   // AM-9: math.css split — display rules live in the theme layer
   const rules = css.split('\n').filter((l) => l.includes(':where('));
-  assert.ok(rules.length > 0, 'math.css must contain a :where(...) display rule');
+  assert.ok(rules.length > 0, 'css/theme.css must contain a :where(...) display rule');
   const target = rules.find((l) => l.includes('question-block') && l.includes('topic-section'));
   assert.ok(
     target && /display:\s*block/.test(target),
