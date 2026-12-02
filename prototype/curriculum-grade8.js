@@ -26,20 +26,20 @@
     DIE: [{ t: 'an even number', f: [2, 4, 6] }, { t: 'a prime number', f: [2, 3, 5] }, { t: 'a number greater than 4', f: [5, 6] }, { t: 'a multiple of 3', f: [3, 6] }, { t: 'a number less than 3', f: [1, 2] }]
   },
   topics: [
-    { id: 'sq', n: 'Perfect squares & cubes' },
-    { id: 'rt', n: 'Square & cube roots' },
-    { id: 'fr', n: 'Operations with fractions & mixed numbers' },
-    { id: 'oo', n: 'Order of operations (with brackets)' },
-    { id: 'ra', n: 'Ratios, rates & proportions' },
-    { id: 'pc', n: 'Percents (including <1% and >100%)' },
-    { id: 'fl', n: 'Financial literacy (best buys, sales, tax)' },
-    { id: 'ex', n: 'Expressions & substitution' },
-    { id: 'eqn', n: 'Solving linear equations' },
-    { id: 'lin', n: 'Discrete linear relations (tables & patterns)' },
-    { id: 'py', n: 'Pythagorean theorem' },
-    { id: 'sv', n: '3D objects: nets, surface area & volume' },
-    { id: 'pb', n: 'Probability (theoretical & independent events)' },
-    { id: 'st', n: 'Central tendency (mean, median, mode)' }
+    { id: 'sq', n: 'Perfect squares & cubes', code: 'LS-G8-NU-01', strand: 'Number', standards: [58581] },
+    { id: 'rt', n: 'Square & cube roots', code: 'LS-G8-NU-02', strand: 'Number', standards: [58582] },
+    { id: 'fr', n: 'Operations with fractions & mixed numbers', code: 'LS-G8-CF-01', strand: 'Computational fluency', standards: [58585] },
+    { id: 'oo', n: 'Order of operations (with brackets)', code: 'LS-G8-CF-01', strand: 'Computational fluency', standards: [58585] },
+    { id: 'ra', n: 'Ratios, rates & proportions', code: 'LS-G8-NU-04', strand: 'Number', standards: [58584] },
+    { id: 'pc', n: 'Percents (including <1% and >100%)', code: 'LS-G8-NU-03', strand: 'Number', standards: [58583] },
+    { id: 'fl', n: 'Financial literacy (best buys, sales, tax)', code: 'LS-G8-DP-03', strand: 'Data and probability', standards: [58594] },
+    { id: 'ex', n: 'Expressions & substitution', code: 'LS-G8-CF-02', strand: 'Computational fluency', standards: [58587] },
+    { id: 'eqn', n: 'Solving linear equations', code: 'LS-G8-CF-03', strand: 'Computational fluency', standards: [58588] },
+    { id: 'lin', n: 'Discrete linear relations (tables & patterns)', code: 'LS-G8-PA-01', strand: 'Patterning', standards: [58586] },
+    { id: 'py', n: 'Pythagorean theorem', code: 'LS-G8-GM-02', strand: 'Geometry and measurement', standards: [58590] },
+    { id: 'sv', n: '3D objects: nets, surface area & volume', code: 'LS-G8-GM-01/03', strand: 'Geometry and measurement', standards: [58589,58591] },
+    { id: 'pb', n: 'Probability (theoretical & independent events)', code: 'LS-G8-DP-02', strand: 'Data and probability', standards: [58593] },
+    { id: 'st', n: 'Central tendency (mean, median, mode)', code: 'LS-G8-DP-01', strand: 'Data and probability', standards: [58592] }
   ],
   items: [
     /* ---- squares & cubes ---- */

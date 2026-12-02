@@ -1,0 +1,33 @@
+/* css/components/topic-section.css — S-F (PLAN §17.3): the curriculum-reference row.
+   Screen: quiet variant label with a real link back to the source page.
+   Print: ink-only, no link chrome — the domain TEXT is the citation on paper; node ids
+   stay plain text (per-node deep links unattested; grade page is the URL form the
+   harvest itself records). Licensing-safe provenance: strand name + synthetic code +
+   node id, never verbatim provincial standard text (CONTENT-ENGINE §5). */
+topic-section .topic-ref a {
+  color: #0e3566; /* DESIGN rule 2: links are sanctioned blue (style S3); dark mirrors ride §5 */
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media print {
+  topic-section .topic-ref {
+    color: #444 !important;
+    font-size: 8.5pt !important;
+  }
+  topic-section .topic-ref a {
+    color: #444 !important;
+    text-decoration: none;
+  }
+
+  /* style M2 (retargeted from the dead #sheet>div:last-child): the sheet's LAST
+     topic foot is the page footer band — quiet ink, hairline above. */
+  topic-section:last-child .topic-foot {
+    border-top: .75pt solid #999 !important;
+    margin-top: 4mm;
+  }
+  topic-section:last-child .topic-foot span {
+    color: #555 !important;
+    font-size: 9pt !important;
+  }
+}

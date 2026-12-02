@@ -54,7 +54,7 @@ export function registry() {
     title: cat.title || '',
     templateCount: (cat.items || []).length,
     topics: (cat.topics || []).map((t) => ({
-      key: topicKey(cat.grade, t.id), id: t.id, n: t.n,
+      key: topicKey(cat.grade, t.id), id: t.id, n: t.n, code: t.code, strand: t.strand, standards: t.standards,
       count: (cat.items || []).filter((it) => it.t === t.id).length,
     })),
   }));

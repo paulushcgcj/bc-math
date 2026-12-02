@@ -20,8 +20,11 @@ export class TopicSection extends HTMLElement {
     const gt = d.multi
       ? `<span class="gt font-label-sm text-label-sm text-on-primary bg-primary px-space-sm py-px rounded">${esc('Gr ' + d.grade)}</span>`
       : '';
+    const ref = d.topic.code || (d.topic.standards && d.topic.standards.length)
+      ? `<p class="topic-ref font-label-sm text-label-sm text-on-surface-variant flex flex-wrap items-baseline gap-space-xs">B.C. Mathematics ${esc(String(d.grade))}${d.topic.strand ? ' \u00b7 ' + esc(d.topic.strand) : ''}${d.topic.code ? ' \u00b7 ' + esc(d.topic.code) : ''}${d.topic.standards && d.topic.standards.length ? ' \u00b7 node' + (d.topic.standards.length > 1 ? 's ' : ' ') + esc(d.topic.standards.join(', ')) : ''} \u00b7 <a href="https://curriculum.gov.bc.ca/curriculum/mathematics/${esc(d.grade === 'K' || d.grade === 'k' ? 'k' : String(d.grade))}/core" rel="noopener" target="_blank">curriculum.gov.bc.ca</a></p>`
+      : '';
     this.innerHTML = `<h2 class="flex items-center gap-space-sm font-label-sm text-label-sm text-primary uppercase tracking-[0.12em]">${gt}<span>${esc(d.topic.n)}</span></h2>
-<ol class="qgrid list-none flex flex-col gap-space-md" role="list"${d.questions.length ? ` start="${d.questions[0].n}"` : ""}></ol>
+${ref}<ol class="qgrid list-none flex flex-col gap-space-md" role="list"${d.questions.length ? ` start="${d.questions[0].n}"` : ""}></ol>
 <div class="topic-foot flex items-center justify-between pt-space-md border-t border-outline-variant"><span class="font-body-sm text-body-sm text-on-surface-variant">Aligned with the British Columbia Mathematics Curriculum</span><span class="font-label-sm text-label-sm text-on-surface-variant">Sheet #${esc(d.sheetId)}</span></div>`;
     const grid = this.querySelector('.qgrid');
     for (const q of d.questions) {
