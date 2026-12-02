@@ -1,0 +1,19 @@
+/* css/components/topic-multiselect.css — AM-9 per-component layer (first linked
+   consumer of the sheet-band precedent). The dropdown's own behavior styles:
+   panel scroll region (space-save is the whole point of PLAN §17.4), chevron
+   rotation, open affordance. Row/pill styling stays in theme.css §3/§5 because
+   those rules are token-level and shared with their selected/dark states. */
+topic-multiselect .tp-panel:not(.hidden) {
+  max-height: 280px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+topic-multiselect .tp-trigger .material-symbols-outlined {
+  transition: transform 0.15s ease;
+}
+topic-multiselect .tp-trigger[aria-expanded="true"] .material-symbols-outlined {
+  transform: rotate(180deg);
+}
+topic-multiselect .tp-trigger[aria-expanded="true"] {
+  background: #efeeeb; /* surface-container literal; token var deliberately not invented */
+}

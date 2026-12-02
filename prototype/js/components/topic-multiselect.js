@@ -22,11 +22,31 @@ export class TopicMultiselect extends HTMLElement {
                   page)</span></span>
               <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant text-[18px]">menu_book</span>
             </div>
-            <div class="flex flex-col gap-space-xs" id="tps"></div>
+            <button type="button" id="tp-trigger" class="tp-trigger w-full text-left px-space-md py-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container font-label-lg text-label-lg text-on-surface flex items-center justify-between gap-space-xs transition-colors" aria-expanded="false" aria-controls="tps">
+              <span id="tp-summary">Topics</span><span aria-hidden="true" class="material-symbols-outlined text-[18px] shrink-0">expand_more</span>
+            </button>
+            <div class="tp-panel flex flex-col gap-space-xs hidden" id="tps"></div>
           </section>`;
     }
+    const panel = this.querySelector('#tps');
+    const trigger = this.querySelector('#tp-trigger');
     if (!this.__bound) {
-      this.querySelector('#tps').addEventListener('click', (e) => {
+      const setOpen = (on) => {
+        this.__open = on;
+        panel.classList.toggle('hidden', !on);
+        trigger.setAttribute('aria-expanded', String(on));
+        if (!on) trigger.focus();
+      };
+      this.__setOpen = setOpen;
+      trigger.addEventListener('click', () => setOpen(!this.__open));
+      panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+      document.addEventListener('click', (e) => {
+        // composedPath (frozen at dispatch) not contains(target): a row click triggers a
+        // controller repaint that DETACHES the clicked button mid-bubble — contains() then
+        // lies and the panel would close on itself (probe-caught, 2026-12-01).
+        if (this.__open && !e.composedPath().includes(this)) setOpen(false);
+      });
+      panel.addEventListener('click', (e) => {
         const tool = e.target.closest('[data-tp]');
         if (tool) { this.dispatchEvent(new CustomEvent('topics-select', { detail: { mode: tool.dataset.tp }, bubbles: true })); return; }
         const b = e.target.closest('.topic-btn');
@@ -41,6 +61,10 @@ export class TopicMultiselect extends HTMLElement {
   #paint() {
     const focusKey = document.activeElement?.dataset?.key;
     const box = this.querySelector('#tps');
+    const rs = this.__rows || [];
+    const sel = rs.filter((r) => r.selected).length;
+    const sum = this.querySelector('#tp-summary');
+    if (sum) sum.textContent = rs.length ? sel + ' of ' + rs.length + ' topics selected' : 'No topics loaded';
     const tools = `<div class="flex gap-space-xs pb-space-xs">
 <button type="button" data-tp="all" class="font-label-sm text-label-sm text-primary hover:underline">All topics</button>
 <button type="button" data-tp="none" class="font-label-sm text-label-sm text-on-surface-variant hover:underline">None</button></div>`;

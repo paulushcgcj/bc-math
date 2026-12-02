@@ -26,5 +26,18 @@ test('T13 controller: one-way flow, grade filter reshapes rows, no regen on rail
   assert.match(app, /topic-toggle', \(e\) => \{[\s\S]*?refreshTopics\(\);/, 'topic click repaints rows only');
   assert.match(app, /mode === 'all'\) topicRows\(\)\.forEach/, 'All = current rows, not DOM scan');
   assert.ok(!app.includes('renderGradeChips') && !app.includes('renderTopicList'), 'imperative renderers retired');
-  assert.match(app, /gradeRails: document\.querySelector\('grade-rails'\)/, 'els registry migrated to the hosts');
+  assert.match(app, /get gradeRails\(\) \{ return document\.querySelector\('grade-rails'\)/, 'els getter-bus exposes the host (S6)');
+});
+
+test('T13 §17.4 topic list is a dropdown: trigger, collapsed panel, live summary, close paths', async () => {
+  const ce = await fetchText('js/components/topic-multiselect.js');
+  assert.match(ce, /id="tp-trigger"[^>]*aria-expanded="false" aria-controls="tps"/, 'trigger starts collapsed, wired to panel');
+  assert.match(ce, /class="tp-panel flex flex-col gap-space-xs hidden" id="tps"/, 'panel hidden by default');
+  assert.match(ce, /of .*? rs\.length .*? topics selected|sel \+ ' of ' \+ rs\.length \+ ' topics selected'/, 'summary counts selections');
+  assert.match(ce, /Escape/, 'Esc closes');
+  assert.match(ce, /document\.addEventListener\('click'/, 'outside click closes');
+  const css = await fetchText('css/components/topic-multiselect.css');
+  assert.match(css, /max-height: 280px/, 'panel scroll region');
+  const html = await fetchText('index.html');
+  assert.ok(html.indexOf('topic-multiselect.css') > html.indexOf('sheet-band.css'), 'per-component CSS links last');
 });

@@ -34,7 +34,9 @@ test('T10 controller: listens to both components, old imperative code is gone', 
 
 test('T10 page shell: hosts replace statics AND document stays balanced (orphan-close regression)', async () => {
   const html = await fetchText('index.html');
-  assert.ok(html.includes('<theme-toggle') && html.includes('<count-stepper'), 'hosts present');
+  assert.ok(html.includes('<count-stepper'), 'count host in page'); // theme-toggle moved: owned by app-bar template (batch 3)
+  const ab = await fetchText('js/components/app-bar.js');
+  assert.ok(ab.includes('<theme-toggle'), 'theme host lives inside app-bar capture');
   assert.ok(!html.includes('<span class="thm ') && !html.includes('id="cnt"'), 'statics fully retired');
   const body = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
   assert.equal(body.split('<div').length - body.split('</div>').length, 0, 'main div balance must be exact');
