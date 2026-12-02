@@ -50,7 +50,7 @@ export class GradeRails extends HTMLElement {
   }
   set data(catalogs) { this.__catalogs = catalogs; this.#paint(); }
   get data() { return this.__catalogs || []; }
-  /** current grade key (string of c.grade); silent set — the select repaints */
+  /** current grade key (string); silent set — the select repaints */
   set value(v) {
     if (this.__catalogs && this.__catalogs.some((c) => String(c.grade) === String(v))) {
       this.__value = String(v);
@@ -65,7 +65,8 @@ export class GradeRails extends HTMLElement {
     sel.innerHTML = cs.map((c) => {
       const g = String(c.grade);
       const label = c.label || (g === 'K' || g === 'k' ? 'Kindergarten' : 'Grade ' + g);
-      return `<option value="${esc(g)}">${esc(label)}</option>`;
+      const empty = c.templateCount === 0 ? ' — no questions yet' : '';
+      return `<option value="${esc(g)}">${esc(label + empty)}</option>`;
     }).join('');
     if (!cs.some((c) => String(c.grade) === this.__value)) this.__value = cs.length ? String(cs[0].grade) : null;
     if (this.__value != null) sel.value = this.__value;

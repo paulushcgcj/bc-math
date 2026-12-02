@@ -21,7 +21,7 @@ test('answer-key print suppresses the band but keeps worked answers', () => {
 
 test('claim lands on the practice-sheet host via the MODE property (WC-3a)', async () => {
   const app = await fetchText('js/app.js');
-  assert.match(app, /sheet: \$id\('sheet'\)/, "els registry must map the sheet host");
+  assert.match(app, /get sheet\(\) \{ return \$id\('sheet'\)/, 'S6 getter bus must expose the sheet host');
   assert.match(app, /els\.sheet\.mode = state\.answers \? 'key' : 'student'/, 'controller speaks to the component through .mode, not raw dataset');
   const ce = await fetchText('js/components/practice-sheet.js');
   assert.match(ce, /set mode\(m\) \{[\s\S]*setAttribute\('data-print', m === 'key' \? 'key' : 'none'\)/, 'the data-print claim is written INSIDE the component');

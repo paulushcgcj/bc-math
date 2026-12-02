@@ -30,12 +30,13 @@ results flow **up as bubbling CustomEvents**. All persisted state lives in exact
 | `<difficulty-segment>` | difficulty-segment.js | `.value` (0/1/3); `storage-key` attr (page sets `mw-difficulty`) | `change` `{value}` | `mw-difficulty` | `.diff-btn` + painted class strings (D6) |
 | `<theme-toggle>` | theme-toggle.js | `.value` (`auto`\|`light`\|`dark`); `storage-key` attr | `theme-change` `{value}` (+ native radio `change` bubbles) | `mw-theme` (shared with head pre-paint script, index.html:19) | host carries old `thm` class + `role=radiogroup` (theme §3/§4b/§5 `.thm` rules); writes `html[data-theme]` (§5 hooks) |
 | `<count-stepper>` | count-stepper.js | `.value` (clamps 1–12 here); `storage-key` attr | `change` `{value}` | `mw-count` | ids `#cnt`, `#inc-questions`, `#dec-questions`, `#question-count-display` (§4b hit targets, focus CSS) |
-| `<app-bar>` | app-bar.js | `.mode` (tab paint, silent) | `mode-change` `{mode}`, `print-request` | — | inner `<header class="no-print …">` (print chrome kill), `.tab-btn` (§4b, app-bar paints active pair), `#print-top` |
+| `<app-bar>` | app-bar.js | — (since §17.5: no state, no events) | — | — | inner `<header class="no-print …">` (print chrome kill); brand + `<theme-toggle>` placement only (tabs + `#print-top` REMOVED as duplicates) |
 | `<paper-options>` | paper-options.js | `.values` = `{header,grid,answers}` (silent paint); static `IDS` | `options-change` `{header,grid,answers}` | — (URL is its storage: `?h= ?grid= ?a=`) | ids `#opt-header/#opt-grid/#opt-answers` (§4b `label:has(> input[id^="opt-"])`; test hooks) |
 | `<paper-size>` | paper-size.js (nested in paper-options) | `.value` (`letter`\|`a4`); `storage-key` attr (set by the paper-options template: `mw-paper`) | `paper-change` `{value}` | `mw-paper` | injects one `<style id="page-size-style">` block (`@media print { @page { size: …; margin: … } }`, per-format `MARGIN` letter 19/18/20 · a4 19/15/20 — A4 narrows the gutter, never rescales the grid, per DESIGN.md); cascades over print.css's Letter default; `.paper-btn` classes reuse the difficulty-segment primitive |
-| `<grade-rails>` | grade-rails.js | `.data` = catalogs (paints all chips CHECKED — catalog reload resets selection) | `grade-toggle` `{grade,on}` | — | `#grade-chips` + `.grade-chip` + `.sr-check` (§3 `:has()` rules, §4b min-height), `#grade-hint`, `#load-data-btn`, `#file` |
-| `<topic-multiselect>` | topic-multiselect.js | `.rows` = `[{key,name,variants,selected}]` (presentation-ready rows; catalog knowledge stays in the controller) | `topic-toggle` `{key}`, `topics-select` `{mode:'all'|'none'}` | — | `#tps`, `.topic-btn`, `[data-tp]` (§3 `#tps .topic-btn` spacing, §4b tool hit areas); focus restored across repaints |
-| `<sheet-actions>` | sheet-actions.js | — (stateless) | `generate-request`, `print-request` | — | ids `#generate-btn`, `#print-btn` (D6) |
+| `<grade-rails>` | grade-rails.js | `.data` = **registry()** rows (§17.7; keeps current pick else first; `templateCount===0` labels "— no questions yet") | `grade-change` `{grade}` (single) | — (grade lives in URL `topics=` prefix) | `<select id="grade-select">` + healed `label[for]`; `#grade-hint` aria-live; `#load-data-btn`→`#file` glue |
+| `<topic-multiselect>` | topic-multiselect.js | `.rows` = `[{key,name,variants,selected}]` (§17.4 dropdown: collapsed panel, live "N of M" summary; catalog knowledge stays controller-side) | `topic-toggle` `{key}`, `topics-select` `{mode}` | — | `#tps` panel (hidden until open), `#tp-trigger` aria-expanded/controls, `.topic-btn` rows verbatim, `#tp-summary` | `#tps`, `.topic-btn`, `[data-tp]` (§3 `#tps .topic-btn` spacing, §4b tool hit areas); focus restored across repaints |
+| `<sheet-actions>` | sheet-actions.js | — (stateless) | `generate-request`, `print-request` | — | ids `#generate-btn`, `#print-btn` (D6); NESTS `<seed-input>` (3rd nesting precedent) |
+| `<seed-input>` | seed-input.js | `.value` (digits 1–999999; attr-mirrored paint) — **never persists**: seed is content identity, `?s=` owns it | `seed-change` `{value,rerolled?}` on commit (Enter/blur/reroll; invalid input reverts, no fire) | — | `#seed-value` (pattern/maxlength 6), `#seed-reroll` (aria-label), `#seed-help` |
 
 Deliberately **not** components: the live-sheet toolbar bar (static markup with
 `role=status`/`aria-live`, index.html:74 — the planned `<sheet-toolbar>` never shipped; its
@@ -56,7 +57,7 @@ Each doctrine with its why, and where it is enforced.
 | 2.3 | **D6 byte-exact class strings during migration.** Host tags + class strings + owned ids stayed byte-identical to the retired statics. | Print selectors target structural chains and class substrings (`#out .space`, `#sheet>div:last-child`, `.topic h2`), the dark theme overrides TARGET utility class names (§5), and the test harnesses extract by class — tags are chameleons, classes are the contract. | theme.css §5/§5b + print.css chains; `tests/helpers.mjs` `QA_CLASS` + tag-agnostic extraction; T1 |
 | 2.4 | **Light-DOM vanilla custom elements, no shadow DOM.** | (a) Tailwind utilities are global — a shadow root never sees them (the AM-8 compiled sheet changed nothing here); (b) dark theming is outside-in utility-class override (§5) — shadow would duplicate the theme per root; (c) print is document-level choreography (`@page`, structural flattening) that shadow roots sever. Re-entry trigger per component is recorded in plan D1/AM-2. | plan 02-decisions D1 + tailwind-shadow-chat.md; all 12 components render into light DOM |
 | 2.5 | **Nested components; upgrade order = import order.** `<paper-size>` inside `<paper-options>`, `<theme-toggle>` inside `<app-bar>`, `<question-block>` self-imported by `<topic-section>`. The child's module must be imported (or self-imported) before the parent renders it via innerHTML, so the child hydrates SYNCHRONOUSLY as the parent's markup lands. | A later `define()` would still upgrade the created child, but only as a decoupled async surprise — parent code that touches the child right after rendering would race it. Import ordering is the only hydration guarantee; there is no manifest. | app.js:10-20 import list (paper-size before paper-options, theme-toggle before app-bar); topic-section.js imports question-block.js |
-| 2.6 | **S6 getter bus.** `els` in app.js is an object of 20 live getters (12 `$id` lookups, 8 `document.querySelector` component lookups); `$id` warns `'[els] missing id: …'` on a miss. | A snapshot map goes stale the moment a slice moves an id — the badge-drop regression this replaces. Live getters make stale refs structurally impossible and a missing id a loud wiring bug, not a silent null. | app.js:40-65; T14 (getter-based, loud-null, registry completeness vs usage) |
+| 2.6 | **S6 getter bus.** `els` in app.js is an object of 20 live getters; `$id` warns `'[els] missing id: …'` on a miss. | A snapshot map goes stale the moment a slice moves an id — the badge-drop regression this replaces. Live getters make stale refs structurally impossible and a missing id a loud wiring bug, not a silent null. | app.js:40-65; T14 (getter-based, loud-null, registry completeness vs usage) |
 | 2.7 | **Storage is exactly four keys; URL is the sheet-content store.** Device prefs: `mw-theme`, `mw-difficulty`, `mw-count`, `mw-paper` (each owned by its component via a `storage-key` attr default). Sheet content: URL params `s,n,d,a,grid,h,p,topics` — `paper-options` deliberately keeps no localStorage because deep-link reproducibility beats device storage for sheet settings. | One browser-prefs surface, one shareable-state surface; a fifth key or an unpersisted device pref breaks the ratified contract (WC-R9 lineage). | index.html:19 (`mw-theme` pre-paint), component `#key` getters, app.js `syncUrl` (writes all 8 params after every generate) |
 
 ### AM-1 deferred-regeneration policy
@@ -73,11 +74,11 @@ not app rules.
 | header (options-change) | `syncChrome()` only | no |
 | grid (options-change) | `generate()` now — grid is baked into each block | **yes** |
 | answers (options-change) | `syncChrome()` + `generate()` | **yes** |
-| tab (mode-change) | view commit: `syncChrome()` + `generate()` | **yes** |
-| generate (generate-request) | reseed (`Date.now()%1e6`) + `generate()` | **yes** |
+| seed (seed-change) | `state.seed` + `generate()` — typing/rolling a seed IS an identity commit (§17.1 AM-1 exception) | **yes** |
+| generate (generate-request) | reseed `rollSeed()` (1–999999, shared) + `generate()`, field synced | **yes** |
 | print (print-request) | `generate()` if `#out` empty, then `window.print()` | only if empty |
 | file load (input#file change) | reload catalogs, reset grades/topics, retitles, `generate()` — file-load replaces the selectable universe | **yes** |
-| grade toggle / topic toggle / All / None | `refreshTopics()` (row repaint) only | no |
+| grade-change / topic-toggle / All / None | `refreshTopics()` (row repaint) only | no |
 
 ## 3. Data layer
 
@@ -108,18 +109,18 @@ Content tree (rendered per generate):
 Controls tree (static hosts in index.html; components render their content at upgrade):
 
 ```
-app-bar ─ header.no-print ─ nav(.tab-btn ×2) ─ theme-toggle (nested) ─ #print-top
+app-bar ─ header.no-print ─ brand ─ theme-toggle (nested)
 aside.no-print
-├─ grade-rails        #grade-chips · #load-data-btn · #file
-├─ topic-multiselect  #tps (tools All/None + .topic-btn rows)
+├─ grade-rails        #grade-select (registry-fed) · #load-data-btn · #file
+├─ topic-multiselect  #tp-trigger (aria-expanded) · #tps panel (tools + rows, scroll-capped)
 ├─ [static card] difficulty-segment · count-stepper
 ├─ paper-options      nested paper-size · #opt-header/#opt-grid/#opt-answers
-└─ sheet-actions      #generate-btn · #print-btn
+└─ sheet-actions      <seed-input> (nested) · #generate-btn · #print-btn
 ```
 
 ## 5. Styling layers (AM-9)
 
-Load order in index.html: `tailwind.css → theme.css → print.css → components/attribution.css → components/sheet-band.css` (component file last so its `[data-print]` claims resolve).
+Load order in index.html: `tailwind.css → theme.css → print.css → components/attribution.css → components/sheet-band.css → components/topic-multiselect.css` (component file last so its `[data-print]` claims resolve).
 
 | File | Owns | Notes |
 |---|---|---|
@@ -159,6 +160,8 @@ process: google-chrome → chromium → chromium-browser; env `MATH_CHROME` forc
 | T12 | paper-size injects ONE print-media `@page` block (size + per-format margins), nests in the card, controller ladder + `?p=` param |
 | T13 | grade-rails markup verbatim, topic-multiselect takes rows not catalogs, one-way flow, rail toggles never regen |
 | T14 | S6 bus: getter-based registry (no snapshot map), `$id` warns `[els] missing id`, every used `els` member has a getter (badge-drop regression) |
+| T15 | a11y contracts: skip link (offscreen→focus, focusable target), NO bare `material-symbols` spans across index+templates, native label↔select for grades, live hint, group semantics for segments |
+| T16 | seed-input (no storage APIs, revert regex is BEHAVIOR not comment, `registry`+`rollSeed` IMPORT assertions, runtime dump: field==?s=, dead-boot net) + registry() shape/labels/chip |
 
 ### 6.2 Manual battery (vendored harness, `clients/math/tests/harness/`)
 

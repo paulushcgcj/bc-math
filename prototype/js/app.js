@@ -6,7 +6,7 @@
 import { seedStream, R, P } from './prng.js';
 import { esc, TEX } from './helpers.js';
 import { make } from './templates.js';
-import { loadCatalogs, mergedHelpers, resolveTopic, sheetTitles } from './catalog.js';
+import { loadCatalogs, mergedHelpers, resolveTopic, sheetTitles , registry } from './catalog.js';
 import './components/practice-sheet.js';
 import './components/difficulty-segment.js';
 import './components/theme-toggle.js';
@@ -14,6 +14,8 @@ import './components/count-stepper.js';
 import './components/app-bar.js';
 import './components/paper-size.js';
 import './components/paper-options.js';
+import './components/seed-input.js';   // MUST precede sheet-actions: its template nests <seed-input>
+import { rollSeed } from './components/seed-input.js';
 import './components/sheet-actions.js';
 import './components/grade-rails.js';
 import './components/topic-multiselect.js';
@@ -32,7 +34,7 @@ const state = {
   grid: query.get('grid') !== '0',
   paper: query.get('p') === 'a4' ? 'a4' : 'letter',   // refined in boot (storage ladder)
   header: query.get('h') !== '0',
-  seed: Number.isFinite(+query.get('s')) && query.get('s') !== null ? +query.get('s') : (Date.now() % 1000000),
+  seed: (function () { const v = +query.get('s'); return (query.get('s') !== null && Number.isInteger(v) && v > 0 && v <= 999999) ? v : null; })(),  // null => rolled in boot; out-of-shape URL seeds rejected
   selectedTopics: new Set(), // "grade:id" keys
   selectedGrades: new Set(), // grade values as strings
 };
@@ -57,6 +59,7 @@ const els = (function () {   // S6: property-getter bus — every lookup resolve
     get paperOptions() { return document.querySelector('paper-options'); },
     get paperSize() { return document.querySelector('paper-size'); },
     get sheetActions() { return document.querySelector('sheet-actions'); },
+    get seedInput() { return document.querySelector('seed-input'); },
     get gradeRails() { return document.querySelector('grade-rails'); },
     get topicMS() { return document.querySelector('topic-multiselect'); },
   };
@@ -64,12 +67,15 @@ const els = (function () {   // S6: property-getter bus — every lookup resolve
 })();
 
 /* ===== rendering the rail ===== */
-function paintGrades() {   // PLAN 17.6: single-select grade; the component decides first/default
-  const catalogs = loadCatalogs();
-  if (els.gradeRails) els.gradeRails.data = catalogs;
+function paintGrades() {   // PLAN 17.6/7: the registry is the single source of grade truth
+  const reg = registry();
+  if (els.gradeRails) els.gradeRails.data = reg;
   const g = els.gradeRails && els.gradeRails.value;
-  state.selectedGrades = g != null ? new Set([g]) : new Set(catalogs.map((c) => String(c.grade)));  // fallback: pre-component behavior
-  if (els.curriculaChip) els.curriculaChip.textContent = catalogs.length > 1 ? catalogs.length + ' registered' : 'BC Curricula';
+  state.selectedGrades = g != null ? new Set([g]) : new Set(reg.map((r) => r.grade));
+  if (els.curriculaChip) {
+    const withQ = reg.filter((r) => r.templateCount > 0).length;
+    els.curriculaChip.textContent = reg.length > 1 ? reg.length + ' registered · ' + withQ + ' with questions' : (reg[0] ? reg[0].label : 'BC Curricula');
+  }
 }
 
 function topicRows() {   // catalog KNOWLEDGE stays in the controller; the component gets presentation-ready rows
@@ -122,7 +128,7 @@ function renderMath(el) {
 }
 
 function generate() {
-  seedStream(state.seed);
+  seedStream(state.seed ?? rollSeed());
   const sheetId = computeSheetId();
   const H = mergedHelpers();
   const keys = allTopicKeys().filter((k) => {
@@ -198,7 +204,8 @@ function bindRail() {
     refreshTopics();
   });
   els.paperSize.addEventListener('paper-change', (e) => { state.paper = e.detail.value; syncPaper(); syncUrl(); });  // repagination is print-native: no regen needed
-  els.sheetActions.addEventListener('generate-request', () => { state.seed = Date.now() % 1000000; generate(); });
+  els.sheetActions.addEventListener('generate-request', () => { state.seed = rollSeed(); els.seedInput.value = state.seed; generate(); });
+  els.seedInput.addEventListener('seed-change', (e) => { state.seed = +e.detail.value; generate(); });   // PLAN 17.1: typing/rolling a seed IS 'give me this sheet' (explicit regen, AM-1 exception class)
   const doPrint = () => { if (!els.out.children.length) generate(); window.print(); };
   els.sheetActions.addEventListener('print-request', doPrint);
   $id('load-data-btn').addEventListener('click', () => els.file.click());
@@ -210,6 +217,7 @@ function bindRail() {
       try {
         new Function(reader.result)();
         paintGrades();
+        state.selectedTopics = new Set([...state.selectedTopics, ...allTopicKeys()]);   // newly registered grade's topics join selected (boot semantics)
         refreshTopics();
         const t = sheetTitles();
         document.title = t.title;
@@ -249,6 +257,8 @@ function boot() {
   if (query.get('p') === null) state.paper = els.paperSize.value;   // storage ladder
   els.paperSize.value = state.paper;                                          // URL wins; never persists
   syncPaper();
+  if (state.seed == null) state.seed = rollSeed();
+  els.seedInput.value = state.seed;
   els.paperOptions.values = { header: state.header, grid: state.grid, answers: state.answers };
   syncChrome();
   syncBadges(null, null);

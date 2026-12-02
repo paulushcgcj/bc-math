@@ -6,6 +6,7 @@
 export class SheetActions extends HTMLElement {
   connectedCallback() {
     if (!this.childElementCount) this.innerHTML = `<section class="flex flex-col gap-space-sm">
+<seed-input></seed-input>
             <button id="generate-btn"
               class="w-full bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg py-space-sm px-space-md rounded-lg shadow-sm flex items-center justify-center gap-space-sm transition-colors"
               type="button"><span aria-hidden="true" class="material-symbols-outlined text-[18px]">refresh</span>Generate New

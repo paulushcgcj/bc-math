@@ -11,8 +11,8 @@
    4. Every subprocess has a timeout (120s); temp dirs are cleaned here and
       in test files' after() hooks. */
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { homedir, tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -25,7 +25,7 @@ export function chromeBin() {
   if (_chromeBin) return _chromeBin;
   if (process.env.MATH_CHROME) return (_chromeBin = process.env.MATH_CHROME);
   for (const cand of ['google-chrome', 'chromium', 'chromium-browser']) {
-    const udd = mkdtempSync(path.join(tmpdir(), 'math-probe-'));
+    const udd = safeTmp('math-probe-');
     const r = spawnSync(cand, ['--headless=new', '--disable-gpu', `--user-data-dir=${udd}`,
       '--virtual-time-budget=6000', '--dump-dom', BASE], { timeout: 25_000, encoding: 'utf8', detached: true });
     if (r.error && r.error.code === 'ETIMEDOUT' && r.pid) { try { process.kill(-r.pid, 'SIGKILL'); } catch (e) {} }
@@ -60,8 +60,17 @@ function sleepSync(ms) {
 }
 
 /** mkdtemp scratch dir; caller (test file after-hook) cleans via cleanDir. */
+/** Snap-chromium has a PRIVATE /tmp: files it writes are invisible to node, and
+ *  hidden dot-dirs in $HOME crash it. All browser-adjacent file I/O (profiles, PDFs,
+ *  pdftotext, scratch) lives under ~/crout — visible home, verified writable 2026-12-01. */
+const SNAP_SAFE = path.join(homedir(), 'crout');
+function safeTmp(prefix) {
+  mkdirSync(SNAP_SAFE, { recursive: true });
+  return mkdtempSync(path.join(SNAP_SAFE, prefix));
+}
+
 export function makeTempDir(prefix = 'math-test-') {
-  return mkdtempSync(path.join(tmpdir(), prefix));
+  return safeTmp(prefix);
 }
 export function cleanDir(dir) {
   try { rmSync(dir, { recursive: true, force: true }); } catch { /* best effort */ }
@@ -79,7 +88,7 @@ export function runChrome(args, opts = {}) {
   let last = '';
   for (let attempt = 0; attempt <= retries; attempt++) {
     if (attempt > 0) sleepSync(4000 * attempt);
-    const udd = mkdtempSync(path.join(tmpdir(), 'math-chrome-udd-'));
+    const udd = safeTmp('math-chrome-udd-');
     const full = ['--headless=new', '--disable-gpu', `--user-data-dir=${udd}`, ...args];
     // Ground rule #1: value-taking flags must be `--flag=value` (= joined); a
     // space before the value makes Chrome see an extra positional TARGET.

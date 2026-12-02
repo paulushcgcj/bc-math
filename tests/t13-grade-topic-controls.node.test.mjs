@@ -7,7 +7,7 @@ import { fetchText } from './helpers.mjs';
 test('T13 grade-rails: single <select> of registered grades; dead label ref healed', async () => {
   const ce = await fetchText('js/components/grade-rails.js');
   assert.ok(ce.includes('for="grade-select"') && ce.includes('id="grade-select"'), 'label ↔ select association (was a dead ref for months)');
-  assert.match(ce, /<option value="\$\{esc\(g\)\}"[^>]*>\$\{esc\(label\)\}/, 'options from registry, escaped');
+  assert.match(ce, /<option value="\$\{esc\(g\)\}"[^>]*>\$\{esc\(label \+ empty\)\}/, 'options from registry, escaped, coverage-honest label');
   assert.ok(!ce.includes('name="grd"'), 'checkbox chips retired per PLAN 17.6');
   assert.ok(ce.includes('id="file"') && ce.includes('id="load-data-btn"'), 'file picker glue intact');
 });
