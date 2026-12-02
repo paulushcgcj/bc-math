@@ -260,3 +260,114 @@ Review lanes RUNNING now: style-specialist (ses_dcd77d754ffeCUzbTnklY1Mad1) = ca
 Executable plan lives at `~/Plans/paulushc/client-works/web-components-migration/` (INDEX + slices S−1..S7 + gates G-0..G-6 + harnesses). Status: READY-FOR-OWNER-RATIFICATION (3 gate rounds closed; baselines measured at 089d493; fail-loud parity oracle verified). Awaiting owner: D7 cadence exception, full-2.5.5 sweep y/n, go for S-1+S0.
 
 **Closure + owner decisions (2026-12-01, latest — overrides the status line above):** Migration CLOSED — all planned slices frozen (S−1, WC-1..WC-3b, AM-8, AM-9, controls incl. nested paper-size, S6 getter bus; git log `954ee5b..59e2336`); as-built record is **`clients/math/docs/ARCHITECTURE.md`** (doc of record from here on). Two owner decisions recorded: **(1)** this client ships PURELY as static HTML/web components — **no WordPress theme phase** (unlike the workspace default in root `AGENTS.md`); `prototype/` IS the product; **(2)** the `clients/math/tests/` suite is PARKED as the per-slice freeze gate for environment reasons (chrome-158 HTTP wedge; helpers self-resolve the browser via `MATH_CHROME`/probe) — re-gate when the wedge resolves. Test-harness scripts vendored to `clients/math/tests/harness/`.
+
+## 17. UI batch requested by owner (captured 2026-12-01 EOD) — "Session N+1"
+
+Order rationale: 5 first (pure deletion, shrinks everything after), then 1+2 (seed),
+then 7 (registry — prerequisite for 6's dropdown and for build-pipeline wiring),
+then 6, 4, 3 (needs Layer-1 provenance from docs/CONTENT-ENGINE.md §1).
+Same per-slice contract as the WC migration: D6 classes where relevant, getter-bus
+registration, behavior probe + imgdiff/PDF gates, T-suite extension, atomic commit.
+
+### 1. Make the seed a first-class, typeable seed
+- Reality: the seed IS real already (state.seed → seedStream → ?s= deep link, verified
+  reproducible). The "Sheet #BC-8-456" label is a DERIVED cosmetic (grade + seed%1000,
+  computeSheetId app.js:91). Owner experience today = a GUID shown, no way to set it.
+- Change: expose the actual seed value; Generate = "re-roll seed" (keep) + explicit
+  "apply this seed" path; typing an old seed reproduces exactly (same topics/difficulty/
+  answers as ?s= does). Keep sheet-id as-is or derive from seed verbatim — owner micro-
+  decision when built.
+- Touches: app.js state + generate + syncUrl; new component per item 2.
+
+### 2. `<seed-input>` web component (batch 4 sibling of count-stepper)
+- Renders: label "Sheet seed", text/number input, re-roll button (dice icon aria-hidden).
+- Contract: `.value` property (string-safe numeric; URL wins over any storage — decide:
+  persist last seed? probably NOT — seed is content identity, URL handles it); user edit
+  → bubbles `seed-change`; programmatic set paints only (purity rule). Controller:
+  state.seed = value; NO auto-generate (AM-1) — Generate/Print/enter applies; Enter key in
+  input = explicit apply (like a form submit intent — mark as owner-confirm detail).
+- Placement: rail (sheet-actions neighborhood) or live-sheet bar — pick at build, rail
+  matches "settings live in the rail" doctrine.
+
+### 3. Question → curriculum reference (the "guide" affordance)
+- Goal: each question cites WHERE it comes from so a teacher/parent can consult the
+  original doc. Source already exists per docs/CONTENT-ENGINE.md §1: topics carry
+  `code` + `standards[]` node ids; references/curriculum-pdfs/INVENTORY.md maps nodes →
+  official guide PDFs.
+- Shape: attach `ref` onto the item payload in app.js generate (topic.code + a human
+  string, e.g. "BC Math 8 · Number · LS-G8-NUM-01"); <question-block> renders it as a
+  small print-visible caption line (font-label-sm, text-on-surface-variant) under the
+  question or in the block footer — MUST not shift writing-box pagination → gate: print
+  page counts (29/4) + imgdiff; expect a REAL pixel delta (new text) → this is a
+  feature-change slice: re-baseline intentionally, record in baselines README.
+- OPEN for owner: (a) print-visible or screen-only (reference guide on paper helps the
+  teacher; costs ink/space)? (b) plain-text citation vs link to
+  https://curriculum.gov.bc.ca/curriculum/mathematics/8 (node id → URL format from
+  harvest)? Recommendation: screen-visible small link + compact print citation (no URLs
+  on paper; keep the node id text), licensing-safe (provenance/attribution, not
+  verbatim text — CONTENT-ENGINE §5).
+
+### 4. `<topic-multiselect>` → multi-select dropdown (space save)
+- Same component, presentation swap: closed state = trigger button showing summary
+  ("8 of 14 topics"); open = the existing rows panel (all/none tools + rows templates
+  survive verbatim → §5/§3 CSS keeps matching). Native <select multiple> rejected:
+  multi-select UX + custom row styling + check-circle identity would all be lost.
+- A11y: aria-expanded/aria-controls on trigger, panel in the host, Escape closes,
+  focus returns to trigger (focusKey restore pattern already in the component).
+- Events unchanged (topic-toggle/topics-select one-way flow). Controller untouched.
+- New CSS file candidate: css/components/topic-multiselect.css (AM-9 per-component rule)
+  for open/closed states — first consumer of sheet-band.css's "linked at ownership"
+  precedent.
+
+### 5. Remove header Student-Sheet/Answer-Key tabs + header Print/Export (owner call)
+- Duplicates: Answer Key checkbox in <paper-options> (regenerates via options-change —
+  verified path), "Print this sheet" in <sheet-actions> (print-request — verified path).
+- Deletions: app-bar template (tab-btns, #print-top block), its mode property + paint +
+  mode-change/print-request emission, app.js mode-change/print-request listeners +
+  els.appBar.mode write in syncChrome (keep body class toggles + paperOptions sync!),
+  print.css §body.key plumbing stays (checkbox drives it), header-only print button gone.
+- Consequence to accept (owner flagged "we don't need it at the top as well"): app-bar
+  becomes brand + theme + (empty gap) — decide whether theme moves or brand expands.
+- Test churn: T11 tab assertions + T7 (mode-change → now checkbox-driven; a=1 URL path
+  untouched), print-request app-bar assertion removed.
+- Gate: imgdiff (header WILL change → intentional, re-baseline, note in baselines README;
+  record old header in legacy/ screenshot for the audit trail), console clean, parity
+  MATCH, 29/4 page count, T-suite repointed.
+
+### 6. `<grade-rails>` → single dropdown listing REGISTERED grades
+- Replaces checkbox chips with a <select> whose <option>s come from the registry
+  (item 7) — dynamic by construction: K…G9 in order, then secondary courses as they
+  register (band grouping in the select via <optgroup>).
+- Owner micro-decision at build: single-grade select is the ask ("single grade
+  selection based on the grades we have") — but the engine today supports
+  MULTI-grade mixing (chips). Recommendation: <select> single (matches ask + saves
+  space); power-users keep mixing via topics= URL (existing deep link preserves any
+  combination). Flag for owner at build time.
+- Grade value = registry key (numeric grade today; keep stable; course codes once 10-12
+  ship — schema ready). Events: `grade-change` {code}; controller: state.selectedGrades =
+  {grade}, refreshTopics(), NO auto-regen (AM-1) — matches chip semantics.
+- Test churn: T13 (chip template assertions → option/select contract), a11y contract T15
+  grade-group assertion (role=group → native select semantics, simpler).
+
+### 7. Grade-catalog REGISTRY (processed engines self-register)
+- Today: window.CURRICULUMS.push (file-loaded registration works via <script> and the
+  file-upload flow). "Registered" = present in loadCatalogs() result, sorted by grade.
+- Target: a real registry view: catalog.js exposes `registry()` → [{code, grade, band,
+  title, topics:[{id,n,count}], templateCount}] — grade dropdown (6) and topic list (4)
+  derive from it; file-upload registers instantly (already) AND appears without reload
+  (current file flow calls paintGrades/refreshTopics ✓ close — verify upload→registry
+  visible without page reload).
+- Build tie-in (docs/CONTENT-ENGINE.md P0/P1): tools/curriculum/build.js emits the same
+  shape; registry() is the contract between build output and UI. Registration order +
+  "latest wins per grade" dedupe already in loadCatalogs (keep).
+- Surface honestly: a registered grade with zero templates shows in dropdown but
+  generates nothing — either (a) mark option "(no questions yet)" from templateCount, or
+  (b) hide until templates exist — recommendation (a), it shows the library's coverage
+  roadmap to the user.
+
+### Sequenced slice plan (each = one freeze)
+S-A: item 5 (deletions; header re-baseline) → S-B: items 1+2 (<seed-input> + surfacing)
+→ S-C: item 7 (registry view, no UI) → S-D: item 6 (grade select, uses 7) →
+S-E: item 4 (dropdown topics) → S-F: item 3 (references; needs CONTENT-ENGINE Layer 1
+codes; re-baseline intentional). Items 6/4 could merge into a "rail consolidation" slice
+if the day allows; keep commits separate regardless.
