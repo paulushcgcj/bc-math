@@ -5,12 +5,13 @@ import test from 'node:test';
 import assert from 'node:assert';
 import { fetchText } from './helpers.mjs';
 
-test('T11 app-bar renders the full <header> landmark inside the host (wrapper pattern)', async () => {
+test('T11 app-bar: header landmark = brand + theme ONLY (PLAN §17.5 deletion locked)', async () => {
   const ce = await fetchText('js/components/app-bar.js');
   assert.match(ce, /innerHTML = `<header class="no-print fixed top-0 w-full z-50 bg-surface\/90 border-b border-outline-variant">/, 'inner <header> keeps .no-print (print hook) and fixed positioning');
-  assert.match(ce, /tab-btn\[data-key|dataset\.key === \(this\.__mode/, 'tab paint derives from .mode');
-  assert.match(ce, /dispatchEvent\(new CustomEvent\('mode-change'/, 'user tab click bubbles mode-change');
-  assert.match(ce, /print-request/, 'print-top forwards print-request');
+  assert.ok(!ce.includes('tab-btn'), 'Student/Answer-Key tabs removed (paper-options owns the key toggle)');
+  assert.ok(!ce.includes('print-top'), 'header print removed (sheet-actions is the only print control)');
+  assert.ok(!ce.includes('mode-change'), 'app-bar emits nothing anymore');
+  assert.ok(ce.includes('<theme-toggle'), 'theme control still placed by the header');
 });
 
 test('T11 paper-options: user path ADOPTS DOM state; programmatic path paints (the clobber bug)', async () => {
@@ -25,7 +26,8 @@ test('T11 paper-options: user path ADOPTS DOM state; programmatic path paints (t
 test('T11 controller: regen policies per option, and tab-switch regenerates', async () => {
   const app = await fetchText('js/app.js');
   assert.match(app, /if \(gridChanged\) generate\(\);[\s\S]*?answersChanged[\s\S]*?syncChrome\(\); generate\(\);/, 'grid=regen, answers=chrome+regen, header=chrome-only');
-  assert.match(app, /els\.appBar\.addEventListener\('mode-change', \(e\) => \{ state\.answers = e\.detail\.mode === 'key'; syncChrome\(\); generate\(\); \}\)/);
+  assert.ok(!app.includes('mode-change'), 'tab-switch regen path deleted with the tabs');
+  assert.ok(!app.includes('print-top') && !app.includes("els.appBar"), 'no header print wiring, no appBar bus ref');
   assert.match(app, /els\.sheetActions\.addEventListener\('generate-request'/);
   assert.ok(!app.includes('els.tabs') && !app.includes('els.optGrid') && !app.includes('els.printTop'), 'bus refs retired');
 });

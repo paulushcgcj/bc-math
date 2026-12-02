@@ -56,7 +56,6 @@ const els = (function () {   // S6: property-getter bus — every lookup resolve
     get diffSeg() { return document.querySelector('difficulty-segment'); },
     get paperOptions() { return document.querySelector('paper-options'); },
     get paperSize() { return document.querySelector('paper-size'); },
-    get appBar() { return document.querySelector('app-bar'); },
     get sheetActions() { return document.querySelector('sheet-actions'); },
     get gradeRails() { return document.querySelector('grade-rails'); },
     get topicMS() { return document.querySelector('topic-multiselect'); },
@@ -108,7 +107,6 @@ function syncChrome() {
   document.body.classList.toggle('no-header', !state.header);
   document.body.classList.toggle('key', state.answers);
   if (els.paperOptions) els.paperOptions.values = { header: state.header, grid: state.grid, answers: state.answers };  // silent paint (purity)
-  if (els.appBar) els.appBar.mode = state.answers ? 'key' : 'student';                                                    // tabs paint inside app-bar
 }
 
 /* ===== generation ===== */
@@ -199,11 +197,9 @@ function bindRail() {
     refreshTopics();
   });
   els.paperSize.addEventListener('paper-change', (e) => { state.paper = e.detail.value; syncPaper(); syncUrl(); });  // repagination is print-native: no regen needed
-  els.appBar.addEventListener('mode-change', (e) => { state.answers = e.detail.mode === 'key'; syncChrome(); generate(); });  // tab switch regenerates (AM-1)
   els.sheetActions.addEventListener('generate-request', () => { state.seed = Date.now() % 1000000; generate(); });
   const doPrint = () => { if (!els.out.children.length) generate(); window.print(); };
   els.sheetActions.addEventListener('print-request', doPrint);
-  els.appBar.addEventListener('print-request', doPrint);
   $id('load-data-btn').addEventListener('click', () => els.file.click());
   els.file.addEventListener('change', (e) => {
     const f = e.target.files[0];
