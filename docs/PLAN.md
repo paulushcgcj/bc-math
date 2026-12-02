@@ -261,7 +261,7 @@ Executable plan lives at `~/Plans/paulushc/client-works/web-components-migration
 
 **Closure + owner decisions (2026-12-01, latest — overrides the status line above):** Migration CLOSED — all planned slices frozen (S−1, WC-1..WC-3b, AM-8, AM-9, controls incl. nested paper-size, S6 getter bus; git log `954ee5b..59e2336`); as-built record is **`clients/math/docs/ARCHITECTURE.md`** (doc of record from here on). Two owner decisions recorded: **(1)** this client ships PURELY as static HTML/web components — **no WordPress theme phase** (unlike the workspace default in root `AGENTS.md`); `prototype/` IS the product; **(2)** the `clients/math/tests/` suite is PARKED as the per-slice freeze gate for environment reasons (chrome-158 HTTP wedge; helpers self-resolve the browser via `MATH_CHROME`/probe) — re-gate when the wedge resolves. Test-harness scripts vendored to `clients/math/tests/harness/`.
 
-## 17. UI batch requested by owner (captured 2026-12-01 EOD) — "Session N+1"
+## 17. UI batch — ✅ COMPLETE 2026-12-02 (all 7 items shipped, two goldfish rounds + style pass; commits a0e029a→fed3e45, final suite 54/54)
 
 Order rationale: 5 first (pure deletion, shrinks everything after), then 1+2 (seed),
 then 7 (registry — prerequisite for 6's dropdown and for build-pipeline wiring),
