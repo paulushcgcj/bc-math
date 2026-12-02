@@ -204,7 +204,7 @@ and record the sha in `baselines/`.
 
 | Item | Status | Effect when done / notes |
 |---|---|---|
-| favicon / OG tags / `<noscript>` | deferred | head metadata is minimal by design (index.html head) |
+| favicon / OG tags / `<noscript>` | deferred | head metadata is minimal by design (index.html head) | — DONE 2026-12-01 (icons/, navy sigma tile; OG + noscript still open)
 | KaTeX vendoring for offline | deferred | KaTeX 0.19.1 is CDN today; `TEX()` HTML fallbacks (`fr/pw/rt`) keep sheets readable when it fails |
 | px→rem type tokens | deferred | move `tw-config.js` fontSize tokens to rem → deletes theme.css §8 (the WCAG 1.4.4 resize patch; AM-9 correction: it is NOT "cascade armor") |
 | A4 design QA | in flight | `<paper-size>` ships the `@page` size+margins control (per-format gutters landed `97a2504`: A4 15mm side, 180mm writing measure invariant); remaining A4 typography review tracked by design-specialist (`90-evidence/a4-print-qa.md` lane) |
