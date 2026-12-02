@@ -5,7 +5,7 @@
    and theme §5 selectors match unchanged). Children render at UPGRADE TIME, which runs
    during app.js's import phase — before its body builds the els registry, so every id
    still exists when $id queries. Mode is component state: .mode setter claims data-print
-   on the host; css/components/sheet-band.css (linked last) resolves visibility. Text
+   on the host; css/components/sheet-band.css (linked after print.css) resolves visibility. Text
    patching stays via ids (syncChrome writes els.ptitle etc. — same contract, zero churn).
    ol/li list semantics deferred to WC-3b (no structural stacks mid-baseline-transition). */
 export class PracticeSheet extends HTMLElement {

@@ -1,3 +1,3 @@
-/* css/components/sheet-band.css — provisional home for the name/date/score row modes (owner doctrine: mode-handling inside the owning component). This region belongs to <practice-sheet> from WC-3 onward; rule selectors unchanged so [data-print] claims keep working. Mechanism note: file-linked (not JS-injected) — deterministic order, no fetch dependency. */
+/* css/components/sheet-band.css — provisional home for the name/date/score row modes (owner doctrine: mode-handling inside the owning component). This region belongs to <practice-sheet> from WC-3 onward; rule selectors unchanged so [data-print] claims keep working. Mechanism note: file-linked (not JS-injected) — deterministic order, no fetch dependency. Loads after print.css; component files may follow for their own states. */
 @media screen { .ws-meta { display: none !important; } }
 @media print  { .ws-meta { display: flex !important; } [data-print="key"] .ws-meta { display: none !important; } }

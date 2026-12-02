@@ -15,5 +15,5 @@ topic-multiselect .tp-trigger[aria-expanded="true"] .material-symbols-outlined {
   transform: rotate(180deg);
 }
 topic-multiselect .tp-trigger[aria-expanded="true"] {
-  background: #efeeeb; /* surface-container literal; token var deliberately not invented */
+  background: #efeeeb; /* light-only; dark mirror rides theme.css §5 (style M1) */
 }

@@ -258,13 +258,6 @@
     display: none !important;
   }
 
-  #sheet>div:last-child {
-    border-top: .75pt solid #999 !important;
-    margin-top: 4mm;
-  }
-
-  #sheet>div:last-child span {
-    color: #555 !important;
-    font-size: 9pt !important;
-  }
+/* footer-band rules retargeted to topic-section.css (S-F/style M2): the legacy
+     #sheet>div:last-child anchor silently became #out (the questions!) after WC-3a. */
 }
