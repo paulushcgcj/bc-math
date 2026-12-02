@@ -64,11 +64,12 @@ const els = (function () {   // S6: property-getter bus — every lookup resolve
 })();
 
 /* ===== rendering the rail ===== */
-function paintGrades() {   // catalog RESET semantics preserved: reload selects all grades
+function paintGrades() {   // PLAN 17.6: single-select grade; the component decides first/default
   const catalogs = loadCatalogs();
-  state.selectedGrades = new Set(catalogs.map((c) => String(c.grade)));
   if (els.gradeRails) els.gradeRails.data = catalogs;
-  if (els.curriculaChip) els.curriculaChip.textContent = catalogs.length > 1 ? 'Mixed Grades' : 'BC Curricula';
+  const g = els.gradeRails && els.gradeRails.value;
+  state.selectedGrades = g != null ? new Set([g]) : new Set(catalogs.map((c) => String(c.grade)));  // fallback: pre-component behavior
+  if (els.curriculaChip) els.curriculaChip.textContent = catalogs.length > 1 ? catalogs.length + ' registered' : 'BC Curricula';
 }
 
 function topicRows() {   // catalog KNOWLEDGE stays in the controller; the component gets presentation-ready rows
@@ -182,9 +183,9 @@ function bindRail() {
     else if (answersChanged) { syncChrome(); generate(); }
     else syncChrome();
   });
-  els.gradeRails.addEventListener('grade-toggle', (e) => {
-    if (e.detail.on) state.selectedGrades.add(e.detail.grade); else state.selectedGrades.delete(e.detail.grade);
-    refreshTopics();   // grade filter reshapes the topic list; NO sheet regen (AM-1)
+  els.gradeRails.addEventListener('grade-change', (e) => {
+    state.selectedGrades = new Set([e.detail.grade]);   // PLAN 17.6: single grade drives the topic filter
+    refreshTopics();   // NO sheet regen (AM-1)
   });
   els.topicMS.addEventListener('topic-toggle', (e) => {
     const k = e.detail.key;

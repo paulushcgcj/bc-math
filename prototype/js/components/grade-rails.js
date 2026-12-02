@@ -1,16 +1,18 @@
-/* <grade-rails> — control component (final batch): the Grades card. Renders the
-   captured <section> landmark verbatim (label row, #grade-chips, #load-data-btn,
-   #file — ids/classes intact for §3/§5 CSS and the controller's file-loading hook)
-   and paints the grade chips from .data: catalogs are DATA, this component owns
-   their PRESENTATION only. Chip labels + "N loaded" hint byte-identical to the
-   retired renderGradeChips template (D6). NOTE: #curricula-chip lives in the
-   Sheet Configuration heading, OUTSIDE this card — the controller keeps that
-   writer. Emits `grade-toggle` {grade,on} adopting the live checkbox (user path —
-   no stale-field repaints, the paper-options lesson). The load button opens the
-   file picker (self-contained glue); interpreting the loaded file stays in the
-   controller — data layer, not presentation.
-   Setting .data (catalog (re)load) paints every chip CHECKED, preserving the
-   original renderGradeChips semantics: a reload resets grade selection to all. */
+/* <grade-rails> — control component (final batch; PLAN §17.6 reshaped 2026-12-01):
+   the Grades card, now a SINGLE <select> listing every REGISTERED grade (the old
+   checkbox chips multi-selected — owner asked for a dropdown of "the grades we
+   have"). The label's historic dead `for="grade-select"` finally gets its target:
+   label ↔ native select, no ARIA scaffolding needed. Chip/hint/load-button markup
+   history: #grade-hint keeps aria-live (file loads announce), #load-data-btn + #file
+   unchanged (controller owns the file-interpreter side; component only glues the
+   open-picker click).
+   State in: .data = catalogs (registered via window.CURRICULUMS — this component is a
+   VIEW of that registry; item 7 promotes the registry itself). Setting .data keeps the
+   current selection when its grade is still present, else picks the first.
+   Events out: `grade-change` {grade} on user pick (single value; programmatic
+   .value sets stay silent — purity). The controller maps the single grade to
+   state.selectedGrades = Set([grade]) so every existing filter/generate path is
+   untouched (multi-grade mixing survives for power users through ?topics=). */
 import { esc } from '../helpers.js';
 
 export class GradeRails extends HTMLElement {
@@ -18,10 +20,11 @@ export class GradeRails extends HTMLElement {
     if (!this.childElementCount) {
       this.innerHTML = `<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
             <div class="flex items-center justify-between">
-              <span class="font-label-lg text-label-lg text-on-surface" id="grade-group-label">Grades on this sheet</span>
+              <label class="font-label-lg text-label-lg text-on-surface" for="grade-select">Grades on this sheet</label>
               <span class="font-label-sm text-label-sm text-primary" id="grade-hint" aria-live="polite">Loaded</span>
             </div>
-            <div id="grade-chips" class="flex flex-wrap gap-space-xs" role="group" aria-labelledby="grade-group-label"></div>
+            <select id="grade-select" class="w-full px-space-md py-space-sm rounded-lg bg-surface-container-lowest border border-outline-variant font-body-md text-body-md text-on-surface cursor-pointer">
+            </select>
             <button
               class="text-left px-space-md py-space-sm rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-body-md text-body-md transition-colors flex items-center gap-space-xs"
               id="load-data-btn" type="button"><span aria-hidden="true"
@@ -29,6 +32,7 @@ export class GradeRails extends HTMLElement {
             <input type="file" id="file" accept=".js" hidden>
           </section>`;
     }
+    const sel = this.querySelector('#grade-select');
     if (!this.__glued) {
       const btn = this.querySelector('#load-data-btn');
       const file = this.querySelector('#file');
@@ -36,10 +40,9 @@ export class GradeRails extends HTMLElement {
       this.__glued = true;
     }
     if (!this.__bound) {
-      this.addEventListener('change', (e) => {
-        const inp = e.target.closest('input[name="grd"]');
-        if (!inp) return;
-        this.dispatchEvent(new CustomEvent('grade-toggle', { detail: { grade: inp.value, on: inp.checked }, bubbles: true }));
+      sel.addEventListener('change', () => {
+        this.__value = sel.value;
+        this.dispatchEvent(new CustomEvent('grade-change', { detail: { grade: sel.value }, bubbles: true }));
       });
       this.__bound = true;
     }
@@ -47,10 +50,25 @@ export class GradeRails extends HTMLElement {
   }
   set data(catalogs) { this.__catalogs = catalogs; this.#paint(); }
   get data() { return this.__catalogs || []; }
+  /** current grade key (string of c.grade); silent set — the select repaints */
+  set value(v) {
+    if (this.__catalogs && this.__catalogs.some((c) => String(c.grade) === String(v))) {
+      this.__value = String(v);
+      const sel = this.querySelector('#grade-select');
+      if (sel) sel.value = this.__value;
+    }
+  }
+  get value() { return this.__value; }
   #paint() {
     const cs = this.__catalogs || [];
-    this.querySelector('#grade-chips').innerHTML = cs.map((c) =>
-      `<label class="grade-chip flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-primary-fixed text-on-primary-fixed font-label-lg text-label-lg cursor-pointer"><input type="checkbox" name="grd" value="${esc(String(c.grade))}" checked class="sr-check">${esc('Grade ' + c.grade)}</label>`).join('');
+    const sel = this.querySelector('#grade-select');
+    sel.innerHTML = cs.map((c) => {
+      const g = String(c.grade);
+      const label = c.label || (g === 'K' || g === 'k' ? 'Kindergarten' : 'Grade ' + g);
+      return `<option value="${esc(g)}">${esc(label)}</option>`;
+    }).join('');
+    if (!cs.some((c) => String(c.grade) === this.__value)) this.__value = cs.length ? String(cs[0].grade) : null;
+    if (this.__value != null) sel.value = this.__value;
     this.querySelector('#grade-hint').textContent = `${cs.length} loaded`;
   }
 }

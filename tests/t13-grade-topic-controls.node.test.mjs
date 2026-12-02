@@ -4,11 +4,12 @@ import test from 'node:test';
 import assert from 'node:assert';
 import { fetchText } from './helpers.mjs';
 
-test('T13 grade-rails: card markup + chip template verbatim (D6)', async () => {
+test('T13 grade-rails: single <select> of registered grades; dead label ref healed', async () => {
   const ce = await fetchText('js/components/grade-rails.js');
-  assert.ok(ce.includes('<label class="grade-chip flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-primary-fixed text-on-primary-fixed font-label-lg text-label-lg cursor-pointer">'), 'chip classes byte-exact');
-  assert.ok(ce.includes('name="grd"') && ce.includes('class="sr-check"'), 'hidden-check hooks intact (§3)');
-  assert.ok(ce.includes('id="file"') && ce.includes('id="load-data-btn"'), 'file picker lives in the card; controller keeps the $id hook');
+  assert.ok(ce.includes('for="grade-select"') && ce.includes('id="grade-select"'), 'label ↔ select association (was a dead ref for months)');
+  assert.match(ce, /<option value="\$\{esc\(g\)\}"[^>]*>\$\{esc\(label\)\}/, 'options from registry, escaped');
+  assert.ok(!ce.includes('name="grd"'), 'checkbox chips retired per PLAN 17.6');
+  assert.ok(ce.includes('id="file"') && ce.includes('id="load-data-btn"'), 'file picker glue intact');
 });
 
 test('T13 topic-multiselect: rows payload, not catalog knowledge', async () => {
@@ -22,7 +23,7 @@ test('T13 topic-multiselect: rows payload, not catalog knowledge', async () => {
 
 test('T13 controller: one-way flow, grade filter reshapes rows, no regen on rail toggles', async () => {
   const app = await fetchText('js/app.js');
-  assert.match(app, /grade-toggle[\s\S]*?refreshTopics\(\);   \/\/ grade filter reshapes the topic list; NO sheet regen \(AM-1\)/);
+  assert.match(app, /grade-change[\s\S]*?new Set\(\[e\.detail\.grade\]\)[\s\S]*?refreshTopics\(\);   \/\/ NO sheet regen \(AM-1\)/);
   assert.match(app, /topic-toggle', \(e\) => \{[\s\S]*?refreshTopics\(\);/, 'topic click repaints rows only');
   assert.match(app, /mode === 'all'\) topicRows\(\)\.forEach/, 'All = current rows, not DOM scan');
   assert.ok(!app.includes('renderGradeChips') && !app.includes('renderTopicList'), 'imperative renderers retired');

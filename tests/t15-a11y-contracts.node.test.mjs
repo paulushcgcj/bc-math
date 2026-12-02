@@ -22,12 +22,11 @@ test('T15 decorative icon ligatures never speak (aria-hidden everywhere)', async
   }
 });
 
-test('T15 grade chips: labelled group, live hint, no dead label ref', async () => {
+test('T15 grades: native select association + live hint (PLAN 17.6 supersedes group scaffolding)', async () => {
   const ce = await fetchText('js/components/grade-rails.js');
-  assert.ok(!ce.includes('for="grade-select"'), 'dead label association removed');
-  assert.match(ce, /id="grade-group-label">Grades on this sheet</);
-  assert.match(ce, /id="grade-chips"[^>]*role="group" aria-labelledby="grade-group-label"/);
+  assert.ok(ce.includes('for="grade-select"') && ce.includes('id="grade-select"'), 'label points at the real control');
   assert.match(ce, /id="grade-hint" aria-live="polite"/, 'file loads announce via live region');
+  assert.ok(!ce.includes('grade-group-label'), 'ARIA group scaffolding gone — native select needs none');
 });
 
 test('T15 paper-size group semantics + the pre-existing accessible names all survive', async () => {
