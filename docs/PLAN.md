@@ -319,7 +319,9 @@ registration, behavior probe + imgdiff/PDF gates, T-suite extension, atomic comm
   for open/closed states — first consumer of sheet-band.css's "linked at ownership"
   precedent.
 
-### 5. Remove header Student-Sheet/Answer-Key tabs + header Print/Export (owner call)
+### 5. Remove header Student-Sheet/Answer-Key tabs + header Print/Export (owner CONFIRMED 2026-12-01)
+- DECIDED: the RAIL "Print this sheet" (<sheet-actions>, print-request) is the ONLY print
+  control kept; header #print-top and BOTH .tab-btn (Student Sheet / Answer Key) are removed.
 - Duplicates: Answer Key checkbox in <paper-options> (regenerates via options-change —
   verified path), "Print this sheet" in <sheet-actions> (print-request — verified path).
 - Deletions: app-bar template (tab-btns, #print-top block), its mode property + paint +
