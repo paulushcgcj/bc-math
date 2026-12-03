@@ -29,7 +29,7 @@ b,
 }
 
 /* ===== 1b. Web components base display (AM-7/WC-1 conventions (f)) ===== */
-:where(question-block, topic-section, practice-sheet, app-bar, seed-input, grade-rails, sheet-actions, theme-toggle, count-stepper, difficulty-segment, paper-options, paper-size, topic-multiselect) { display: block; }
+:where(question-block, topic-section, practice-sheet, app-bar, seed-input, review-sheet, grade-rails, sheet-actions, theme-toggle, count-stepper, difficulty-segment, paper-options, paper-size, topic-multiselect) { display: block; }
 /* display:contents is forbidden inside #out (pagination semantics) — see plan 03 S0 (f) */
 
 /* ===== 2. KaTeX ===== */

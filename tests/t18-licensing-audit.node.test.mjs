@@ -33,6 +33,9 @@ test('T18 no verbatim provincial strings (>=25 chars) in any shipped file', asyn
     else if (/\.(js|html|css)$/.test(e.name)) extras.push(p);
   });
   walkDir(path.join(here, '..', 'prototype'));
+  function walkDirContent(d) { fs.readdirSync(d, { withFileTypes: true }).forEach((e) => { const p = path.join(d, e.name); if (e.isDirectory()) walkDirContent(p); else if (/\.(json|md)$/.test(e.name)) extras.push(p); }); }
+  const contentDir = path.join(here, '..', 'content');
+  if (fs.existsSync(contentDir)) walkDirContent(contentDir);
   const hits = [];
   const TERMS = [];
   for (const fp of extras) {

@@ -10,7 +10,7 @@
    (grid => generate now; answers => syncChrome+generate; header => chrome only) —
    the component ships state, not app rules. */
 export class PaperOptions extends HTMLElement {
-  static IDS = ['opt-header', 'opt-grid', 'opt-answers'];
+  static IDS = ['opt-header', 'opt-grid', 'opt-answers', 'opt-review'];
   connectedCallback() {
     if (!this.childElementCount) this.innerHTML = `<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
             <span class="font-label-lg text-label-lg text-on-surface">Paper Options</span>
@@ -24,6 +24,8 @@ export class PaperOptions extends HTMLElement {
             <label class="flex items-center justify-between gap-space-md py-space-xs cursor-pointer"><span
                 class="font-body-md text-body-md text-on-surface">Toggle Answer Key</span><input type="checkbox"
                 id="opt-answers" class="w-4 h-4 accent-primary"></label>
+Add Topic Review Page</span><input type="checkbox"
+                id="opt-review" class="w-4 h-4 accent-primary"></label>
           </section>`;
     if (!this.__bound) {
       this.addEventListener('change', (e) => {
@@ -34,20 +36,22 @@ export class PaperOptions extends HTMLElement {
         this.__header = this.querySelector('#opt-header').checked;
         this.__grid = this.querySelector('#opt-grid').checked;
         this.__answers = this.querySelector('#opt-answers').checked;
+        this.__review = this.querySelector('#opt-review').checked;
         this.dispatchEvent(new CustomEvent('options-change', { detail: this.values, bubbles: true }));
       });
       this.__bound = true;
     }
-    if (this.__header == null && this.__grid == null && this.__answers == null) {
+    if (this.__header == null && this.__grid == null && this.__answers == null && this.__review == null) {
       // first connect: adopt the static markup state as fields (defaults survive upgrade)
       this.__header = this.querySelector('#opt-header').checked;
       this.__grid = this.querySelector('#opt-grid').checked;
       this.__answers = this.querySelector('#opt-answers').checked;
+      this.__review = this.querySelector('#opt-review').checked;
     } else this.#sync();
   }
-  get values() { return { header: this.__header !== false, grid: this.__grid !== false, answers: this.__answers === true }; }
+  get values() { return { header: this.__header !== false, grid: this.__grid !== false, answers: this.__answers === true, review: this.__review === true }; }
   set values(v) {
-    this.__header = v.header !== false; this.__grid = v.grid !== false; this.__answers = v.answers === true;
+    this.__header = v.header !== false; this.__grid = v.grid !== false; this.__answers = v.answers === true; this.__review = v.review === true;
     this.#sync();
   }
   #sync() {
@@ -55,6 +59,7 @@ export class PaperOptions extends HTMLElement {
     set('opt-header', this.__header !== false);
     set('opt-grid', this.__grid !== false);
     set('opt-answers', this.__answers === true);
+    set('opt-review', this.__review === true);
   }
 }
 customElements.define('paper-options', PaperOptions);

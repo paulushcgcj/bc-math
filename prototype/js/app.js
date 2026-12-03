@@ -20,6 +20,7 @@ import './components/sheet-actions.js';
 import './components/grade-rails.js';
 import './components/topic-multiselect.js';
 import './components/topic-section.js';
+import './components/review-sheet.js';
 
 const MIN_Q = 1, MAX_Q = 12;
 function clampCount(raw){const n=Number(raw);return Math.min(MAX_Q,Math.max(MIN_Q,raw!==null&&Number.isFinite(n)?Math.round(n):5));}
@@ -31,6 +32,7 @@ const state = {
   difficulty: +(query.get('d') ?? 0),
   count: clampCount(query.get('n')),
   answers: query.get('a') === '1',
+  review: query.get('r') === null ? null : query.get('r') === '1',  // null = defer to stored config at boot
   grid: query.get('grid') !== '0',
   paper: query.get('p') === 'a4' ? 'a4' : 'letter',   // refined in boot (storage ladder)
   header: query.get('h') !== '0',
@@ -57,6 +59,7 @@ const els = (function () {   // S6: property-getter bus — every lookup resolve
     get countStepper() { return document.querySelector('count-stepper'); },
     get diffSeg() { return document.querySelector('difficulty-segment'); },
     get paperOptions() { return document.querySelector('paper-options'); },
+    get reviewSheets() { return document.querySelectorAll('review-sheet'); },
     get paperSize() { return document.querySelector('paper-size'); },
     get sheetActions() { return document.querySelector('sheet-actions'); },
     get seedInput() { return document.querySelector('seed-input'); },
@@ -113,7 +116,7 @@ function syncBadges(totalQuestions, totalMarks) {
 function syncChrome() {
   document.body.classList.toggle('no-header', !state.header);
   document.body.classList.toggle('key', state.answers);
-  if (els.paperOptions) els.paperOptions.values = { header: state.header, grid: state.grid, answers: state.answers };  // silent paint (purity)
+  if (els.paperOptions) els.paperOptions.values = { header: state.header, grid: state.grid, answers: state.answers, review: state.review === true };  // silent paint (purity)
 }
 
 /* ===== generation ===== */
@@ -164,6 +167,21 @@ function generate() {
       sections.push(el);
     }
   }
+  if (state.review && sections.length) {
+    const entries = [];
+    for (const sec of sections) {
+      const dd = sec.data; if (!dd) continue;
+      const bag = window.MATHREVIEWS || {};
+      const lib = bag['G' + dd.grade] || bag[String(dd.grade)];
+      entries.push({ n: dd.topic.n, review: lib && dd.topic.code ? lib[dd.topic.code] : null });
+    }
+    if (entries.some((en) => en.review)) {   // no library for the grade (yet) => no page, no apologies on paper
+      const rs = document.createElement('review-sheet');
+      const grades = [...new Set(sections.map((s) => s.data && s.data.grade).filter((x) => x != null))];
+      rs.data = { grade: grades.map((g) => (String(g) === 'K' ? 'K' : 'Grade ' + g)).join(' + '), title: (document.getElementById('ptitle') || {}).textContent || 'Math Practice', entries, sheetId };
+      sections.unshift(rs);
+    }
+  }
   els.out.replaceChildren(...sections);
   if (els.sheet) els.sheet.mode = state.answers ? 'key' : 'student';  // WC-3a: mode is component state; sheet-band.css owns the rules
   if (!sections.length) els.out.innerHTML = '<p class="text-on-surface-variant">Pick at least one topic, then press Generate New Sheet.</p>';
@@ -173,7 +191,7 @@ function generate() {
   syncBadges(n, marks);
   syncUrl();
 }
-function syncUrl(){const p=new URLSearchParams();p.set('s',String(state.seed));p.set('n',String(state.count));p.set('d',String(state.difficulty));p.set('a',state.answers?'1':'0');p.set('grid',state.grid?'1':'0');p.set('h',state.header?'1':'0');p.set('p',String(state.paper));p.set('topics',[...state.selectedTopics].join(','));history.replaceState(null,'',`${location.pathname}?${p.toString()}`);}
+function syncUrl(){const p=new URLSearchParams();p.set('s',String(state.seed));p.set('n',String(state.count));p.set('d',String(state.difficulty));p.set('a',state.answers?'1':'0');p.set('r',state.review?'1':'0');p.set('grid',state.grid?'1':'0');p.set('h',state.header?'1':'0');p.set('p',String(state.paper));p.set('topics',[...state.selectedTopics].join(','));history.replaceState(null,'',`${location.pathname}?${p.toString()}`);}
 
 
 /* ===== wiring ===== */
@@ -184,9 +202,11 @@ function bindRail() {
     const v = e.detail;
     const gridChanged = v.grid !== state.grid;
     const answersChanged = v.answers !== state.answers;
-    state.header = v.header; state.grid = v.grid; state.answers = v.answers;
+    const reviewChanged = v.review !== state.review;
+    state.header = v.header; state.grid = v.grid; state.answers = v.answers; state.review = v.review;
+    if (reviewChanged) { try { localStorage.setItem('mw-review', v.review ? '1' : '0'); } catch (_) {} }   // parent preference = config class
     if (gridChanged) generate();
-    else if (answersChanged) { syncChrome(); generate(); }
+    else if (answersChanged || reviewChanged) { syncChrome(); generate(); }
     else syncChrome();
   });
   els.gradeRails.addEventListener('grade-change', (e) => {
@@ -262,6 +282,7 @@ function boot() {
 
   refreshTopics();
   bindRail();
+  if (state.review === null) { try { state.review = localStorage.getItem('mw-review') === '1'; } catch (_) { state.review = false; } }   // URL > mw-review > off
   if (query.get('p') === null) state.paper = els.paperSize.value;   // storage ladder
   els.paperSize.value = state.paper;                                          // URL wins; never persists
   syncPaper();

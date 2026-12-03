@@ -1,0 +1,34 @@
+/* css/components/review-sheet.css — S-G: the review page's own look (AM-9).
+   Screen: a quiet study card inside #out. Print: two-column prose (this page explains,
+   it is NOT working space — narrower measure than the exercise pages is by design),
+   ink-only, break-before/after keep it off the exercise flow. Answers live at the
+   bottom so a kid self-checks without scrolling the whole page. */
+.review-sheet { display: block; }
+.rv-title { font-weight: 600; letter-spacing: -0.01em; margin-bottom: .5rem; }
+.rv-block { padding: .5rem 0; border-bottom: 1px dashed rgba(120, 125, 135, .35); }
+.rv-h3 { font-weight: 600; margin-bottom: .25rem; }
+.rv-tag { font-size: .6875rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; opacity: .7; }
+.rv-steps { list-style: decimal; padding-left: 1.25rem; }
+.rv-answers { margin-top: .75rem; padding: .5rem .75rem; border-radius: .25rem; }
+.rv-foot { margin-top: .75rem; font-size: .6875rem; opacity: .7; }
+
+@media screen {
+  .review-sheet { background: rgba(245, 243, 240, .6); border: 1px solid rgba(195, 198, 208, .5); border-radius: .5rem; padding: 1rem 1.25rem; }
+  .rv-answers { background: rgba(239, 238, 235, .8); }
+}
+
+@media print {
+  .review-sheet { columns: 2; column-gap: 8mm; break-after: page; background: none !important; border: none !important; padding: 0 !important; border-radius: 0 !important; }
+  .rv-title { columns: 1; column-span: all; font-size: 15pt !important; color: #0e3566 !important; }
+  .rv-block { break-inside: avoid; border-bottom-color: #d5d8de !important; }
+  .rv-h3 { font-size: 10.5pt !important; color: #111 !important; }
+  .rv-what, .rv-watch, .rv-q, .rv-steps li, .rv-a { font-size: 9pt !important; line-height: 1.45; color: #222 !important; }
+  .rv-watch-label, .rv-tag { color: #555 !important; }
+  .rv-answers { break-inside: avoid; border: .75pt solid #999; }
+  .rv-ans-lines, .rv-ans-lines br { display: block; }
+  .rv-foot { columns: 1; column-span: all; }
+  .review-sheet, .rv-title, .rv-h3, .rv-what, .rv-watch, .rv-q, .rv-steps, .rv-steps li, .rv-a, .rv-answers, .rv-ans-lines, .rv-tag, .rv-watch-label, .rv-foot, .rv-foot span {
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .rv-answers br + span, .rv-ans-lines { color: #444 !important; font-size: 8pt !important; }
+}
