@@ -155,6 +155,28 @@ async function main() {
   for (const r of report) {
     console.log(' ' + r.tid.padEnd(9) + String(r.fams).padStart(6) + '        ' + r.covered.map((d) => 'd' + d).join(' '));
   }
+  /* TEX-mode sweep (goldfish F2): stub KaTeX globals so fr/pw/rt/mix/fm take their
+     TeX branches — the shipped app renders that branch, validation must cover it. */
+  globalThis.window.renderMathInElement = function () {};
+  globalThis.window.katex = { renderToString: (s) => s };
+  {
+    let texRolls = 0; const texErrs = [];
+    for (const it of g7.items) {
+      for (let d = 1; d <= 3; d++) {
+        if (d < (it.lv ?? 1) || d > (it.mx ?? 3)) continue;
+        for (let r = 0; r < 25; r++) {
+          seedStream('tex-' + r + '-' + d + '-' + it.t);
+          const o = make(it, d, H7); texRolls++;
+          if (!o || !o.q || !o.a) { texErrs.push(it.t + ' null'); continue; }
+          const blob = o.q + ' ' + o.a + ' ' + (o.s || []).join(' ');
+          if (/NaN|undefined|Infinity|\{\s*\}/.test(blob)) texErrs.push(it.t + ' dirty: ' + blob.slice(0, 60));
+        }
+      }
+    }
+    if (texErrs.length) { console.error('TEX-mode failures:', texErrs.slice(0, 12)); process.exit(1); }
+    console.log('TEX-mode pass: ' + texRolls + ' KaTeX-branch rolls, clean');
+  }
+
   if (skippedHarvest) console.log('\n(harvest structure.json not present — provenance cross-check skipped)');
   if (fails.length) {
     console.error('\nFAILURES (' + fails.length + '):');

@@ -63,14 +63,12 @@
       [['Comics', 'Novels', 'Neither'], [60, 25, 15]]
     ],
     CGD2: [
-      [360, [36, 72, 90, 108, 126, 144, 180, 216, 270]],
-      [180, [36, 72, 90, 126, 144, 180]],
-      [120, [36, 72, 90, 108]]
+      [30, [72, 108, 144]], [40, [72, 108, 180]], [50, [72, 144, 216]]
     ],
     CGS: ['Homework', 'Video games', 'TV', 'Board games', 'Reading', 'Music']
   },
   topics: [
-    { id: 'facts', n: 'Multiply & divide, facts to 100', code: 'LS-G7-CF-01', strand: 'Computational fluency', standards: [58545] },
+    { id: 'facts', n: 'Multiply & divide facts, extending past 100', code: 'LS-G7-CF-01', strand: 'Computational fluency', standards: [58545] },
     { id: 'inte', n: 'Integer operations & BEDMAS', code: 'LS-G7-CF-02', strand: 'Computational fluency', standards: [58546] },
     { id: 'dec', n: 'Decimal operations, brackets', code: 'LS-G7-CF-03', strand: 'Computational fluency', standards: [58547] },
     { id: 'rel', n: 'Fractions, decimals & percents link', code: 'LS-G7-NU-01', strand: 'Number', standards: [58548] },
@@ -119,7 +117,7 @@
     {
       t: 'facts', lv: 3, v: { a: 'R(3,9)', b: 'R(2,9)', c: 'R(2,4)' },
       q: 'Given that {a} × {b} = {a*b}, find {a*c} × {b}.',
-      s: ['{a*c} = {a} × {c}, so {a*c} × {b} = {a} × {c} × {b}', 'Reorder with the associative law: ({a} × {b}) × {c}', '= {a*b} × {c} = {a*b*c}'],
+      s: ['{a*c} = {a} × {c}, so {a*c} × {b} = {a} × {c} × {b}', 'Reorder (commutative), then regroup (associative): ({a} × {b}) × {c}', '= {a*b} × {c} = {a*b*c}'],
       a: '{a*b*c}'
     },
     /* ---- integers (LS-G7-CF-02) ---- */
@@ -143,8 +141,8 @@
     },
     {
       t: 'inte', lv: 2, v: { a: 'R(2,9)', b: 'R(2,9)', p: 'a*b' },
-      q: 'Evaluate: {sg(-p)} ÷ {sg(-a)}',
-      s: ['A negative divided by a negative gives a positive', 'Divide the sizes: {p} ÷ {a} = {b}', 'Check by multiplying: {sg(-a)} × {b} = {sg(-p)}'],
+      q: 'Evaluate: {NE(sg(-p))} ÷ {NE(sg(-a))}',
+      s: ['A negative divided by a negative gives a positive', 'Divide the sizes: {p} ÷ {a} = {b}', 'Check by multiplying: {NE(sg(-a))} × {b} = {NE(sg(-p))}'],
       a: '{b}'
     },
     {
@@ -284,8 +282,8 @@
     },
     {
       t: 'lin', lv: 3, marks: 3, v: { m: 'R(2,6)', b: 'R(10,50)', g: 'R(3,9)' },
-      q: 'A phone plan charges ${b} each month plus ${m} per gigabyte of data. (a) Write an expression for the cost of g gigabytes. (b) What is the cost for {g} GB?',
-      s: ['(a) monthly fee plus {m} per GB: {m}g + {b}', '(b) substitute g = {g}: {m} × {g} + {b}', 'Total: ${m*g+b}'],
+      q: 'A phone plan charges ${b.toFixed(2)} each month plus ${m.toFixed(2)} per gigabyte of data. (a) Write an expression for the cost of g gigabytes. (b) What is the cost for {g} GB?',
+      s: ['(a) monthly fee plus {m} per GB: {m}g + {b}', '(b) substitute g = {g}: {m} × {g} + {b}', 'Total: ${(m*g+b).toFixed(2)}'],
       a: '(a) {m}g + {b}   (b) ${m*g+b}'
     },
     {
@@ -569,7 +567,7 @@
       a: '4'
     },
     {
-      t: 'prob', lv: 1, mx: 2, v: { t: 'P([10,20,30])', s2: 'P([2,4,5,8,10,12,15,16,20])', k: 't/2-s2' }, ok: 'k>=1&&t>=6*s2',
+      t: 'prob', lv: 1, mx: 2, v: { t: 'P([30,60,90,120])', off: 'P([-1,0,0,1,1,2])', k: 't/6+off' }, ok: 'k>=1',
       q: 'Two dice were rolled {t} times. The two dice matched (doubles) on {k} of those rolls. What is the experimental probability of doubles, reduced?',
       s: ['Experimental P = matching rolls ÷ total rolls', 'P = {fr(k,t)}', 'Reduce by the GCF {gcd(k,t)}: {fm(k,t)}'],
       a: '{fm(k,t)}'
@@ -595,7 +593,7 @@
     {
       t: 'prob', lv: 3, v: { k: 'R(2,5)' },
       q: 'Two fair dice are rolled. What is the probability that BOTH dice show a number greater than {k}?',
-      s: ['Each die has {6-k} numbers above {k}, out of 6', 'P(one die succeeds) = {fr(6-k,6)}', 'Independent rolls: {fr(6-k,6)} × {fr(6-k,6)} = {fr((6-k)*(6-k),36)}', 'Reduced: {fm((6-k)*(6-k),36)}'],
+      s: ['Each die has {6-k} numbers above {k}, out of 6', 'Count the grid: {(6-k)*(6-k)} winning pairs of 36', 'P(one die succeeds) = {fr(6-k,6)}', 'Independent rolls: {fr(6-k,6)} × {fr(6-k,6)} = {fr((6-k)*(6-k),36)}', 'Reduced: {fm((6-k)*(6-k),36)}'],
       a: '{fm((6-k)*(6-k),36)}'
     },
     {
