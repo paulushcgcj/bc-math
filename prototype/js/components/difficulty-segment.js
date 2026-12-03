@@ -8,7 +8,7 @@
    bubble a `change` CustomEvent with detail.value; programmatic .value sets paint WITHOUT
    persisting or firing (controller-driven URL hydration must not masquerade as user intent). */
 const LEVELS = [[1, 'Standard'], [3, 'Challenge'], [0, 'Mixed']];
-const BTN = 'diff-btn py-space-xs px-space-sm rounded-lg font-label-sm text-label-sm transition-colors';
+const BTN = 'diff-btn py-space-xs px-space-sm rounded-lg font-label-sm text-label-sm transition-colors text-center';  // style N1: explicit centering (was riding the UA button default); paper-size parity
 
 export class DifficultySegment extends HTMLElement {
   connectedCallback() {

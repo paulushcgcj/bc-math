@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert';
 import { fetchText } from './helpers.mjs';
 
-const BTN = 'diff-btn py-space-xs px-space-sm rounded-lg font-label-sm text-label-sm transition-colors';
+const BTN = 'diff-btn py-space-xs px-space-sm rounded-lg font-label-sm text-label-sm transition-colors text-center';
 
 test('T9 component renders the three levels with byte-exact classes', async () => {
   const ce = await fetchText('js/components/difficulty-segment.js');
