@@ -65,3 +65,9 @@ test('T21 print serif (style S3): body font rule now !important in print.css', a
   const pc = await fetchText('css/print.css');
   assert.ok(pc.includes('Georgia, serif !important'), 'print body resolves to serif against the utility class');
 });
+
+test('T21 answer bank keeps its numbers (preflight marker/padding trap)', async () => {
+  const css = await fetchText('css/components/review-sheet.css'); // marker-guard marker :)
+  assert.ok((css.match(/\.rv-ans-lines \{[^}]*list-style: decimal/g) || []).length >= 2, 'base AND print restate list markers');
+  assert.ok(/\.rv-ans-lines \{[^}]*padding-left/.test(css), 'marker indent restored');
+});

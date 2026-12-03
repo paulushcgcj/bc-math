@@ -10,6 +10,7 @@
 .rv-tag { font-size: .6875rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; opacity: .7; }
 .rv-steps { list-style: decimal; padding-left: 1.25rem; }
 .rv-answers { margin-top: .75rem; padding: .5rem .75rem; border-radius: .25rem; }
+.rv-ans-lines { list-style: decimal; padding-left: 1.25rem; }   /* preflight strips markers AND padding; numbers are the block<->answer contract */
 .rv-foot { margin-top: .75rem; font-size: .6875rem; opacity: .7; }
 
 @media screen {
@@ -32,7 +33,7 @@
   #out .rv-a { font-size: 10pt !important; color: #111 !important; font-weight: 600; margin-top: .5mm; }
   .rv-watch-label, .rv-tag { font-size: 8.5pt; color: #555 !important; }
   .rv-answers { break-inside: avoid; border: .75pt solid #999; padding: 2mm 2.5mm; margin-top: 2mm; }
-  #out .rv-ans-lines { color: #444 !important; font-size: 8.5pt !important; line-height: 1.55 !important; padding-left: 4mm; }   /* meta band */
+  #out .rv-ans-lines { list-style: decimal; color: #444 !important; font-size: 8.5pt !important; line-height: 1.55 !important; padding-left: 4mm; }   /* meta band */
   .rv-foot { columns: 1; column-span: all; margin-top: 3mm; }
   #out .rv-foot span { font-size: 8pt !important; color: #555 !important; }
   review-sheet + .topic h2 { break-before: auto; }   /* one page break between review and first topic, all engines */
