@@ -303,19 +303,3 @@ html[data-theme="dark"] .thm { border-color: #3A3D42; background: #24272A; }
   html[data-theme="dark"] .id-attrib p { color: #C2C5CA; }
   html[data-theme="dark"] #out .space { background-image: linear-gradient(to right, var(--ws-grid, rgba(195, 198, 208, .25)) 1px, transparent 1px), linear-gradient(to bottom, var(--ws-grid, rgba(195, 198, 208, .25)) 1px, transparent 1px); }
 }
-
-/* ===== 8. AAA 1.4.4 resize — tw-config.js ships px type tokens (CDN today; compiled tailwind.css after AM-8 — keep until tokens move to rem)
-   tokens (injected at runtime, later in document order). Re-express the
-   body/label/title utilities in rem (root 16px baseline) so text honours
-   browser font scaling. `body` prefix beats the injected (0,1,0) utility
-   without !important; line-height/weight/spacing from the utility survive
-   because only font-size is overridden. Screen-scoped: §6 print pt values
-   (all !important) are untouched. Computed sizes are identical at 100%. ===== */
-@media screen {
-  body .text-body-sm,
-  body .text-label-sm { font-size: .75rem; }   /* 12px */
-  body .text-body-md,
-  body .text-label-lg { font-size: .875rem; }  /* 14px */
-  body .text-body-lg,
-  body .text-title-md { font-size: 1rem; }     /* 16px */
-}
