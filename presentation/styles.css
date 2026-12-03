@@ -1,311 +1,303 @@
-/* Base reveal.js styles
- *
- * Copy this file as styles.css for each new presentation.
- * Customize the CSS variables (especially colors) for your theme.
- *
- * IMPORTANT: All font sizes use pt (points) for predictable sizing.
- * Base text is intentionally small (16pt) to fit content-heavy slides.
- * Use .text-lg, .text-xl, etc. classes when slides have less content.
- */
+/* ==========================================================================
+   BC Math Studio — ministry deck
+   The deck wears the product's design system: tactile paper, ink navy,
+   serif for voice / sans for chrome, brass used sparingly, graph paper as
+   the only ornament (it IS the product). One layout template for all
+   content slides: frame margin → eyebrow → title → rule → body → footer.
+   ========================================================================== */
 
-/* ===========================================
-   CSS VARIABLES - Customize these for each presentation
-   =========================================== */
-:@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
 
 :root {
-  /* ===========================================
-     BACKGROUND COLORS
-     For dark presentations, change to dark colors (e.g., #1a1a2e, #0d1117)
-     Then update --text-color and --muted-color to light colors below.
-     =========================================== */
-  --background-color: #fbf9f6;              /* Main slide background */
-  --section-divider-bg: #fbf9f6;            /* Section divider background (set different for contrast) */
+  --paper: #fbf9f6;
+  --card: #ffffff;
+  --ink: #1b1c1a;
+  --muted: #43474f;
+  --navy: #0e3566;
+  --navy-soft: #39639c;
+  --brass: #8a6a2f;
+  --brass-bright: #d9b27a;
+  --rule: #c3c6d0;
+  --grid: rgba(14, 53, 102, 0.07);
 
-  /* Typography - ALWAYS use pt for font sizes */
-  --heading-font: "Source Serif 4", Georgia, serif;
-  --body-font: "IBM Plex Sans", Helvetica, Arial, sans-serif;
-  --base-font-size: 32px;   /* Only px value - sets reveal.js base */
-  --text-size: 16pt;        /* Base body text - intentionally small */
-  --h1-size: 48pt;
-  --h2-size: 36pt;
-  --h3-size: 24pt;
-  --footnote-size: 11pt;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", Helvetica, Arial, sans-serif;
 
-  /* Colors - CUSTOMIZE THESE */
-  --primary-color: #0e3566;    /* BC Math Studio ink navy */
-  --secondary-color: #d9b27a;  /* brass — used sparingly, like the product */
-  --text-color: #1b1c1a;          /* Main text - use light color (e.g., #f0f0f0) for dark backgrounds */
-  --muted-color: #43474f;         /* Secondary text - use lighter color for dark backgrounds */
-  --line-color: #333;          /* Decorative lines */
-
-  /* Layout */
-  --slide-padding: 60px;
-  --slide-padding-top: 40px;
-  --content-gap: 30px;
-
-  /* Border radius for custom components */
-  --box-radius: 8px;           /* Set to 0 for sharp corners */
+  /* frame geometry — 1280×720 slide */
+  --frame-x: 96px;
+  --frame-top: 52px;
+  --foot-h: 44px;
 }
 
-/* ===========================================
-   BASE STYLES - Override reveal.js defaults
-   =========================================== */
+/* ---------- base ---------- */
 
 .reveal {
-  font-family: var(--body-font);
-  font-size: var(--base-font-size);
+  font-family: var(--sans);
+  font-size: 26px;
+  color: var(--ink);
+  font-weight: 400;
 }
 
-/* Restore bold after reset.css strips it with font: inherit */
-.reveal strong,
-.reveal b {
-  font-weight: bold;
-}
+.reveal .slides { text-align: left; }
+.reveal .slides>section { height: 720px; box-sizing: border-box; }
 
-/* Apply background colors */
-.reveal-viewport {
-  background-color: var(--background-color);
-}
-
-/* Section divider background via data-state */
-.reveal-viewport.is-section-divider .slide-background.present {
-  background-color: var(--section-divider-bg) !important;
-}
-
-.reveal h1,
-.reveal h2,
-.reveal h3,
-.reveal h4,
-.reveal h5,
-.reveal h6 {
-  font-family: var(--heading-font);
+.reveal h1, .reveal h2, .reveal h3 {
+  font-family: var(--serif);
+  color: var(--navy);
+  font-weight: 700;
+  letter-spacing: -0.012em;
   text-transform: none;
-  color: var(--text-color);
-  font-weight: 600;
-  line-height: 1.2;
+  margin: 0;
 }
 
-.reveal h1 { font-size: var(--h1-size); }
-.reveal h2 { font-size: var(--h2-size); margin-bottom: 0; }
-.reveal h3 { font-size: var(--h3-size); }
+.reveal strong { font-weight: 600; }
+.reveal em { font-style: italic; }
 
-.reveal p,
-.reveal li,
-.reveal td,
-.reveal th,
-.reveal blockquote {
-  font-size: var(--text-size);
-  color: var(--text-color);
-  line-height: 1.5;
-}
+/* ---------- the content template ---------- */
 
-/* ===========================================
-   LISTS
-   =========================================== */
-
-.reveal ul {
-  list-style: none;
-  padding-left: 0;
-  margin: 15px 0;
-}
-
-.reveal ul li {
-  position: relative;
-  padding-left: 25px;
-  margin-bottom: 10px;
-}
-
-.reveal ul li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.6em;
-  width: 8px;
-  height: 8px;
-  background: var(--text-color);
-  border-radius: 50%;
-}
-
-.reveal ul ul li::before {
-  background: var(--muted-color);
-  width: 6px;
-  height: 6px;
-}
-
-/* Prevent double-sizing for nested elements */
-.reveal blockquote p {
-  font-size: inherit;
-}
-
-/* ===========================================
-   SLIDE LAYOUT
-   =========================================== */
-
-.reveal .slides section {
+.frame {
+  padding: var(--frame-top) var(--frame-x) calc(var(--foot-h) + 18px);
   height: 100%;
-  display: flex !important;
-  flex-direction: column !important;
-  padding: var(--slide-padding-top) var(--slide-padding) var(--slide-padding) var(--slide-padding) !important;
   box-sizing: border-box;
-  text-align: left;
-}
-
-/* Vertical stack wrapper - no padding, just pass through */
-.reveal .slides section.stack {
-  padding: 0 !important;
-}
-
-/* Content area - fills remaining space */
-.reveal .slides section > .content {
-  flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  padding-top: var(--content-gap);
-  text-align: left;
 }
 
-/* Footnotes at bottom */
-.reveal .slides section > .footnote {
-  position: absolute;
-  bottom: 15px;
-  left: var(--slide-padding);
-  right: var(--slide-padding);
-  font-size: var(--footnote-size);
-  color: var(--muted-color);
+.eyebrow {
+  font-size: 11pt;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--navy-soft);
+  margin: 0 0 8px;
 }
 
-/* ===========================================
-   SECTION DIVIDERS - Centered title slides
-   =========================================== */
-
-.reveal .slides section.section-divider {
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: center !important;
-  align-items: center !important;
-  text-align: center;
-}
-
-.reveal .slides section.section-divider h1 {
-  font-size: 56pt;
-  text-align: center;
-}
-
-.reveal .slides section.section-divider p {
-  font-size: 20pt;
-  color: var(--muted-color);
-}
-
-/* ===========================================
-   TEXT SIZE UTILITIES
-
-   Base text is 16pt - use these to scale UP when
-   slides have less content and you want to fill space.
-   =========================================== */
-
-.text-lg { font-size: 18pt !important; }   /* Slightly larger */
-.text-xl { font-size: 20pt !important; }   /* Medium emphasis */
-.text-2xl { font-size: 24pt !important; }  /* Strong emphasis */
-.text-3xl { font-size: 28pt !important; }  /* Very large */
-.text-4xl { font-size: 32pt !important; }  /* Maximum body text */
-
-/* Other text utilities */
-.text-muted { color: var(--muted-color) !important; }
-.text-center { text-align: center !important; }
-.text-uppercase { text-transform: uppercase; letter-spacing: 0.1em; }
-.font-light { font-weight: 300; }
-.font-bold { font-weight: 600; }
-
-/* ===========================================
-   BLOCKQUOTES
-   =========================================== */
-
-.reveal blockquote {
-  border-left: 4px solid var(--primary-color);
-  padding-left: 20px;
-  margin: 20px 0;
-  font-style: italic;
-  background: none;
-  box-shadow: none;
-  width: 100%;
-  max-width: none;
-}
-
-.reveal blockquote cite {
-  display: block;
-  margin-top: 10px;
-  font-style: normal;
-  color: var(--muted-color);
-}
-
-/* ===========================================
-   OPTIONAL: TITLE WITH UNDERLINE
-
-   Add this to presentations where you want
-   a line under the slide title.
-   =========================================== */
-
-/*
-.reveal .slides section > h1,
-.reveal .slides section > h2 {
-  flex-shrink: 0;
+.frame h2 {
+  font-size: 27pt;
+  line-height: 1.12;
   margin: 0;
-  padding-bottom: 15px;
-  border-bottom: 2px solid var(--line-color);
 }
-*/
 
-/* ===========================================
-   OPTIONAL: DECORATIVE ELEMENTS
-   =========================================== */
+.rule {
+  height: 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 3px solid var(--navy);
+  padding-bottom: 0;
+  margin: 16px 0 24px;
+  width: 100%;
+}
 
-/* Top decorative line on all slides */
-/*
-.reveal .slides section::before {
-  content: '';
+/* every content slide carries a brand footline */
+.reveal .slides section.present.t-content::after {
+  content: "BC Math Studio · a CITZ-built prototype offered to the Ministry of Education";
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: var(--primary-color);
+  left: var(--frame-x);
+  bottom: 16px;
+  font-size: 9pt;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  opacity: 0.75;
 }
-*/
 
-/* Bottom decorative line */
-/*
-.reveal .slides section::after {
-  content: '';
-  position: absolute;
-  bottom: 40px;
-  left: var(--slide-padding);
-  right: var(--slide-padding);
-  height: 2px;
-  background: var(--line-color);
+.reveal .slide-number {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--muted);
+  background: transparent;
+  right: 24px;
+  bottom: 14px;
+  opacity: 0.75;
 }
-*/
 
-/* ==== BC Math Studio deck components (mirrors the product's design system) ==== */
-.reveal h1, .reveal h2, .reveal h3 { font-family: var(--heading-font); color: var(--primary-color); letter-spacing: -0.01em; }
-.section-divider h1 { color: var(--primary-color) !important; }
-.section-divider p { color: var(--muted-color); }
-.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 18px; }
-.stat-box { background: #fff; border: 1px solid #c3c6d0; border-radius: 8px; padding: 18px 20px; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
-.stat-box .big { font-family: var(--heading-font); font-size: 30pt; font-weight: 700; color: var(--primary-color); line-height: 1.1; }
-.stat-box .lbl { font-size: 11pt; color: var(--muted-color); margin-top: 6px; }
-.paper { background: #fff; border: 1px solid #c3c6d0; border-radius: 8px; box-shadow: 0 8px 14px rgba(0,0,0,.10); padding: 14px 16px; }
-.paper .eyebrow { font-size: 9.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--primary-color); font-weight: 600; }
-.ref-line { font-size: 10.5pt; color: var(--muted-color); font-style: italic; }
-.shot { max-height: 340pt; width: auto; border: 1px solid #c3c6d0; border-radius: 4px; box-shadow: 0 10px 24px rgba(14,53,102,.14); }
-.ask-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 10px; }
-.ask-card { background: #fff; border: 1px solid #c3c6d0; border-left: 4px solid var(--primary-color); border-radius: 6px; padding: 16px 18px; }
-.ask-card h3 { font-size: 15pt; margin: 0 0 8px; }
-.ask-card p { font-size: 12pt; }
-.lead-q { font-family: var(--heading-font); font-size: 26pt; line-height: 1.35; color: var(--text-color); }
-.lead-q em { color: var(--primary-color); font-style: normal; font-weight: 600; }
-.tick-list li { margin: 10px 0; }
-.tick-list li::marker { color: var(--primary-color); }
-.reveal .footnote { font-size: 10pt; color: var(--muted-color); margin-top: 14px; }
-.stars-accent { color: var(--primary-color); letter-spacing: .12em; }
+/* ---------- type utilities ---------- */
+
+.lead { font-size: 14.5pt; line-height: 1.5; margin: 0 0 22px; max-width: 62ch; }
+.body { font-size: 12pt; line-height: 1.5; color: var(--muted); margin: 16px 0 0; max-width: 58ch; }
+.quote {
+  font-family: var(--serif);
+  font-size: 21pt;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 4px 0 26px;
+  max-width: 46ch;
+}
+.quote::before { content: ""; display: block; width: 44px; height: 3px; background: var(--brass); margin-bottom: 14px; }
+.foot { font-size: 11.5pt; color: var(--muted); margin: 22px 0 0; font-style: italic; }
+.closer { font-size: 13.5pt; margin: auto 0 0; padding-top: 18px; max-width: 70ch; }
+.ref-line { font-family: var(--serif); font-style: italic; font-size: 12pt; color: var(--muted); margin: 8px 0 0; }
+
+/* ---------- lists ---------- */
+
+ul.ticks { margin: 0; padding: 0 0 0 1.4em; font-size: 12.5pt; line-height: 1.5; max-width: 64ch; list-style: square; }
+ul.ticks li { margin: 0 0 12px; }
+ul.ticks li::marker { color: var(--navy); }
+ul.ticks.tight { font-size: 11.5pt; margin-top: 14px; }
+ul.ticks.roomy { font-size: 14pt; max-width: 58ch; }
+ul.ticks.roomy li { margin-bottom: 20px; }
+
+/* flex column keeps closer pinned low */
+.frame > .closer { margin-top: auto; }
+.frame > .grid, .frame > .split { margin-top: 2px; }
+
+/* ---------- grids & cards ---------- */
+
+.grid { display: grid; gap: 24px; }
+.g2 { grid-template-columns: 1fr 1fr; }
+.g2.even { align-items: stretch; }
+.g2.dense { grid-template-columns: 1fr 1fr; gap: 18px; }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+.g4 { grid-template-columns: repeat(4, 1fr); }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--navy);
+  border-radius: 10px;
+  padding: 18px 22px;
+  box-shadow: 0 2px 4px rgba(14, 53, 102, 0.06);
+}
+.card h3 { font-size: 15pt; margin-bottom: 8px; }
+.card p { font-size: 11.5pt; line-height: 1.5; color: var(--muted); margin: 0; }
+.card.tall { display: flex; flex-direction: column; }
+.card.tall h3 { margin-bottom: 12px; }
+.card.tall ul { margin-bottom: 0; }
+
+.stat {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 16px 20px;
+  box-shadow: 0 1px 3px rgba(14, 53, 102, 0.05);
+}
+.stat .big { font-family: var(--serif); font-size: 20pt; font-weight: 700; color: var(--navy); line-height: 1.15; margin: 0; }
+.stat .lbl { font-size: 10.5pt; line-height: 1.45; color: var(--muted); margin: 6px 0 0; }
+.stats-col { display: grid; gap: 18px; align-content: start; }
+.stat.offer { align-self: center; padding: 24px 28px; border-left: 4px solid var(--brass); }
+.stat.offer .big { font-size: 24pt; }
+.stat.offer .lbl { font-size: 12pt; }
+
+/* ---------- two-column split ---------- */
+
+.split { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 36px; align-items: start; }
+.split.even { grid-template-columns: 1fr 1fr; }
+
+/* ---------- paper figures ---------- */
+
+.paper {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  box-shadow: 0 8px 18px rgba(14, 53, 102, 0.10);
+  padding: 14px 16px 16px;
+  margin: 0;
+}
+.paper figcaption {
+  font-size: 9.5pt;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--navy-soft);
+  margin-bottom: 10px;
+}
+.paper img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 330px;
+  object-fit: contain;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+.paper.flat { box-shadow: none; padding: 14px 18px 16px; }
+.paper.flat.wide { max-width: none; }
+.grid.shots .paper img { max-height: 300px; }
+.grid.shots .paper { text-align: center; }
+.arr { color: var(--brass); font-weight: 700; }
+.paper.flat p { font-size: 12.5pt; line-height: 1.6; margin: 0; }
+
+/* ---------- cover ---------- */
+
+.t-cover {
+  background:
+    repeating-linear-gradient(0deg, var(--grid) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 24px),
+    var(--paper);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 140px !important;
+  box-sizing: border-box;
+}
+.t-cover .eyebrow { margin-bottom: 18px; }
+.t-cover h1 { font-size: 46pt; line-height: 1.14; }
+.brass-rule { width: 130px; height: 0; border-top: 3px solid var(--brass); border-bottom: 1px solid var(--brass); padding-bottom: 2px; margin: 26px 0; }
+.t-cover .sub { font-size: 15pt; line-height: 1.5; color: var(--ink); max-width: 52ch; margin: 0; }
+.t-cover .meta { font-size: 11pt; color: var(--muted); margin: 30px 0 0; letter-spacing: 0.03em; }
+
+/* worksheet corner-mark motif */
+.cover-mark, .div-mark { display: flex; gap: 7px; margin-bottom: 26px; }
+.cover-mark span, .div-mark span { width: 16px; height: 16px; border: 2px solid var(--navy); border-radius: 2px; }
+.cover-mark span:first-child, .div-mark span:first-child { background: var(--brass-bright); border-color: var(--brass); }
+
+/* ---------- speaker ---------- */
+
+.t-speaker { background: var(--paper); }
+.t-speaker .frame h2 { font-size: 30pt; }
+.t-speaker .rule { margin-bottom: 28px; }
+
+/* ---------- dividers ---------- */
+
+.t-divider {
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 140px !important;
+  box-sizing: border-box;
+}
+.t-divider .part {
+  font-size: 12pt;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin: 0 0 20px;
+}
+.t-divider .div-mark { justify-content: center; margin-bottom: 22px; }
+.t-divider h2 { font-size: 34pt; line-height: 1.2; }
+
+/* ---------- closing utilities & a11y ---------- */
+
+.reveal .controls { color: var(--navy); }
+.reveal a { color: var(--navy); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal .slides section { transition: none !important; }
+}
+
+/* reveal's own print-pdf machinery owns print layout — deck CSS must NOT
+   add @page/@media print rules or the export degenerates (learned the hard way) */
+
+/* ---------- vcenter (reveal's inline display:block on sections beats section-level flex) ---------- */
+
+.vcenter { height: 100%; display: flex; flex-direction: column; justify-content: center; }
+.t-cover, .t-divider { padding: 24px 140px; box-sizing: border-box; }
+.t-cover .vcenter > *, .t-divider .vcenter > * { max-width: 900px; }
+
+/* last-line anchors: footnote and closer pin to the foot of the frame */
+.frame > .foot { margin-top: auto; padding-top: 24px; }
+
+/* slide number sits inside the frame edge, clear of the controls cluster */
+.reveal .slide-number { right: 104px; bottom: 18px; }
+
+
+/* family trio: portrait rasters — hug the paper, don't letterbox in a wide card */
+.grid.shots .paper { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
+.grid.shots .paper img { width: auto; max-width: 100%; max-height: 300px; }
+
+/* vertical balance: main content block centers in the leftover space
+   so cards/figures don't float right under the header with a dead zone below */
+.frame > .grid, .frame > .split, .frame > .stats-col { margin-block: auto; }
+.frame > .foot, .frame > .closer { margin-top: 0; }

@@ -4,256 +4,388 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BC Math Studio — for the Ministry of Education</title>
-
-  <!-- Reveal.js core -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
-
-  <!-- Font Awesome for icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-  <!-- Custom styles -->
+  <link rel="stylesheet" href="vendor/reveal/reveal.css">
   <link rel="stylesheet" href="styles.css">
-
-  <!-- Chart.js for data visualization -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
   <div class="reveal">
     <div class="slides">
 
-      <section id="speaker" class="section-divider" data-state="is-section-divider">
-        <p style="font-size:12pt;letter-spacing:.22em;text-transform:uppercase;color:#8a6a2f;margin:0 0 10px;">Before we begin — who&rsquo;s presenting</p>
-        <h1 style="font-size:34pt;">A public servant. A parent. A spare-evenings project.</h1>
-        <p style="font-size:14pt;color:#43474f;max-width:720px;margin:18px auto 0;">[Name] — employee of <strong>Citizens Services (CITZ)</strong>, building digital services for British Columbians by day; the parent at the 9&nbsp;pm kitchen table by night.</p>
-        <ul style="font-size:12.5pt;color:#1b1c1a;max-width:640px;margin:22px auto 0;text-align:left;">
-          <li>Nothing here is a vendor pitch — no company, no product, no invoice</li>
-          <li>Built personally, on personal time, with open web standards</li>
-          <li>Offered colleague-to-colleague: a working starting point for something the education side could shape</li>
-        </ul>
-        <aside class="notes">Twenty seconds, warm: "I'm [name], I work in CITZ on citizen-facing digital services — and I'm also the parent who couldn't find decent math practice sheets, so I built one. What I'm showing you tonight is my own project, made by someone inside our house, offered to another part of our house."</aside>
-      </section>
-
-      <section id="title" class="section-divider" data-state="is-section-divider">
-        <h1>BC Math Studio</h1>
-        <p style="font-size:18pt;color:#43474f;">Printable math practice, built on the B.C. curriculum —<br>a prototype built by a CITZ colleague, offered for the Ministry&rsquo;s consideration</p>
-        <p style="font-size:11pt;color:#43474f;">December 2026 · a conversation about interest, not a product pitch · no procurement ask</p>
-        <aside class="notes">Open warm: this was built at a kitchen table, in spare evenings, because worksheets for practice didn't really exist for families. Today is about whether something like this belongs in the province's hands.</aside>
-      </section>
-
-      <section id="slide-2">
-        <h2>The 9 pm kitchen table</h2>
-        <p class="lead-q">&ldquo;I forgot how ratios work. Can you&hellip; help?&rdquo;</p>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;">
-          <div class="ask-card"><h3>Parents want to help</h3><p>but many were taught differently, and confidence fades a grade at a time.</p></div>
-          <div class="ask-card"><h3>Practice options strain wallets</h3><p>workbooks, subscriptions, tutors — none free, most tracked, few curriculum-grounded.</p></div>
-          <div class="ask-card"><h3>Teachers carry the rest</h3><p>creating variant sheets for every learner is a second job nobody sees.</p></div>
+      <!-- 1 · COVER -->
+      <section id="cover" class="t-cover" data-state="is-cover">
+        <div class="vcenter">
+        <div class="cover-mark"><span></span><span></span><span></span></div>
+        <p class="eyebrow">BC Math Studio · a working prototype</p>
+        <h1>Practice sheets for the<br>9&nbsp;pm kitchen table</h1>
+        <div class="brass-rule"></div>
+        <p class="sub">Printable mathematics practice, generated in the browser and built on the
+          B.C. curriculum — offered for the Ministry&rsquo;s consideration.</p>
+        <p class="meta">A conversation about interest, not a product pitch · no procurement ask ·
+          December 2026</p>
         </div>
-        <p class="footnote">This started as one parent's answer to all three. It could be everyone's, with the Ministry's help.</p>
-        <aside class="notes">One minute max here — this is the audience's problem statement, they've heard it in consultations: home math support is patchy and cost-mediated.</aside>
+        <aside class="notes">Cover stays up while people settle. The grid behind this page is the
+          product's own worksheet motif — that's the whole pitch in one image: school paper, done
+          properly.</aside>
+      
       </section>
 
-      <section id="slide-3">
-        <h2>What exists today</h2>
-        <div style="display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:start;">
-          <div>
-            <ul class="tick-list" style="font-size:12.5pt;">
-              <li><strong>Typeset, printable worksheets</strong> in seconds — grade, topics, difficulty, count</li>
-              <li>Topics carry their <strong>B.C. learning-standard identity</strong> (codes + node IDs)</li>
+      <!-- 2 · SPEAKER -->
+      <section id="speaker" class="t-speaker">
+        <div class="frame">
+          <p class="eyebrow">Before we begin — who&rsquo;s presenting</p>
+          <h2>A public servant. A parent.<br>A spare-evenings project.</h2>
+          <div class="rule"></div>
+          <p class="lead">Paulo Cruz — <strong>CITZ · Connected Services BC · Executive Operations</strong>,
+            building digital services for British Columbians by day; the parent at the
+            9&nbsp;pm kitchen table by night.</p>
+          <ul class="ticks">
+            <li>Nothing here is a vendor pitch — no company, no product, no invoice</li>
+            <li>Built personally, on personal time, with open web standards</li>
+            <li>Offered colleague-to-colleague: a working starting point for something the
+              education side could shape</li>
+          </ul>
+        </div>
+        <aside class="notes">Twenty seconds, warm: "I'm Paulo Cruz — I work in CITZ, Connected
+          Services BC, Executive Operations, on citizen-facing digital services — and I'm also the
+          parent who couldn't find decent math practice sheets, so I built one. What I'm showing
+          you is my own project, made by someone inside our house, offered to another part of our
+          house."</aside>
+      </section>
+
+      <!-- 3 · PROBLEM -->
+      <section id="problem" class="t-content">
+        <div class="frame">
+          <p class="eyebrow">The problem</p>
+          <h2>The 9 pm kitchen table</h2>
+          <div class="rule"></div>
+          <p class="quote">&ldquo;I forgot how ratios work. Can you&hellip; help?&rdquo;</p>
+          <div class="grid g3">
+            <div class="card"><h3>Parents want to help</h3><p>but many were taught differently,
+              and confidence fades a grade at a time.</p></div>
+            <div class="card"><h3>Practice options strain wallets</h3><p>workbooks, subscriptions,
+              tutors — none free, most tracked, few curriculum-grounded.</p></div>
+            <div class="card"><h3>Teachers carry the rest</h3><p>creating variant sheets for every
+              learner is a second job nobody sees.</p></div>
+          </div>
+          <p class="foot">This started as one parent&rsquo;s answer to all three. It could be
+            everyone&rsquo;s, with the Ministry&rsquo;s help.</p>
+        </div>
+        <aside class="notes">One minute max here — this is the audience's problem statement,
+          they've heard it in consultations: home math support is patchy and cost-mediated.</aside>
+      </section>
+
+      <!-- 4 · WHAT EXISTS -->
+      <section id="what" class="t-content">
+        <div class="frame">
+          <p class="eyebrow">What exists today</p>
+          <h2>Working, complete, and in daily use</h2>
+          <div class="rule"></div>
+          <div class="split">
+            <ul class="ticks">
+              <li><strong>Typeset, printable worksheets</strong> in seconds — grade, topics,
+                difficulty, count</li>
+              <li>Topics carry their <strong>B.C. learning-standard identity</strong> (codes +
+                node IDs)</li>
               <li>Answer keys show <em>worked steps</em> — for guiding, not copying</li>
               <li>Opt-in <strong>review pages</strong> explain each topic before the practice</li>
               <li><strong>No account, no data</strong>; offline-capable; Letter or A4</li>
             </ul>
-          </div>
-          <div class="paper" style="text-align:center;">
-            <p class="eyebrow">Live sheet (real seed)</p>
-            <img class="shot" src="assets/screen-sheet.png" alt="Screenshot of a generated Grade 7 worksheet: header band, mixed-difficulty questions with star tiers and graph-paper workspaces" style="max-height:205pt;">
+            <figure class="paper">
+              <figcaption>Live sheet · real seed 64039</figcaption>
+              <img src="assets/screen-sheet.png" alt="Screenshot of a generated Grade 7 worksheet: header band, mixed-difficulty questions with star tiers and graph-paper workspaces">
+            </figure>
           </div>
         </div>
-        <aside class="notes">Screenshot is the actual app, not a mock. If possible, demo live: one URL, press Print.</aside>
+        <aside class="notes">Screenshot is the actual app, not a mock. If possible, demo live: one
+          URL, press Print.</aside>
       </section>
 
-      <section id="divider-1" class="section-divider" data-state="is-section-divider">
-        <h1>Built on the curriculum —<br>not merely aligned to it</h1>
+      <!-- 5 · DIVIDER 1 -->
+      <section id="divider-1" class="t-divider">
+        <div class="vcenter">
+        <p class="part">Part one</p>
+        <div class="div-mark"><span></span><span></span><span></span></div>
+        <h2>Built on the curriculum —<br>not merely aligned to it</h2>
+        </div>
+        <aside class="notes">Beat: provenance. Every topic can point back at the Ministry's own
+          published document.</aside>
+      
       </section>
 
-      <section>
-        <section id="slide-5-1">
+      <!-- 6 · PROVENANCE -->
+      <section id="provenance" class="t-content">
+        <div class="frame">
+          <p class="eyebrow">Curriculum provenance</p>
           <h2>Every topic knows where it comes from</h2>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;">
+          <div class="rule"></div>
+          <div class="split even">
             <div>
-              <div class="paper">
-                <p class="eyebrow">Printed on every sheet, under each topic heading</p>
-                <p class="ref-line">&ldquo;B.C. Mathematics 8 · Computational fluency · LS-G8-CF-01 · node 58585 · curriculum.gov.bc.ca&rdquo;</p>
+              <div class="paper flat">
+                <figcaption>Printed on every sheet, under each topic heading</figcaption>
+                <p class="ref-line">&ldquo;B.C. Mathematics 8 · Computational fluency ·
+                  LS-G8-CF-01 · node 58585 · curriculum.gov.bc.ca&rdquo;</p>
               </div>
-              <ul style="font-size:12.5pt;margin-top:14px;">
-                <li>Topics map 1:1 to published learning standards, keyed by the site&rsquo;s own node IDs</li>
+              <ul class="ticks tight">
+                <li>Topics map 1:1 to published learning standards, keyed by the site&rsquo;s own
+                  node IDs</li>
                 <li>Codes are clearly marked as internal identifiers — the guides publish none</li>
-                <li>Provenance, not quotation: <strong>no verbatim provincial text ships</strong> (automated audit enforces it)</li>
+                <li>Provenance, not quotation: <strong>no verbatim provincial text ships</strong>
+                  (automated audit enforces it)</li>
               </ul>
             </div>
-            <div>
-              <div class="stat-row" style="grid-template-columns:1fr;">
-                <div class="stat-box"><p class="big">64 official documents</p><p class="lbl">every K–9 and 10–12 maths guide, captured &amp; hashed from curriculum.gov.bc.ca</p></div>
-                <div class="stat-box"><p class="big">139 + 100 standards</p><p class="lbl">K–9 learning standards and secondary course items, mapped to machine-readable structure</p></div>
-              </div>
+            <div class="stats-col">
+              <div class="stat"><p class="big">64 official documents</p><p class="lbl">every K–9
+                and 10–12 maths guide, captured &amp; hashed from curriculum.gov.bc.ca</p></div>
+              <div class="stat"><p class="big">139 + 100 standards</p><p class="lbl">K–9 learning
+                standards and secondary course items, mapped to machine-readable structure</p></div>
             </div>
           </div>
-          <aside class="notes">The harvest is the quiet asset: the whole curriculum corpus, structured once, powering content forever — and it's reproducible against source hashes.</aside>
-        </section>
-        <section id="slide-5-2">
+        </div>
+        <aside class="notes">The harvest is the quiet asset: the whole curriculum corpus,
+          structured once, powering content forever — and it's reproducible against source
+          hashes.</aside>
+      </section>
+
+      <!-- 7 · PIPELINE -->
+      <section id="pipeline" class="t-content">
+        <div class="frame">
+          <p class="eyebrow">Content engine</p>
           <h2>Today&rsquo;s content — and the pipeline that scales it</h2>
-          <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:32px;">
-            <div class="stat-row" style="grid-template-columns:1fr 1fr;">
-              <div class="stat-box"><p class="big">27 topics</p><p class="lbl">Grades 7 &amp; 8, one per learning standard</p></div>
-              <div class="stat-box"><p class="big">146 question families</p><p class="lbl">parameterized — every sheet a fresh but reproducible variant</p></div>
-              <div class="stat-box"><p class="big">27 review pages</p><p class="lbl">plain-words explanations + worked examples, independently authored</p></div>
-              <div class="stat-box"><p class="big">Answers by construction</p><p class="lbl">computed from the question's own variables — verified by 7,000+ automated re-checks</p></div>
+          <div class="rule"></div>
+          <div class="split">
+            <div class="grid g2 dense">
+              <div class="stat"><p class="big">27 topics</p><p class="lbl">Grades 7 &amp; 8, one
+                per learning standard</p></div>
+              <div class="stat"><p class="big">146 question families</p><p class="lbl">parameterized
+                — every sheet a fresh but reproducible variant</p></div>
+              <div class="stat"><p class="big">27 review pages</p><p class="lbl">plain-words
+                explanations + worked examples, independently authored</p></div>
+              <div class="stat"><p class="big">Answers by construction</p><p class="lbl">computed
+                from the question&rsquo;s own variables — verified by 7,000+ automated
+                re-checks</p></div>
             </div>
             <div>
-              <p style="font-size:13pt;"><strong>The pipeline</strong></p>
-              <div class="paper" style="font-size:12pt;text-align:center;padding:12px;">
-                <p>Ministry PDFs <span class="stars-accent">→</span> structured map <span class="stars-accent">→</span> question families + review prose <span class="stars-accent">→</span> worksheets</p>
+              <div class="paper flat wide">
+                <figcaption>The pipeline</figcaption>
+                <p>Ministry PDFs <span class="arr">→</span> structured map
+                  <span class="arr">→</span> question families + review prose
+                  <span class="arr">→</span> worksheets</p>
               </div>
-              <p style="font-size:12.5pt;margin-top:14px;">Grades 1–6 and 9 are authored the same way — the Grade&nbsp;9 pass is next in line. Secondary mathematics (Pre-Calculus, Calculus, Statistics&hellip;) already maps in the schema as courses, not grades.</p>
+              <p class="body">Grades 1–6 and 9 are authored the same way — the Grade&nbsp;9 pass is
+                next in line. Secondary mathematics (Pre-Calculus, Calculus, Statistics&hellip;)
+                already maps in the schema as courses, not grades.</p>
             </div>
           </div>
-          <aside class="notes">Emphasize: adding a grade is content work with a proven factory (validator + independent review per grade), not new engineering.</aside>
-        </section>
+        </div>
+        <aside class="notes">Emphasize: adding a grade is content work with a proven factory
+          (validator + independent review per grade), not new engineering.</aside>
       </section>
 
-      <section id="divider-2" class="section-divider" data-state="is-section-divider">
-        <h1>Made for family life</h1>
+      <!-- 8 · DIVIDER 2 -->
+      <section id="divider-2" class="t-divider">
+        <div class="vcenter">
+        <p class="part">Part two</p>
+        <div class="div-mark"><span></span><span></span><span></span></div>
+        <h2>Made for family life</h2>
+        </div>
+        <aside class="notes">Beat: the bits a ministry cares about — privacy, accessibility,
+          paper, trust.</aside>
+      
       </section>
 
-      <section>
-        <section id="slide-7-1">
+      <!-- 9 · PRIVACY -->
+      <section id="privacy" class="t-content">
+        <div class="frame">
+          <p class="eyebrow">Privacy</p>
           <h2>Privacy by architecture</h2>
-          <div class="stat-row" style="grid-template-columns:repeat(4,1fr);gap:22px;margin-top:26px;">
-            <div class="stat-box"><p class="big">No accounts</p><p class="lbl">nothing to sign, nothing to remember</p></div>
-            <div class="stat-box"><p class="big">No server</p><p class="lbl">pure static files — hosting is a file drop</p></div>
-            <div class="stat-box"><p class="big">No tracking</p><p class="lbl">no analytics, no cookies for learning data</p></div>
-            <div class="stat-box"><p class="big">No uploads</p><p class="lbl">the child's work stays on paper, by design</p></div>
+          <div class="rule"></div>
+          <div class="grid g4">
+            <div class="stat"><p class="big">No accounts</p><p class="lbl">nothing to sign, nothing
+              to remember</p></div>
+            <div class="stat"><p class="big">No server</p><p class="lbl">pure static files —
+              hosting is a file drop</p></div>
+            <div class="stat"><p class="big">No tracking</p><p class="lbl">no analytics, no cookies
+              for learning data</p></div>
+            <div class="stat"><p class="big">No uploads</p><p class="lbl">the child&rsquo;s work
+              stays on paper, by design</p></div>
           </div>
-          <p style="font-size:14pt;margin-top:26px;text-align:center;">A sheet is shared as a <strong>link with a seed number</strong> — the same link prints the same worksheet, forever. Grandparents included.</p>
-          <aside class="notes">This slide is why a ministry can say yes without a privacy impact assessment marathon: there is no personal data flow to assess.</aside>
-        </section>
-        <section id="slide-7-2">
+          <p class="closer">A sheet is shared as a <strong>link with a seed number</strong> — the
+            same link prints the same worksheet, forever. Grandparents included.</p>
+        </div>
+        <aside class="notes">This slide is why a ministry can say yes without a privacy-impact
+          marathon: there is no personal-data flow to assess.</aside>
+      </section>
+
+      <!-- 10 · FAMILY PAGES -->
+      <section id="family" class="t-content">
+        <div class="frame">
+          <p class="eyebrow">Paper, in the wild</p>
           <h2>For the parent reading at 9 pm</h2>
-          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;">
-            <div class="paper" style="text-align:center;"><p class="eyebrow">Review page</p><img class="shot" src="assets/print-review.png" alt="Printed review page: two-column topic explanations with worked examples and a try-one answers box" style="max-height:210pt;"></div>
-            <div class="paper" style="text-align:center;"><p class="eyebrow">Challenge sheet</p><img class="shot" src="assets/print-challenge.png" alt="Printed challenge sheet with banner heading, framed pages and starred boss questions" style="max-height:210pt;"></div>
-            <div class="paper" style="text-align:center;"><p class="eyebrow">Parent guide</p><img class="shot" src="assets/print-guide.png" alt="Printed parent guide page with plain-language sections on grading and working space" style="max-height:210pt;"></div>
+          <div class="rule"></div>
+          <div class="grid g3 shots">
+            <figure class="paper"><figcaption>Review page</figcaption>
+              <img src="assets/print-review.png" alt="Printed review page: two-column topic explanations with worked examples and a try-one answers box"></figure>
+            <figure class="paper"><figcaption>Challenge sheet</figcaption>
+              <img src="assets/print-challenge.png" alt="Printed challenge sheet with banner heading, framed pages and starred boss questions"></figure>
+            <figure class="paper"><figcaption>Parent guide</figcaption>
+              <img src="assets/print-guide.png" alt="Printed parent guide page with plain-language sections on grading and working space"></figure>
           </div>
-          <p style="font-size:12.5pt;margin-top:16px;text-align:center;">Difficulty stars, a &ldquo;bosses cracked&rdquo; scoreboard, and a marks explainer on every page — <strong>motivation is designed in, not bolted on</strong>.</p>
-          <aside class="notes">These are real printed pages, scanned from PDF. The guide page exists because parents are the ones grading at the kitchen table.</aside>
-        </section>
-      </section>
-
-      <section id="slide-8">
-        <h2>Crafted for paper, and for every family</h2>
-        <div style="display:grid;grid-template-columns:1.05fr .95fr;gap:32px;">
-          <ul class="tick-list" style="font-size:13pt;">
-            <li><strong>Print-first typography</strong> — serif ink, photocopy-safe line art, A4 &amp; Letter geometry that respects both (equal 180&nbsp;mm measure)</li>
-            <li><strong>Accessibility as a floor</strong> — WCAG AA minimum, AAA pursued: labelled controls, 44&nbsp;px targets, print that survives grayscale</li>
-            <li><strong>Runs where families are</strong> — old laptops, shared phones, library machines; offline once loaded</li>
-            <li><strong>82 automated tests + independent review passes</strong> guard every claim — math correctness is machine-verified, question-by-question</li>
-          </ul>
-          <div class="paper" style="text-align:center;"><p class="eyebrow">A printed question</p><img class="shot" src="assets/print-questions.png" alt="Printed worksheet page: numbered questions with point values, star difficulty tiers and graph-paper working space" style="max-height:235pt;"></div>
+          <p class="closer">Difficulty stars, a &ldquo;bosses cracked&rdquo; scoreboard, and a
+            marks explainer on every page — <strong>motivation is designed in, not bolted
+            on</strong>.</p>
         </div>
-        <aside class="notes">The engineering culture here is worth naming: independent reviewer agents caught bugs human authors miss; nothing ships without a passing gate.</aside>
+        <aside class="notes">These are real printed pages, rendered from PDF. The guide page exists
+          because parents are the ones grading at the kitchen table.</aside>
       </section>
 
-      <section id="slide-9">
-        <h2>The ask fits in one slide because the risk does too</h2>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start;">
-          <div>
-            <p style="font-size:13.5pt;"><strong>What this is</strong></p>
-            <ul style="font-size:13pt;">
-              <li>A complete, working, tested prototype — not a plan or a pitch deck</li>
-              <li>Vanilla web technology: no framework to license, no vendor to negotiate with</li>
-              <li>MIT-spirit: built to be taken, adapted, or shelved without loss</li>
+      <!-- 11 · CRAFT -->
+      <section id="craft" class="t-content">
+        <div class="frame">
+          <p class="eyebrow">Craft &amp; verification</p>
+          <h2>Crafted for paper, and for every family</h2>
+          <div class="rule"></div>
+          <div class="split">
+            <ul class="ticks">
+              <li><strong>Print-first typography</strong> — serif ink, photocopy-safe line art,
+                A4 &amp; Letter geometry that respects both (equal 180&nbsp;mm measure)</li>
+              <li><strong>Accessibility as a floor</strong> — WCAG AA minimum, AAA pursued:
+                labelled controls, 44&nbsp;px targets, print that survives grayscale</li>
+              <li><strong>Runs where families are</strong> — old laptops, shared phones, library
+                machines; offline once loaded</li>
+              <li><strong>82 automated tests + independent review passes</strong> guard every
+                claim — math correctness is machine-verified, question by question</li>
             </ul>
-          </div>
-          <div>
-            <p style="font-size:13.5pt;"><strong>What it is not</strong></p>
-            <ul style="font-size:13pt;">
-              <li>Not for sale — there is nothing to buy</li>
-              <li>Not an assessment tool — no scores leave the family&rsquo;s hands</li>
-              <li>Not official — and its licensing posture is deliberately conservative pending exactly this conversation</li>
-            </ul>
+            <figure class="paper">
+              <figcaption>A printed question, 1:1</figcaption>
+              <img src="assets/print-questions.png" alt="Printed worksheet page: numbered questions with point values, star difficulty tiers and graph-paper working space">
+            </figure>
           </div>
         </div>
-        <aside class="notes">Pre-empt the two reflexes: procurement (nothing to procure) and endorsement risk (it asks for review, not blessing).</aside>
+        <aside class="notes">The engineering culture here is worth naming: independent reviewer
+          agents caught bugs human authors miss; nothing ships without a passing gate.</aside>
       </section>
 
-      <section id="divider-3" class="section-divider" data-state="is-section-divider">
-        <h1>Where the Ministry could help</h1>
-      </section>
-
-      <section>
-        <section id="slide-11-1">
-          <h2>Three modest paths — any of them would matter</h2>
-          <div class="ask-grid" style="margin-top:22px;">
-            <div class="ask-card"><h3>1 · Pedagogical review</h3><p>Does the Grade 7/8 scope read right to curriculum staff? A half-day of expert eyes would sharpen every future grade.</p></div>
-            <div class="ask-card"><h3>2 · A doorway for families</h3><p>A link from an existing parent-resources page, or a library/school pilot with real families. Hosting cost: one static folder.</p></div>
-            <div class="ask-card"><h3>3 · Licensing clarity</h3><p>A written permission or open-licence path for learning-standard references would take this from &ldquo;compatible&rdquo; to &ldquo;endorsed-quality&rdquo; — the only chain not in our hands.</p></div>
+      <!-- 12 · THE ASK -->
+      <section id="ask" class="t-content">
+        <div class="frame">
+          <p class="eyebrow">Intent</p>
+          <h2>The ask fits in one slide because the risk does too</h2>
+          <div class="rule"></div>
+          <div class="grid g2 even">
+            <div class="card tall"><h3>What this is</h3>
+              <ul class="ticks tight">
+                <li>A complete, working, tested prototype — not a plan or a pitch deck</li>
+                <li>Vanilla web technology: no framework to license, no vendor to negotiate with</li>
+                <li>MIT-spirit: built to be taken, adapted, or shelved without loss</li>
+              </ul>
+            </div>
+            <div class="card tall"><h3>What it is not</h3>
+              <ul class="ticks tight">
+                <li>Not for sale — there is nothing to buy</li>
+                <li>Not an assessment tool — no scores leave the family&rsquo;s hands</li>
+                <li>Not official — and its licensing posture is deliberately conservative pending
+                  exactly this conversation</li>
+              </ul>
+            </div>
           </div>
-          <aside class="notes">Path 3 is the unlock: everything else the repo can do alone. Frame as questions, not requests.</aside>
-        </section>
-        <section id="slide-11-2">
+        </div>
+        <aside class="notes">Pre-empt the two reflexes: procurement (nothing to procure) and
+          endorsement risk (it asks for review, not blessing).</aside>
+      </section>
+
+      <!-- 13 · DIVIDER 3 -->
+      <section id="divider-3" class="t-divider">
+        <div class="vcenter">
+        <p class="part">Part three</p>
+        <div class="div-mark"><span></span><span></span><span></span></div>
+        <h2>Where the Ministry could help</h2>
+        </div>
+        <aside class="notes">Beat: three modest, concrete paths. Questions, not requests.</aside>
+      
+      </section>
+
+      <!-- 14 · THREE PATHS -->
+      <section id="paths" class="t-content">
+        <div class="frame">
+          <p class="eyebrow">Three modest paths</p>
+          <h2>Any one of these would matter</h2>
+          <div class="rule"></div>
+          <div class="grid g3">
+            <div class="card"><h3>1 · Pedagogical review</h3><p>Does the Grade 7/8 scope read right
+              to curriculum staff? A half-day of expert eyes would sharpen every future
+              grade.</p></div>
+            <div class="card"><h3>2 · A doorway for families</h3><p>A link from an existing
+              parent-resources page, or a library/school pilot with real families. Hosting cost:
+              one static folder.</p></div>
+            <div class="card"><h3>3 · Licensing clarity</h3><p>A written permission or open-licence
+              path for learning-standard references would take this from &ldquo;compatible&rdquo;
+              to &ldquo;endorsed-quality&rdquo; — the only chain not in our hands.</p></div>
+          </div>
+          <p class="foot">Path 3 is the unlock — everything else, the repo can do alone.</p>
+        </div>
+        <aside class="notes">Frame as questions, not requests. Expect a real discussion about who
+          at the Ministry would even own "review this" — have an answer: one curriculum contact +
+          one digital-service contact.</aside>
+      </section>
+
+      <!-- 15 · SUCCESS -->
+      <section id="success" class="t-content">
+        <div class="frame">
+          <p class="eyebrow">The picture</p>
           <h2>What &ldquo;success&rdquo; would look like</h2>
-          <div style="max-width:640px;margin:0 auto;">
-            <ul class="tick-list" style="font-size:14pt;">
-              <li>A family in any B.C. community prints fresh, curriculum-grounded practice in under a minute — for free, with no account</li>
-              <li>A teacher recommends <em>&ldquo;the sheet site&rdquo;</em> at parent night the way they once recommended photocopies</li>
-              <li>Grade 9 through 12 content grows by pipeline, reviewed by educators, owned — if the province wishes — by the province</li>
-            </ul>
-          </div>
-          <p style="text-align:center;font-size:13pt;margin-top:26px;">Built by a colleague in public service. Offered in trust. <strong>Yours to shape.</strong></p>
-          <aside class="notes">Close on the family, not the tech. Pause. Then: "We'd love your honest read — including reasons this is the wrong thing to pursue."</aside>
-        </section>
+          <div class="rule"></div>
+          <ul class="ticks roomy">
+            <li>A family in any B.C. community prints fresh, curriculum-grounded practice in under
+              a minute — for free, with no account</li>
+            <li>A teacher recommends <em>&ldquo;the sheet site&rdquo;</em> at parent night the way
+              they once recommended photocopies</li>
+            <li>Grade 9 through 12 content grows by pipeline, reviewed by educators, owned — if
+              the province wishes — by the province</li>
+          </ul>
+          <p class="closer">Built by a colleague in public service. Offered in trust.
+            <strong>Yours to shape.</strong></p>
+        </div>
+        <aside class="notes">Close on the family, not the tech. Pause. Then: "We'd love your honest
+          read — including reasons this is the wrong thing to pursue."</aside>
       </section>
 
-      <section id="slide-12">
-        <h2 style="font-size:40pt;">Thank you</h2>
-        <p style="font-size:14pt;">Demo: any connected laptop, one URL — thirty seconds from open to printed sheet.</p>
-        <div class="paper" style="display:inline-block;margin-top:14px;text-align:left;">
-          <p style="font-size:12pt;"><strong>Everything claimed today is inspectable:</strong></p>
-          <ul style="font-size:11.5pt;">
-            <li>Source repository (this deck included) — full history, tests, and review records</li>
-            <li>Curriculum harvest manifest with document hashes — reproducible audit</li>
-            <li>Contact: [name] · CITZ · [email]</li>
-          </ul>
+      <!-- 16 · THANK YOU -->
+      <section id="close" class="t-content">
+        <div class="frame">
+          <p class="eyebrow">Thank you</p>
+          <h2>Everything claimed today is inspectable</h2>
+          <div class="rule"></div>
+          <div class="split">
+            <ul class="ticks">
+              <li>Source repository (this deck included) — full history, tests, review records</li>
+              <li>Curriculum harvest manifest with document hashes — reproducible audit</li>
+              <li>Demo: any connected laptop, one URL — thirty seconds from open to printed
+                sheet</li>
+              <li>Contact: Paulo Cruz · CITZ (CSBC · EO) · [email]</li>
+            </ul>
+            <div class="stat offer"><p class="big">Questions &gt; meetings</p><p class="lbl">Happy
+              to answer in writing, at the Ministry&rsquo;s pace — repo access with you
+              today.</p></div>
+          </div>
         </div>
-        <p class="footnote">BC Math Studio · December 2026 · a family-first prototype, built within B.C. public service, offered to the Ministry of Education and Child Care</p>
-        <aside class="notes">Leave the repo access with them. Offer to answer written questions rather than chase meetings.</aside>
+        <aside class="notes">Leave the repo access with them. Offer to answer written questions
+          rather than chase meetings.</aside>
       </section>
 
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/reveal.js-plugins@latest/chart/plugin.js"></script>
+  <script src="vendor/reveal/reveal.js"></script>
   <script>
     Reveal.initialize({
       width: 1280,
       height: 720,
-      margin: 0,
-      controls: true,
-      progress: true,
-      slideNumber: false,
+      margin: 0.04,
       hash: true,
       transition: 'slide',
       center: false,
-      plugins: [ RevealChart ],
-      chart: {
-        defaults: Object.assign({
-          color: 'rgba(0, 0, 0, 0.8)',
-          borderColor: 'rgba(0, 0, 0, 0.8)',
-          devicePixelRatio: 2
-        }, window.location.search.includes('export') ? { animation: false } : {})
-      }
+      slideNumber: 'c/t',
+      controlsLayout: '%bottom',
     });
   </script>
 </body>
