@@ -133,6 +133,11 @@ Load order in index.html: `tailwind.css → theme.css → print.css → componen
 | `prototype/css/theme.css` | cross-cutting: §1 font fallbacks, §1b CE display registry, §2 KaTeX tuning, §3 chips/`.sr-check`/`.thm`, §4/§4b focus + coarse-pointer hit targets, §5 dark overrides, §8 ✅ done 2026-12-03 — §8 armor deleted with it resize patch | §5 exists in TWO mirrored blocks (system-guard + explicit-guard, 34/34 rule twins) because no matchMedia exists — `auto` resolves in CSS; dark stays global BY DESIGN (one-accent rule reaches many components) |
 | `prototype/css/print.css` | document-level print choreography ONLY: `@page` Letter default, chrome kill (`.no-print`), structural flattening chains (`main section.flex-1`, `#sheet>div:last-child`), `body.key` plumbing, always-light forcing | a component's own print rules belong in `css/components/` (AM-9 rule) |
 | `prototype/css/components/sheet-band.css` | `<practice-sheet>` band modes | precedent for §2.2; file-linked, not JS-injected (deterministic order, no fetch) — the WC-2-era injector is retired |
+| `prototype/css/components/topic-multiselect.css` | dropdown panel scroll + chevron rotation | first AM-9 consumer after sheet-band; light-only, dark mirrors §5 |
+| `prototype/css/components/topic-section.css` | topic-ref row (screen + print) + retargeted footer band (style M2) | list markers re-declared where ol is used |
+| `prototype/css/components/review-sheet.css` | review page: screen card + print 2-col ink typography + breathing | `.rv-ans-lines` re-declares markers (preflight trap, 12-03) |
+| `prototype/css/components/guide-sheet.css` | Parent Guide page | same voice/rules as the review card |
+| `prototype/css/components/practice-sheet.css` | spice: boss stars, challenge banner/frame, scoreboard | print frame cloned via box-decoration-break |
 | `prototype/css/components/attribution.css` | `#idfoot` text-only attribution band | zero-mark print policy (matrix branch 4, owner 2026-12-01): footer carries `.no-print`; artwork archived, do not re-serve |
 
 ## 6. Verification
