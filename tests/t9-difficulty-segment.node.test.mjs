@@ -27,7 +27,7 @@ test('T9 controller precedence: URL beats component storage; wiring listens to c
   const app = await fetchText('js/app.js');
   assert.match(app, /if \(query\.get\('d'\) === null\) state\.difficulty = els\.diffSeg\.value;/);
   assert.match(app, /els\.diffSeg\.value = state\.difficulty;/);
-  assert.match(app, /els\.diffSeg\.addEventListener\('change', \(e\) => \{ state\.difficulty = e\.detail\.value; syncBadges\(null, null\); \}\)/);
+  assert.match(app, /els\.diffSeg\.addEventListener\('change', \(e\) => \{ state\.difficulty = e\.detail\.value; syncChrome\(\); syncBadges\(null, null\); \}\)/, 'difficulty commit = state + chrome (challenge frame, spice C) + badges');
   assert.ok(!app.includes('paintDiff'), 'global paintDiff retired with the static block');
 });
 
