@@ -1,8 +1,8 @@
 # BC Math Sheet Generator — Master Plan
 
 > Written 2026-11-27 (overnight brief). Read this first when resuming.
-> Companion state lives in Memory under `paulushc/client-works` → entities
-> `math-prototype-consolidation`, `stitch-bc-math-sheets-project`, `stitch-mcp-config`.
+> Companion planning state lived in the author's personal knowledge base; this
+> document is the durable record.
 
 ## 0. Mission
 
@@ -16,12 +16,12 @@ grades on one sheet (e.g. Grade 7 reinforcement + Grade 9 learning), and
 
 | Area | State |
 |---|---|
-| Consolidation | One page: `clients/math/prototype/index.html` (+ `math.js`, `math.css`, `curriculum-grade8.js`). Old pages backed up `/tmp/opencode/math-pre-consolidation/` |
+| Consolidation | One page: `prototype/index.html` (+ `math.js`, `math.css`, `curriculum-grade8.js`). Old pages backed up `/tmp/opencode/math-pre-consolidation/` |
 | LaTeX | KaTeX 0.19.1 via `\( \)`; dual-path helpers `fr/pw/rt/pfStr` in math.js; HTML fallback offline; verified 0 raw-TeX leaks |
 | Theme | auto/light/dark radios, `localStorage["mw-theme"]`, boot script; print forced light in math.css |
 | Print | per-topic `break-before: page`, `.qa break-inside: avoid`, `.space` hidden on screen / 48mm dotted print, worksheet header `.ws-meta/.fill/#ptot` |
 | Design system | DESIGN.md **v2.0.0 DONE** (2026-11-27 06:0x): Stitch "BC Math Sheet Studio" reconciled onto mathworks; full Adopt/Adapt/Defer ledger in §164 of DESIGN.md. **v1.1 math.css still implements v1.1 — v2 pass pending (Lane 1, now UNBLOCKED)** |
-| Stitch captures | `clients/math/references/stitch/` — 4 screens .png/.html + STITCH-DIGEST.md + project id 14162066448697036232; print-output target = screen **04**; answer-key target = **03**; builder target = **02** |
+| Stitch captures | `references/stitch/` — 4 screens .png/.html + STITCH-DIGEST.md + project id 14162066448697036232; print-output target = screen **04**; answer-key target = **03**; builder target = **02** |
 | EGM review | baselines + after-shots in `/tmp/opencode/math-baselines/`; fresh-eyes pass still owed **after v2 style lands** (Lane 4) |
 | Stitch MCP | working (V2 `mcp.servers` config fixed in `.opencode/opencode.json`) |
 
@@ -49,7 +49,7 @@ features; browser print dialog stays — screen 04 defines the *sheet inside it*
   `..._curricular_competencies.pdf`, `..._content.pdf`
 - Full elaboration fallback: `.../files/curriculum/mathematics/en_mathematics_k-9_elab.pdf`
 
-**Deliverable:** `clients/math/data/bc-math-curriculum.json`
+**Deliverable:** `<root>/data/bc-math-curriculum.json`
 
 ```jsonc
 {
@@ -66,7 +66,7 @@ features; browser print dialog stays — screen 04 defines the *sheet inside it*
 }
 ```
 
-**Extractor:** `clients/math/tools/extract-bc-curriculum.mjs` — Node 18 stdlib only
+**Extractor:** `tools/extract-bc-curriculum.mjs` — Node 18 stdlib only
 (`fetch`, regex/cheerio-less DOM walk via `String.matchAll` on the known Drupal
 markup). Runs manually, writes JSON + a `tools/extract-report.md` (counts per
 grade vs 2 hand-checked baseline pages). Re-runnable; refuses to overwrite
@@ -155,7 +155,7 @@ batch: run `make()` 500× per item, assert non-null & constraints hold).
 3. `--print-to-pdf`: page count ≥ topics selected; first topic flows under header;
    question never splits across pages; dark-mode ON still prints all-white paper.
 4. Contrast: AA pairs re-measured when v2 tokens land (Stitch light palette ships ~16:1 ink; check graphite #575F67 on paper ≥ 4.5 for meta text).
-5. `docker compose` stack up → `http://localhost:8008/math/prototype/` + master hub lists "math".
+5. static server up → `http://localhost:8010/prototype/`.
 
 ## 8. Open questions — ANSWERED 2026-11-30 (user)
 
@@ -186,7 +186,7 @@ scoped `print-color-adjust: exact` **APPROVED** (gridlines only); webfont `<link
 
 User verdict: shipped v2 CSS ≠ Stitch design (left selector, colors, shell all off). Root cause: we rebuilt from a reconciled spec instead of the captured source code. Corrected process:
 1. **Approval step (NOW):** verbatim Stitch captures served as static mocks at `prototype/ui/` (builder/student-sheet/answer-key + launcher). Tailwind CDN + captured config + Google fonts + Material Symbols, exactly as Stitch shipped. Their inline scripts are cosmetic demos only; all replaced at wiring.
-   Review: http://10.0.0.131:8008/math/prototype/ui/
+   Review: http://<lan-host>/math/prototype/ui/
 2. **After approval — DOM rebuild:** real `index.html` structure rebuilt 1:1 from approved mock DOM (nav shell, 340px rail cards, live-preview canvas, sheet header/footer). No styling improvisation.
 3. **After DOM — wiring:** engine v3 hooks map onto the new structure (grade select/chips per mock's Grade Level card + our multi-grade reality, big-idea rows → topic checkboxes per grade, difficulty 3-seg → lv, slider+stepper → cnt, paper options → show-answers/grid/print toggles, Generate → gen(), Live Preview → #out). Print output then styled to screen 04 semantics, revised by owner to ONE-COLUMN (writing space) with per-topic page breaks.
 4. **Decision needed at wiring:** keep Tailwind runtime in the real page (guaranteed fidelity, needs CDN online) vs hand-port used utilities to plain CSS (offline-resilient, workspace tradition). Flag for user.
@@ -248,7 +248,7 @@ Review lanes RUNNING now: style-specialist (ses_dcd77d754ffeCUzbTnklY1Mad1) = ca
 ## 11. State snapshot — 2026-11-27 ~06:05 (end of night session)
 
 - Files on disk: prototype/{index.html(+Google Fonts links), math.css(v1.1, 312 lines), math.js(tri() now currentColor; node --check OK), curriculum-grade8.js(TeX templates migrated)}; docs/DESIGN.md v2.0.0; references/{PLAN.md, STITCH→stitch/ captures+digest}; nothing committed to git (folder still `??` untracked).
-- Live & verified earlier at http://localhost:8008/math/prototype/ : 0 console errors, 86 katex nodes, dark toggle OK. NOT yet verified in browser against v2 CSS (not written).
+- Live & verified earlier at http://localhost:8010/prototype/ : 0 console errors, 86 katex nodes, dark toggle OK. NOT yet verified in browser against v2 CSS (not written).
 - Stitch MCP: connected (18 tools; project 14162066448697036232; `:download` returns {dataString} JSON — base64 images/escaped HTML, decode with jq).
 - Playwright caveats learned: MetaMask extension breaks locator actionability → drive via page.evaluate(gen(); el.click()); CDP printToPDF blocked in MCP session → use `chromium --headless=new --print-to-pdf` from shell for §7 gate 3.
 - Baselines: /tmp/opencode/math-baselines/ (before-* + partial after-* from v1); backups /tmp/opencode/math-pre-consolidation/. tmp = volatile — if gone, re-capture before-shots are impossible; after-shots regenerate anytime.
@@ -257,9 +257,9 @@ Review lanes RUNNING now: style-specialist (ses_dcd77d754ffeCUzbTnklY1Mad1) = ca
 
 ## 16. Web Components migration plan (2026-12-01)
 
-Executable plan lives at `~/Plans/paulushc/client-works/web-components-migration/` (INDEX + slices S−1..S7 + gates G-0..G-6 + harnesses). Status: READY-FOR-OWNER-RATIFICATION (3 gate rounds closed; baselines measured at 089d493; fail-loud parity oracle verified). Awaiting owner: D7 cadence exception, full-2.5.5 sweep y/n, go for S-1+S0.
+Executable plan lives at `the planning folder/web-components-migration/` (INDEX + slices S−1..S7 + gates G-0..G-6 + harnesses). Status: READY-FOR-OWNER-RATIFICATION (3 gate rounds closed; baselines measured at 089d493; fail-loud parity oracle verified). Awaiting owner: D7 cadence exception, full-2.5.5 sweep y/n, go for S-1+S0.
 
-**Closure + owner decisions (2026-12-01, latest — overrides the status line above):** Migration CLOSED — all planned slices frozen (S−1, WC-1..WC-3b, AM-8, AM-9, controls incl. nested paper-size, S6 getter bus; git log `954ee5b..59e2336`); as-built record is **`clients/math/docs/ARCHITECTURE.md`** (doc of record from here on). Two owner decisions recorded: **(1)** this client ships PURELY as static HTML/web components — **no WordPress theme phase** (unlike the workspace default in root `AGENTS.md`); `prototype/` IS the product; **(2)** the `clients/math/tests/` suite is PARKED as the per-slice freeze gate for environment reasons (chrome-158 HTTP wedge; helpers self-resolve the browser via `MATH_CHROME`/probe) — re-gate when the wedge resolves. Test-harness scripts vendored to `clients/math/tests/harness/`.
+**Closure + owner decisions (2026-12-01, latest — overrides the status line above):** Migration CLOSED — all planned slices frozen (S−1, WC-1..WC-3b, AM-8, AM-9, controls incl. nested paper-size, S6 getter bus; git log `954ee5b..59e2336`); as-built record is **`docs/ARCHITECTURE.md`** (doc of record from here on). Two owner decisions recorded: **(1)** this client ships PURELY as static HTML/web components — **no WordPress theme phase** (unlike the workspace default in root `AGENTS.md`); `prototype/` IS the product; **(2)** the `tests/` suite is PARKED as the per-slice freeze gate for environment reasons (chrome-158 HTTP wedge; helpers self-resolve the browser via `MATH_CHROME`/probe) — re-gate when the wedge resolves. Test-harness scripts vendored to `tests/harness/`.
 
 ## 17. UI batch — ✅ COMPLETE 2026-12-02 (all 7 items shipped, two goldfish rounds + style pass; commits a0e029a→fed3e45, final suite 54/54)
 
@@ -377,7 +377,7 @@ if the day allows; keep commits separate regardless.
 ## 18. S-G — Topic Review Page + content library (owner idea 2026-12-03, specced)
 Full spec: plan folder 06-review-content-spec.md. Gist: r=1 checkbox in paper-options adds a
 printed review page BEFORE exercises (what it is / worked example / try-one per selected topic).
-Content lives ONCE at `clients/math/content/review/{CODE}.json`, keyed by LS codes (registry
+Content lives ONCE at `content/review/{CODE}.json`, keyed by LS codes (registry
 join already exists), consumed by the app AND rendered into the MATH docs; examples/figures
 100% ours; concepts-not-copies doctrine extends decision B; T18 guards drift.
 Order: G7 review content → S-G UI slice → G8 content → docs render. Pending on the in-flight

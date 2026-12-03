@@ -7,7 +7,7 @@
    Math renders as LaTeX via KaTeX \( … \); helpers emit plain-HTML fallbacks
    offline. Sheets are seedable: same seed → identical sheet (reprintable).
    Item marks: it.marks (default 2) drive [n marks] chips and the print Score.
-   Styles: math.css (clients/math/docs/DESIGN.md v2.0).
+   Styles: math.css (docs/DESIGN.md v2.0).
    ========================================================================== */
 
 /* ===== Seeded RNG (mulberry32); RNG is used by every helper below ===== */

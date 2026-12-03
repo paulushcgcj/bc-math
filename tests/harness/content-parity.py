@@ -2,12 +2,12 @@
 """G-0 content parity. Extracts per-question (text, marks[, number]) sequences.
 TOLERANT: pre-S5 renders numbers in a span; S5 ol/li mode may drop them (native markers).
 FAILS LOUDLY: empty extraction or empty baseline => exit 2 (never blind-MATCH).
-Vendored 2026-12-01 into clients/math/tests/harness/ (repo originals: plan folder
-~/Plans/paulushc/client-works/web-components-migration/90-evidence/harness/).
+Vendored 2026-12-01 into tests/harness/ (repo originals: plan folder
+the planning folder/web-components-migration/90-evidence/harness/).
 Usage (from anywhere; paths anchor to this script's directory):
-    python3 clients/math/tests/harness/content-parity.py <url>                # compare vs g0-baseline.json
-    python3 clients/math/tests/harness/content-parity.py <url> <baseline.json> # compare vs given baseline
-    python3 clients/math/tests/harness/content-parity.py <url> --write         # (re)write g0-baseline.json
+    python3 tests/harness/content-parity.py <url>                # compare vs g0-baseline.json
+    python3 tests/harness/content-parity.py <url> <baseline.json> # compare vs given baseline
+    python3 tests/harness/content-parity.py <url> --write         # (re)write g0-baseline.json
 Browser: $CHROME_BIN, default chromium (never google-chrome hardcoded; see tests/README.md)."""
 
 import json, os, re, subprocess, sys, tempfile

@@ -2,7 +2,7 @@
 
 Status: as-built record of the finished web-component migration (2026-12-01). The migration
 that produced this layout ran bottom-up (AM-7) and CLOSED the same day; plan-folder evidence
-lives at `~/Plans/paulushc/client-works/web-components-migration/` (INDEX, 02-decisions,
+lives at `the planning folder/web-components-migration/` (INDEX, 02-decisions,
 03-plan, 04-test-plan, 90-evidence). This file is the repo-side doc of record for how the
 page works and which contracts must not break.
 
@@ -10,9 +10,9 @@ page works and which contracts must not break.
 
 Owner confirmed 2026-12-01: this client ships **purely as static HTML + web components**.
 There is **no WordPress theme phase** (unlike the workspace default in root `AGENTS.md`);
-`clients/math/prototype/` IS the product. The `clients/math/theme/` convention does not
+`prototype/` IS the product. The `<root>/theme/` convention does not
 apply. Recorded in `docs/PLAN.md` §16. Served by Caddy at
-`http://localhost:8008/math/prototype/` (docker stack; no server-side anything — PLAN §2).
+`http://localhost:8010/prototype/` (docker stack; no server-side anything — PLAN §2).
 
 ## 1. Component map
 
@@ -145,7 +145,7 @@ Load order in index.html: `tailwind.css → theme.css → print.css → componen
 ### 6.1 Repo suite (the freeze gate — PARKED)
 
 ```
-node --test --test-concurrency=1 'clients/math/tests/*.node.test.mjs'   # from repo root; server must be up
+node --test --test-concurrency=1 'tests/*.node.test.mjs'   # from repo root; server must be up
 ```
 
 Parallel files are forbidden (headless-Chrome tree starvation) and the bare-directory
@@ -173,27 +173,27 @@ process: google-chrome → chromium → chromium-browser; env `MATH_CHROME` forc
 | T15 | a11y contracts: skip link (offscreen→focus, focusable target), NO bare `material-symbols` spans across index+templates, native label↔select for grades, live hint, group semantics for segments |
 | T16 | seed-input (no storage APIs, revert regex is BEHAVIOR not comment, `registry`+`rollSeed` IMPORT assertions, runtime dump: field==?s=, dead-boot net) + registry() shape/labels/chip |
 
-### 6.2 Manual battery (vendored harness, `clients/math/tests/harness/`)
+### 6.2 Manual battery (vendored harness, `tests/harness/`)
 
 ```bash
 # G-0 content parity — expect "MATCH" (fails loud, never vacuous)
-python3 clients/math/tests/harness/content-parity.py \
-  'http://localhost:8008/math/prototype/?s=123456&n=5' \
-  clients/math/tests/harness/g0-baseline.json
+python3 tests/harness/content-parity.py \
+  'http://localhost:8010/prototype/?s=123456&n=5' \
+  tests/harness/g0-baseline.json
 
 # G-1 print gates — page counts must read 29 (all topics) and 4 (topics=8:fr,8:rt)
 chromium --headless=new --disable-gpu --virtual-time-budget=30000 --no-pdf-header-footer \
   --print-to-pdf="$HOME/math-print-all.pdf" \
-  'http://localhost:8008/math/prototype/?s=123456&n=5'
+  'http://localhost:8010/prototype/?s=123456&n=5'
 pdfinfo "$HOME/math-print-all.pdf" | grep Pages
 
 # G-2 pixels — mean per-pixel delta ≤ 3/255 vs baselines/{light,dark}-1600.png
-python3 clients/math/tests/harness/imgdiff.py \
-  clients/math/tests/harness/baselines/light-1600.png "$HOME/light-new.png"
+python3 tests/harness/imgdiff.py \
+  tests/harness/baselines/light-1600.png "$HOME/light-new.png"
 
 # G-4 console grep — the only gate that sees silent template deaths
 chromium --headless=new --disable-gpu --virtual-time-budget=30000 --dump-dom \
-  'http://localhost:8008/math/prototype/?s=5&n=1' 2>&1 | grep -iE 'Bad template|Uncaught'
+  'http://localhost:8010/prototype/?s=5&n=1' 2>&1 | grep -iE 'Bad template|Uncaught'
 ```
 
 Hard-won rules embedded here: every Chrome flag is `--flag=value` (space-separated args
@@ -228,14 +228,14 @@ and record the sha in `baselines/`.
 
 | Concern | Path |
 |---|---|
-| page shell, static hosts, head invariants (pre-paint, stylesheet order) | `clients/math/prototype/index.html` |
-| controller (state, bus, boot, wiring, generate, URL) | `clients/math/prototype/js/app.js` |
-| components (12) | `clients/math/prototype/js/components/*.js` |
-| engine (pure): registry / templates / prng / helpers | `clients/math/prototype/js/{catalog,templates,prng,helpers}.js` |
-| default data file | `clients/math/prototype/curriculum-grade8.js` |
-| styling layers | `clients/math/prototype/css/` (§5 table); compiled artifact `prototype/tailwind.css`, tooling `clients/math/tools/tailwind/` |
-| repo suite (14 files + helpers + fixtures) | `clients/math/tests/` |
-| gate harness (vendored 2026-12-01) | `clients/math/tests/harness/` |
-| plan folder (migration truth, originals of the harness) | `~/Plans/paulushc/client-works/web-components-migration/` |
-| design + dark rationale | `clients/math/docs/DESIGN.md` (v2.3.0), `clients/math/docs/DARK-DESLOP.md` |
-| frozen reference (never edit) | `clients/math/prototype/ui/` (approved Stitch mocks), `clients/math/prototype/legacy/` |
+| page shell, static hosts, head invariants (pre-paint, stylesheet order) | `prototype/index.html` |
+| controller (state, bus, boot, wiring, generate, URL) | `prototype/js/app.js` |
+| components (12) | `prototype/js/components/*.js` |
+| engine (pure): registry / templates / prng / helpers | `prototype/js/{catalog,templates,prng,helpers}.js` |
+| default data file | `prototype/curriculum-grade8.js` |
+| styling layers | `prototype/css/` (§5 table); compiled artifact `prototype/tailwind.css`, tooling `tools/tailwind/` |
+| repo suite (14 files + helpers + fixtures) | `tests/` |
+| gate harness (vendored 2026-12-01) | `tests/harness/` |
+| plan folder (migration truth, originals of the harness) | `the planning folder/web-components-migration/` |
+| design + dark rationale | `docs/DESIGN.md` (v2.3.0), `docs/DARK-DESLOP.md` |
+| frozen reference (never edit) | `prototype/ui/` (approved Stitch mocks), `prototype/legacy/` |

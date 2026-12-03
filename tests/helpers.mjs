@@ -16,7 +16,7 @@ import { homedir, tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const BASE = 'http://localhost:8008/math/prototype/';
+export const BASE = process.env.MATH_URL || 'http://localhost:8010/prototype/';
 /** Browser resolution (2026-12-01: google-chrome 158 networking broke host-wide
  *  after a Wi-Fi reassociation — every fresh launch hung on HTTP, chromium unaffected.
  *  Probe candidates once per process against the live app; env MATH_CHROME overrides. */

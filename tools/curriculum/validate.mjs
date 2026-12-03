@@ -20,8 +20,8 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const here = path.dirname(fileURLToPath(import.meta.url));   // clients/math/tools/curriculum
-const client = path.join(here, '..', '..');                  // clients/math
+const here = path.dirname(fileURLToPath(import.meta.url));   // tools/curriculum
+const client = path.join(here, '..', '..');                  // <root>
 const proto = path.join(client, 'prototype');
 const ROLLS = 25;
 const BASE_SEED = 20261203;

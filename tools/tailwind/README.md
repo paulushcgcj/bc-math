@@ -7,7 +7,7 @@ source of truth, consumed by build only.
 Rebuild after adding NEW utility classes (plain CSS/JS changes need nothing):
     ./build.sh
     cp ../dist/tailwind.css ../../prototype/tailwind.css
-    cd ../../../.. && node --test 'clients/math/tests/*.node.test.mjs'
+    cd ../../../.. && node --test 'tests/*.node.test.mjs'
 
 Facts recorded 2026-12-01: v3.4.17, compiled = 19.5 KB raw / 11.6 KB min ~ covers all 158
 referenced classes incl. every runtime-toggled variant (hover:/sm:/md:/lg: — all appear in

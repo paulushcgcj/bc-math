@@ -17,7 +17,7 @@ import path from 'node:path';
 
 const BIN = process.env.CHROME_BIN || 'chromium';
 const PORT = 9333 + Math.floor(Math.random() * 60);
-const BASE = process.env.MATH_BASE || 'http://localhost:8008/math/prototype/';
+const BASE = process.env.MATH_BASE || 'http://localhost:8010/prototype/';
 const prof = mkdtempSync(path.join(homedir(), 'crout', 'hover-'));
 const chrome = spawn(BIN, ['--headless=new', '--disable-gpu', `--user-data-dir=${prof}`, `--remote-debugging-port=${PORT}`, 'about:blank'], { stdio: 'ignore' });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

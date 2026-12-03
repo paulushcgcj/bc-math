@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
-const root = path.join(here, '..', '..');                       // clients/math
+const root = path.join(here, '..', '..');                       // <root>
 const src = path.join(root, 'content', 'review');
 const out = path.join(root, 'prototype');
 const files = readdirSync(src).filter((f) => f.endsWith('.json'));

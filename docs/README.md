@@ -6,9 +6,8 @@ A parent-built prototype, built to be *proposed* — not sold — as a resource 
 Status: **stable & fully gated** — 82 automated tests green, 27 curriculum topics live, 15 web
 components, zero server, zero accounts, zero student data. Last updated: 2026-12-03.
 
-> **Try it now:** serve the workspace (`docker compose up -d` →
-> `http://localhost:8008/math/prototype/`), or any static server pointed at `prototype/`
-> (ES modules need `http://`, not `file://`).
+> **Try it now:** from the repo root, `python3 -m http.server 8010` (or any static
+> server) → `http://localhost:8010/prototype/`. ES modules need `http://`, not `file://`.
 > One deep link worth bookmarking: `?s=64039&n=5&d=0&r=1&topics=8:sq,8:fr` — same seed,
 > forever the same sheet.
 
@@ -83,7 +82,7 @@ Pipeline spec: **[CONTENT-ENGINE.md](CONTENT-ENGINE.md)**.
 
 ## Quality system
 
-- **`node --test --test-concurrency=1 'clients/math/tests/*.node.test.mjs'`** (from the repo
+- **`node --test --test-concurrency=1 'tests/*.node.test.mjs'`** (from the repo
   root, server up) — **82 tests, T1–T24**: render-parity fixtures, seed determinism, silent-
   template-death sentinels, print page-count gates, dark-paper luminance, licensing audit,
   runtime click probes, Tailwind artifact coverage — the suite is the freeze gate

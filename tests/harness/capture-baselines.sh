@@ -3,12 +3,12 @@
 #   git -C <repo> rev-parse --short HEAD > baselines/git-sha.txt && git add baselines/git-sha.txt && git commit --amend --no-edit
 # NOTE: URLs hit the DEFAULT corpus (registry-first grade, currently G7 => 26pp);
 # the G8 29pp gate lives in T5 with explicitly pinned topics — different corpora, on purpose.
-# Usage: capture-baselines.sh [base-url]   (default http://localhost:8008/math/prototype/)
+# Usage: capture-baselines.sh [base-url]   (default http://localhost:8010/prototype/)
 # Browser: $CHROME_BIN, default chromium — snap chromium writes only $HOME-visible dirs, and
 # the baselines/ lane below is repo-relative, so outputs never touch the private /tmp.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-B="${1:-http://localhost:8008/math/prototype/}"
+B="${1:-http://localhost:8010/prototype/}"
 cd "$HERE/baselines"
 CH=("${CHROME_BIN:-chromium}" "--headless=new" --disable-gpu --hide-scrollbars --virtual-time-budget=25000)
 "${CH[@]}" --hide-scrollbars --window-size=1600,1500 --screenshot=light-1600.png      "$B?s=123456&n=5"
@@ -21,7 +21,7 @@ echo "baselines captured at $(date -Iseconds) — record the git SHA of the free
 
 # explicit-guard dark capture (NEW-7): full self-contained copy OUTSIDE the repo, assets rewritten
 # Vendored 2026-12-01: prototype source resolved repo-relative from this script
-# (this file lives at clients/math/tests/harness/; prototype is two levels up).
+# (this file lives at tests/harness/; prototype is two levels up).
 SRC_ROOT="$(cd "$HERE/../../prototype" && pwd)"
 SRC="$SRC_ROOT" python3 - <<'PY2'
 import urllib.request, re, shutil, os
