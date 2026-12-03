@@ -134,11 +134,11 @@ the design:
 
 ## 6. Decisions for the owner
 
-**A. Data format — keep JS-registering catalogs (`window.CURRICULUMS.push`, zero fetch,
-works from `file://` and the current loader unchanged) vs move to pure JSON + a fetch/
-manifest loader?** Recommendation: **keep JS wrapper, JSON inside** — one-line change per
-file, no loader rewrite, offline-safe, and the WordPress question is moot (client is
-pure HTML/WC).
+**A. Data format — RATIFIED by owner 2026-12-03: keep the JS wrapper**
+(`window.CURRICULUMS.push`), JSON-quiet inside: zero fetch, works from file://, the
+loader/registry unchanged, offline-safe, and (per the closed no-WordPress decision)
+no server-side consumer needs pure JSON. Content-ENGINE build step (tools/curriculum)
+emits this exact shape.
 
 **B. Licensing posture — RATIFIED by owner 2026-12-03.** Proceed on §5: our short labels +
 synthetic codes + node-id provenance; NO verbatim provincial prose ships (enforced by T18's
