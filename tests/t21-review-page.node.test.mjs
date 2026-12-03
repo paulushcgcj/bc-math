@@ -31,6 +31,7 @@ test('T21 runtime: r=1 renders the full review page', async () => {
   const blocks = (dom.match(/rv-block/g) || []).length;
   assert.equal(blocks, 13, 'one block per G7 topic');
   assert.ok(dom.includes('Try-one answers') && dom.includes('Adapted from the B.C.'), 'answer bank + attribution');
-  const plain = await dumpDom('s=1&n=1&r=1&topics=8:fr');
-  assert.ok(!plain.includes('rv-block'), 'G8 (no library yet): exercises untouched');
+  const g8 = await dumpDom('s=1&n=1&r=1&topics=8:fr');
+  assert.ok(g8.includes('rv-block'), 'G8 library now ships a review page too');
+  assert.ok(!g8.includes('Review text coming soon'), 'complete library: no placeholder leaks');
 });
