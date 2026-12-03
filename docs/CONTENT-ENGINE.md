@@ -140,10 +140,12 @@ manifest loader?** Recommendation: **keep JS wrapper, JSON inside** — one-line
 file, no loader rewrite, offline-safe, and the WordPress question is moot (client is
 pure HTML/WC).
 
-**B. Licensing posture** — proceed on §5 (our labels + provenance, no verbatim text,
-attribution footer)? Or do you want to pursue written provincial permission / request an
-OGL clarification before shipping real scope text? Recommendation: **proceed on §5**; it
-is safe for a personal-use prototype and honest.
+**B. Licensing posture — RATIFIED by owner 2026-12-03.** Proceed on §5: our short labels +
+synthetic codes + node-id provenance; NO verbatim provincial prose ships (enforced by T18's
+deterministic audit, which excludes non-shipping dirs and treats ≤4-word math terms as
+unprotectable); footer carries the adapted-from attribution. Pursuing written provincial
+permission / OGL clarification remains OPTIONAL before any commercial pivot (owner may
+revisit; engineering is audit-ready either way).
 
 **C. First authored grade** — the plan says G7 then G9 (the two grades adjacent to the
 existing G8). Confirm, or pick a different pilot (e.g. a secondary course) to prove the
