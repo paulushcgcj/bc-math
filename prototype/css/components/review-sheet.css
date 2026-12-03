@@ -13,22 +13,21 @@
 .rv-foot { margin-top: .75rem; font-size: .6875rem; opacity: .7; }
 
 @media screen {
-  .review-sheet { background: rgba(245, 243, 240, .6); border: 1px solid rgba(195, 198, 208, .5); border-radius: .5rem; padding: 1rem 1.25rem; }
-  .rv-answers { background: rgba(239, 238, 235, .8); }
+  .review-sheet { background: #f5f3f0; border: 1px solid #c3c6d0; border-radius: .5rem; padding: 1rem 1.25rem; }  /* light-only token tiers; dark mirrors ride theme.css §5 (attr.css discipline) */
+  .rv-answers { background: #EFEEEB; }
 }
 
 @media print {
   .review-sheet { columns: 2; column-gap: 8mm; break-after: page; background: none !important; border: none !important; padding: 0 !important; border-radius: 0 !important; }
-  .rv-title { columns: 1; column-span: all; font-size: 15pt !important; color: #0e3566 !important; }
-  .rv-block { break-inside: avoid; border-bottom-color: #d5d8de !important; }
-  .rv-h3 { font-size: 10.5pt !important; color: #111 !important; }
-  .rv-what, .rv-watch, .rv-q, .rv-steps li, .rv-a { font-size: 9pt !important; line-height: 1.45; color: #222 !important; }
+  .rv-title { columns: 1; column-span: all; font-size: 16pt !important; line-height: 1.2; color: #111 !important; }   /* style M3: print ink, no navy; S2: matches #ptitle hierarchy */
+  .rv-block { break-inside: avoid; border-bottom-color: #999 !important; }
+  .rv-h3 { font-size: 11pt !important; color: #111 !important; }
+  .rv-sub { display: none; }   /* title echo unnecessary on paper — topic name heads the block */
+  #out .rv-what, #out .rv-watch, #out .rv-q, #out .rv-steps li, #out .rv-a { font-size: 10pt !important; line-height: 1.45 !important; color: #111 !important; }  /* S1: #out prefix out-rides theme #out p (1,0,1); S2: prose floor 10pt, not label band */
   .rv-watch-label, .rv-tag { color: #555 !important; }
-  .rv-answers { break-inside: avoid; border: .75pt solid #999; }
-  .rv-ans-lines, .rv-ans-lines br { display: block; }
+  .rv-answers { break-inside: avoid; border: .75pt solid #999; background: none !important; }
+  #out .rv-ans-lines { color: #444 !important; font-size: 8pt !important; line-height: 1.5 !important; }   /* meta band */
+  .rv-ans-lines { padding-left: 1.1rem; }
   .rv-foot { columns: 1; column-span: all; }
-  .review-sheet, .rv-title, .rv-h3, .rv-what, .rv-watch, .rv-q, .rv-steps, .rv-steps li, .rv-a, .rv-answers, .rv-ans-lines, .rv-tag, .rv-watch-label, .rv-foot, .rv-foot span {
-    -webkit-print-color-adjust: exact; print-color-adjust: exact;
-  }
-  .rv-answers br + span, .rv-ans-lines { color: #444 !important; font-size: 8pt !important; }
+  review-sheet + .topic h2 { break-before: auto; }   /* S5: one page break between review and first topic on every engine */
 }

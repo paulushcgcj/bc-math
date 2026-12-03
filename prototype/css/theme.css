@@ -29,7 +29,7 @@ b,
 }
 
 /* ===== 1b. Web components base display (AM-7/WC-1 conventions (f)) ===== */
-:where(question-block, topic-section, practice-sheet, app-bar, seed-input, review-sheet, grade-rails, sheet-actions, theme-toggle, count-stepper, difficulty-segment, paper-options, paper-size, topic-multiselect) { display: block; }
+:where(question-block, topic-section, practice-sheet, app-bar, seed-input, review-sheet, guide-sheet, grade-rails, sheet-actions, theme-toggle, count-stepper, difficulty-segment, paper-options, paper-size, topic-multiselect) { display: block; }
 /* display:contents is forbidden inside #out (pagination semantics) — see plan 03 S0 (f) */
 
 /* ===== 2. KaTeX ===== */
@@ -257,6 +257,10 @@ svg.tri text {
   html:not([data-theme="light"]) .hover\:bg-surface-container-low:hover { background-color: #24272A; }
   html:not([data-theme="light"]) .hover\:text-on-surface:hover { color: #E6E8EB; }
   html:not([data-theme="light"]) topic-section .topic-ref a { color: #A7BFDB; }
+  html:not([data-theme="light"]) .review-sheet { background: #24272A; border-color: #3A3D42; }
+  html:not([data-theme="light"]) .rv-answers { background: #303338; }
+  html:not([data-theme="light"]) .rv-block { border-bottom-color: #3A3D42; }
+  html:not([data-theme="light"]) .guide-sheet { background: #24272A; border-color: #3A3D42; }
 html:not([data-theme="light"]) .thm { border-color: #3A3D42; background: #24272A; }
   html:not([data-theme="light"]) .shadow-xl, html:not([data-theme="light"]) .shadow-sm { box-shadow: 0 0 0 1px #2C2F34; }
   html:not([data-theme="light"]) .thm label:has(input:checked) { background: #232F3E; color: #B0C6E1; box-shadow: inset 0 0 0 1.5px #B0CAE9; }
@@ -294,6 +298,10 @@ html:not([data-theme="light"]) .thm { border-color: #3A3D42; background: #24272A
   html[data-theme="dark"] .hover\:bg-surface-container-low:hover { background-color: #24272A; }
   html[data-theme="dark"] .hover\:text-on-surface:hover { color: #E6E8EB; }
   html[data-theme="dark"] topic-section .topic-ref a { color: #A7BFDB; }
+  html[data-theme="dark"] .review-sheet { background: #24272A; border-color: #3A3D42; }
+  html[data-theme="dark"] .rv-answers { background: #303338; }
+  html[data-theme="dark"] .rv-block { border-bottom-color: #3A3D42; }
+  html[data-theme="dark"] .guide-sheet { background: #24272A; border-color: #3A3D42; }
 html[data-theme="dark"] .thm { border-color: #3A3D42; background: #24272A; }
   html[data-theme="dark"] .shadow-xl, html[data-theme="dark"] .shadow-sm { box-shadow: 0 0 0 1px #2C2F34; }
   html[data-theme="dark"] .thm label:has(input:checked) { background: #232F3E; color: #B0C6E1; box-shadow: inset 0 0 0 1.5px #B0CAE9; }

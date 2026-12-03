@@ -21,6 +21,7 @@ import './components/grade-rails.js';
 import './components/topic-multiselect.js';
 import './components/topic-section.js';
 import './components/review-sheet.js';
+import './components/guide-sheet.js';
 
 const MIN_Q = 1, MAX_Q = 12;
 function clampCount(raw){const n=Number(raw);return Math.min(MAX_Q,Math.max(MIN_Q,raw!==null&&Number.isFinite(n)?Math.round(n):5));}
@@ -33,6 +34,7 @@ const state = {
   count: clampCount(query.get('n')),
   answers: query.get('a') === '1',
   review: query.get('r') === null ? null : query.get('r') === '1',  // null = defer to stored config at boot
+  guide: query.get('g') === null ? null : query.get('g') === '1',
   grid: query.get('grid') !== '0',
   paper: query.get('p') === 'a4' ? 'a4' : 'letter',   // refined in boot (storage ladder)
   header: query.get('h') !== '0',
@@ -59,7 +61,6 @@ const els = (function () {   // S6: property-getter bus — every lookup resolve
     get countStepper() { return document.querySelector('count-stepper'); },
     get diffSeg() { return document.querySelector('difficulty-segment'); },
     get paperOptions() { return document.querySelector('paper-options'); },
-    get reviewSheets() { return document.querySelectorAll('review-sheet'); },
     get paperSize() { return document.querySelector('paper-size'); },
     get sheetActions() { return document.querySelector('sheet-actions'); },
     get seedInput() { return document.querySelector('seed-input'); },
@@ -116,7 +117,7 @@ function syncBadges(totalQuestions, totalMarks) {
 function syncChrome() {
   document.body.classList.toggle('no-header', !state.header);
   document.body.classList.toggle('key', state.answers);
-  if (els.paperOptions) els.paperOptions.values = { header: state.header, grid: state.grid, answers: state.answers, review: state.review === true };  // silent paint (purity)
+  if (els.paperOptions) els.paperOptions.values = { header: state.header, grid: state.grid, answers: state.answers, review: state.review === true, guide: state.guide === true };  // silent paint (purity)
 }
 
 /* ===== generation ===== */
@@ -168,19 +169,35 @@ function generate() {
     }
   }
   if (state.review && sections.length) {
-    const entries = [];
+    const bag = window.MATHREVIEWS || {};
+    const found = [];
     for (const sec of sections) {
       const dd = sec.data; if (!dd) continue;
-      const bag = window.MATHREVIEWS || {};
       const lib = bag['G' + dd.grade] || bag[String(dd.grade)];
-      entries.push({ n: dd.topic.n, review: lib && dd.topic.code ? lib[dd.topic.code] : null });
+      if (!lib) continue;
+      // goldfish M2: compound codes (sv = 'LS-G8-GM-01/03') resolve per segment;
+      // topics sharing one standard (fr/oo = CF-01) MERGE into a single block —
+      // no duplicated titles, no double answers, no placeholder leakage: entries
+      // with no review are DROPPED here, never printed as apologies.
+      for (const code of String(dd.topic.code || '').split('/')) {
+        const rv = lib[code];
+        if (!rv) continue;
+        const prev = found.find((f) => f.review === rv && f.grade === dd.grade);
+        if (prev) { if (!prev.names.includes(dd.topic.n)) prev.names.push(dd.topic.n); }
+        else found.push({ names: [dd.topic.n], review: rv, grade: dd.grade });
+      }
     }
-    if (entries.some((en) => en.review)) {   // no library for the grade (yet) => no page, no apologies on paper
+    if (found.length) {
+      const entries = found.map((f) => ({ n: f.names.join(' + '), review: f.review }));
       const rs = document.createElement('review-sheet');
-      const grades = [...new Set(sections.map((s) => s.data && s.data.grade).filter((x) => x != null))];
+      const grades = [...new Set(found.map((f) => f.grade))];
       rs.data = { grade: grades.map((g) => (String(g) === 'K' ? 'K' : 'Grade ' + g)).join(' + '), title: (document.getElementById('ptitle') || {}).textContent || 'Math Practice', entries, sheetId };
       sections.unshift(rs);
     }
+  }
+  if (state.guide) {
+    const gs = document.createElement('guide-sheet');
+    sections.push(gs);
   }
   els.out.replaceChildren(...sections);
   if (els.sheet) els.sheet.mode = state.answers ? 'key' : 'student';  // WC-3a: mode is component state; sheet-band.css owns the rules
@@ -191,7 +208,7 @@ function generate() {
   syncBadges(n, marks);
   syncUrl();
 }
-function syncUrl(){const p=new URLSearchParams();p.set('s',String(state.seed));p.set('n',String(state.count));p.set('d',String(state.difficulty));p.set('a',state.answers?'1':'0');p.set('r',state.review?'1':'0');p.set('grid',state.grid?'1':'0');p.set('h',state.header?'1':'0');p.set('p',String(state.paper));p.set('topics',[...state.selectedTopics].join(','));history.replaceState(null,'',`${location.pathname}?${p.toString()}`);}
+function syncUrl(){const p=new URLSearchParams();p.set('s',String(state.seed));p.set('n',String(state.count));p.set('d',String(state.difficulty));p.set('a',state.answers?'1':'0');p.set('r',state.review?'1':'0');p.set('g',state.guide?'1':'0');p.set('grid',state.grid?'1':'0');p.set('h',state.header?'1':'0');p.set('p',String(state.paper));p.set('topics',[...state.selectedTopics].join(','));history.replaceState(null,'',`${location.pathname}?${p.toString()}`);}
 
 
 /* ===== wiring ===== */
@@ -203,8 +220,11 @@ function bindRail() {
     const gridChanged = v.grid !== state.grid;
     const answersChanged = v.answers !== state.answers;
     const reviewChanged = v.review !== state.review;
-    state.header = v.header; state.grid = v.grid; state.answers = v.answers; state.review = v.review;
+    state.header = v.header; state.grid = v.grid; state.answers = v.answers; state.review = v.review; state.guide = v.guide;
+    if (guideChanged) { syncChrome(); generate(); }
     if (reviewChanged) { try { localStorage.setItem('mw-review', v.review ? '1' : '0'); } catch (_) {} }   // parent preference = config class
+    const guideChanged = v.guide !== state.guide;
+    if (guideChanged) { try { localStorage.setItem('mw-guide', v.guide ? '1' : '0'); } catch (_) {} }
     if (gridChanged) generate();
     else if (answersChanged || reviewChanged) { syncChrome(); generate(); }
     else syncChrome();
@@ -226,6 +246,18 @@ function bindRail() {
   els.paperSize.addEventListener('paper-change', (e) => { state.paper = e.detail.value; syncPaper(); syncUrl(); });  // repagination is print-native: no regen needed
   els.sheetActions.addEventListener('generate-request', () => { state.seed = rollSeed(); els.seedInput.value = state.seed; generate(); });
   els.seedInput.addEventListener('seed-change', (e) => { state.seed = +e.detail.value; generate(); });   // PLAN 17.1: typing/rolling a seed IS 'give me this sheet' (explicit regen, AM-1 exception class)
+  const hb = $id('marks-help-btn');
+  if (hb) {
+    const close = () => { $id('marks-help-tip').classList.add('hidden'); hb.setAttribute('aria-expanded', 'false'); };
+    hb.addEventListener('click', () => {
+      const open = hb.getAttribute('aria-expanded') === 'true';
+      if (open) close();
+      else { $id('marks-help-tip').classList.remove('hidden'); hb.setAttribute('aria-expanded', 'true'); }
+    });
+    hb.addEventListener('keydown', (e) => { if (e.key === 'Escape') { close(); hb.focus(); } });
+    document.addEventListener('click', (e) => { if (!e.composedPath().includes(hb) && hb.getAttribute('aria-expanded') === 'true') close(); });
+    hb.addEventListener('blur', () => setTimeout(() => { if (!hb.matches(':hover')) close(); }, 150));   // hover-intent grace so the tip is readable
+  }
   const doPrint = () => { if (!els.out.children.length) generate(); window.print(); };
   els.sheetActions.addEventListener('print-request', doPrint);
   $id('load-data-btn').addEventListener('click', () => els.file.click());
@@ -283,12 +315,12 @@ function boot() {
   refreshTopics();
   bindRail();
   if (state.review === null) { try { state.review = localStorage.getItem('mw-review') === '1'; } catch (_) { state.review = false; } }   // URL > mw-review > off
+  if (state.guide === null) { try { state.guide = localStorage.getItem('mw-guide') === '1'; } catch (_) { state.guide = false; } }
   if (query.get('p') === null) state.paper = els.paperSize.value;   // storage ladder
   els.paperSize.value = state.paper;                                          // URL wins; never persists
   syncPaper();
   if (state.seed == null) state.seed = rollSeed();
   els.seedInput.value = state.seed;
-  els.paperOptions.values = { header: state.header, grid: state.grid, answers: state.answers };
   syncChrome();
   syncBadges(null, null);
   generate();

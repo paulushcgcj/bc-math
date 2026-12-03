@@ -1,0 +1,19 @@
+/* css/components/guide-sheet.css — the Parent Guide page (g=1). Screen: same card
+   rhythm as the review sheet (shared tiers; dark mirrors ride theme.css §5).
+   Print: last page, two columns, ink-only, no fills, break-before page so it never
+   eats an exercise page. */
+.guide-sheet { display: block; }
+.gv-h3 { margin-top: .5rem; }
+.gv-body { opacity: .85; }
+@media screen {
+  .guide-sheet { background: #f5f3f0; border: 1px solid #c3c6d0; border-radius: .5rem; padding: 1rem 1.25rem; }  /* light-only token tiers; §5 mirrors below */
+}
+@media print {
+  .guide-sheet { columns: 2; column-gap: 8mm; break-before: page; background: none !important; border: none !important; padding: 0 !important; border-radius: 0 !important; }
+  .gv-title { columns: 1; column-span: all; font-size: 16pt !important; color: #111 !important; margin-bottom: 2mm; }
+  .gv-block { break-inside: avoid; padding-bottom: 1.5mm; }
+  #out .gv-h3 { font-size: 11pt !important; color: #111 !important; }
+  #out .gv-body { font-size: 10pt !important; line-height: 1.45 !important; color: #111 !important; }
+  .gv-foot { columns: 1; column-span: all; margin-top: 2mm; }
+  #out .gv-foot span { font-size: 8pt !important; color: #555 !important; }
+}

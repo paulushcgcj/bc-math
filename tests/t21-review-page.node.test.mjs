@@ -13,14 +13,14 @@ test('T21 review library + wrapper: JSON is the source, JS the shipped artifact'
 test('T21 component: payload-only, graceful missing entry, upgrade-race guard', async () => {
   const ce = await fetchText('js/components/review-sheet.js');
   assert.ok(!ce.includes('loadCatalogs') && !ce.includes('MATHREVIEWS['), 'no catalog lookup inside the component');
-  assert.ok(ce.includes('Review text coming soon'), 'per-entry fallback exists');
+  assert.ok(!ce.includes('coming soon'), 'no apology strings in the component (entries filtered upstream)');
   assert.match(ce, /connectedCallback\(\) \{[\s\S]*?this\.__d && !this\.childElementCount[\s\S]*?render\(\)/, 'pre-upgrade data guard (the import-race bug class)');
 });
 
 test('T21 controller policies: r param, silent skip without library, regen on toggle, storage', async () => {
   const app = await fetchText('js/app.js');
   assert.match(app, /review: query\.get\('r'\) === null \? null : query\.get\('r'\) === '1'/, 'URL-first tri-state');
-  assert.match(app, /entries\.some\(\(en\) => en\.review\)/, 'no library => no page (G8 measured: 4pp unchanged)');
+  assert.match(app, /if \(found\.length\)/, 'no reviews found => no page; entries with null review are dropped before render');
   assert.match(app, /answersChanged \|\| reviewChanged/, 'review toggle regenerates (content change, AM-1-legal)');
   assert.match(app, /localStorage\.setItem\('mw-review'/, 'parent preference persists');
   assert.match(app, /p\.set\('r',state\.review\?'1':'0'\)/, 'deep-linkable');
@@ -34,4 +34,34 @@ test('T21 runtime: r=1 renders the full review page', async () => {
   const g8 = await dumpDom('s=1&n=1&r=1&topics=8:fr');
   assert.ok(g8.includes('rv-block'), 'G8 library now ships a review page too');
   assert.ok(!g8.includes('Review text coming soon'), 'complete library: no placeholder leaks');
+});
+
+test('T21 style guards: §5 mirrors value-identical in BOTH blocks; print palette has no non-print inks', async () => {
+  const theme = await fetchText('css/theme.css');
+  const sys = theme.match(/html:not\(\[data-theme="light"\]\) \.review-sheet \{ background: #24272A; border-color: #3A3D42; \}/);
+  const exp = theme.match(/html\[data-theme="dark"\] \.review-sheet \{ background: #24272A; border-color: #3A3D42; \}/);
+  assert.ok(sys && exp, 'review-card dark mirrors present in both §5 blocks, identical values');
+  assert.ok(theme.includes('html[data-theme="dark"] .rv-answers { background: #303338; }'), 'answers panel mirror tier');
+  const css = await fetchText('css/components/review-sheet.css');
+  assert.ok(!/#0e3566/.test(css) && !/#d5d8de/.test(css), 'no navy/unknown-hex on print');
+  assert.ok(css.includes('review-sheet + .topic h2 { break-before: auto; }'), 'single page break, all engines');
+  assert.ok(!css.includes('print-color-adjust'), 'no exact-fill gun (DESIGN print §5)');
+});
+
+test('T21 fourth option row is a real labeled row (M1 guard, byte-pattern of siblings)', async () => {
+  const ce = await fetchText('js/components/paper-options.js');
+  assert.ok(ce.includes('<span\n                class="font-body-md text-body-md text-on-surface">Add Topic Review Page</span><input type="checkbox"\n                id="opt-review"'), 'row-4 follows the exact sibling label/span/input pattern');
+  assert.ok((ce.match(/<label class="flex items-center justify-between/g) || []).length >= 4, 'review row is a real labeled row like its siblings');
+});
+
+test('T21 DOM order + content pinning (goldfish N7)', async () => {
+  const dom = await dumpDom('s=123456&n=2&r=1&topics=7:rel,7:facts');
+  assert.ok(dom.indexOf('<review-sheet') < dom.indexOf('<topic-section'), 'review page BEFORE exercises in DOM order');
+  assert.ok(dom.includes('three outfits') || dom.includes('one value in three'), 'actual G7 review prose pinned in DOM (NU-01 voice)');
+  assert.ok(!dom.includes('coming soon'), 'no apology strings ever print');
+});
+
+test('T21 print serif (style S3): body font rule now !important in print.css', async () => {
+  const pc = await fetchText('css/print.css');
+  assert.ok(pc.includes('Georgia, serif !important'), 'print body resolves to serif against the utility class');
 });

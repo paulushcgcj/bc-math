@@ -20,7 +20,7 @@
   }
 
   body {
-    font-family: "Liberation Serif", "Times New Roman", Georgia, serif;
+    font-family: "Liberation Serif", "Times New Roman", Georgia, serif !important;   /* S3: beat the body class utility (0,1,0) — print voice is serif */
     font-size: 12pt;
     line-height: 1.5;
   }

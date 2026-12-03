@@ -36,6 +36,7 @@
     <link rel="stylesheet" href="css/components/topic-multiselect.css">
     <link rel="stylesheet" href="css/components/topic-section.css">
     <link rel="stylesheet" href="css/components/review-sheet.css">
+    <link rel="stylesheet" href="css/components/guide-sheet.css">
 </head>
 
 <body class="bg-surface font-body-md text-body-md text-on-surface">
@@ -99,6 +100,10 @@
                 questions</span>
               <span class="font-label-sm text-label-sm text-on-surface-variant">Score: <b id="ptot"
                   class="text-on-surface">0</b> marks</span>
+              <span class="relative inline-flex">
+                <button type="button" id="marks-help-btn" class="ml-8 font-label-sm text-label-sm text-primary underline decoration-dotted underline-offset-2" aria-expanded="false" aria-describedby="marks-help-tip">What do “marks” mean?</button>
+                <span id="marks-help-tip" role="tooltip" class="hidden absolute right-0 top-7 z-40 w-72 bg-surface-container-lowest border border-outline-variant rounded-lg p-space-sm shadow-xl font-body-sm text-body-sm text-on-surface-variant">Every question shows its point value — <b>[2 marks]</b> means it counts 2 points. The sheet’s Score at the top is the sum of all question marks, so grading one question at a time still adds up. Harder questions may be worth more than 2.</span>
+              </span>
             </div>
           </div>
 

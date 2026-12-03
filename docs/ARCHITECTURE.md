@@ -16,10 +16,10 @@ apply. Recorded in `docs/PLAN.md` §16. Served by Caddy at
 
 ## 1. Component map
 
-Twelve light-DOM custom elements, one file each in `prototype/js/components/`, imported by
+Fifteen light-DOM custom elements, one file each in `prototype/js/components/`, imported by
 `prototype/js/app.js` (question-block arrives transitively via topic-section.js; import
 order = upgrade order, §2.5). State flows **down through properties**, never attributes;
-results flow **up as bubbling CustomEvents**. All persisted state lives in exactly four
+results flow **up as bubbling CustomEvents**. All persisted state lives in exactly six
 `localStorage` keys (§2.7); sheet-content settings live in the URL only.
 
 | Element | File | Inputs (properties / attrs) | Events out | localStorage | CSS/DOM hooks it must preserve |
@@ -36,13 +36,15 @@ results flow **up as bubbling CustomEvents**. All persisted state lives in exact
 | `<grade-rails>` | grade-rails.js | `.data` = **registry()** rows (§17.7; keeps current pick else first; `templateCount===0` labels "— no questions yet") | `grade-change` `{grade}` (single) | — (grade lives in URL `topics=` prefix) | `<select id="grade-select">` + healed `label[for]`; `#grade-hint` aria-live; `#load-data-btn`→`#file` glue |
 | `<topic-multiselect>` | topic-multiselect.js | `.rows` = `[{key,name,variants,selected}]` (§17.4 dropdown: collapsed panel, live "N of M" summary; catalog knowledge stays controller-side) | `topic-toggle` `{key}`, `topics-select` `{mode}` | — | `#tps` panel (hidden until open), `#tp-trigger` aria-expanded/controls, `.topic-btn` rows verbatim, `#tp-summary` | `#tps`, `.topic-btn`, `[data-tp]` (§3 `#tps .topic-btn` spacing, §4b tool hit areas); focus restored across repaints |
 | `<sheet-actions>` | sheet-actions.js | — (stateless) | `generate-request`, `print-request` | — | ids `#generate-btn`, `#print-btn` (D6); NESTS `<seed-input>` (3rd nesting precedent) |
+| `<review-sheet>` | review-sheet.js | `.data` = `{grade,title,entries:[{n,review}],sheetId}` (entries pre-filtered by controller; nulls never printed) | — | — | `rv-*` classes (own CSS file; §5 dark mirrors), ordered answer bank matches block numbering |
+| `<guide-sheet>` | guide-sheet.js | — (static Parent Guide prose owned in-file; content/guides stay component copy, not curriculum JSON) | — (printed page, no events) | `mw-guide` (controller) | `gv-*` classes, own CSS, print 2-col LAST page; g= URL param |
 | `<seed-input>` | seed-input.js | `.value` (digits 1–999999; attr-mirrored paint) — **never persists**: seed is content identity, `?s=` owns it | `seed-change` `{value,rerolled?}` on commit (Enter/blur/reroll; invalid input reverts, no fire) | — | `#seed-value` (pattern/maxlength 6), `#seed-reroll` (aria-label), `#seed-help` |
 
 Deliberately **not** components: the live-sheet toolbar bar (static markup with
 `role=status`/`aria-live`, index.html:74 — the planned `<sheet-toolbar>` never shipped; its
 tag still sits in the §1b registry), the `#idfoot` footer (zero behavior; wrapping it would
 be scope theater per plan 03 ledger), and the main/aside layout wrappers. The
-`:where(...){display:block}` registry, `css/theme.css` §1b, lists **13** tags — the 12 above
+`:where(...){display:block} registry, `css/theme.css` §1b, lists **15** tags — the 15 shipped above
 plus the reserved `sheet-toolbar`. `#difficulty-group` (index.html:55) is a dead id kept as
 markup anchor (0 refs; probes 2026-12-01).
 
@@ -58,7 +60,7 @@ Each doctrine with its why, and where it is enforced.
 | 2.4 | **Light-DOM vanilla custom elements, no shadow DOM.** | (a) Tailwind utilities are global — a shadow root never sees them (the AM-8 compiled sheet changed nothing here); (b) dark theming is outside-in utility-class override (§5) — shadow would duplicate the theme per root; (c) print is document-level choreography (`@page`, structural flattening) that shadow roots sever. Re-entry trigger per component is recorded in plan D1/AM-2. | plan 02-decisions D1 + tailwind-shadow-chat.md; all 12 components render into light DOM |
 | 2.5 | **Nested components; upgrade order = import order.** `<paper-size>` inside `<paper-options>`, `<theme-toggle>` inside `<app-bar>`, `<question-block>` self-imported by `<topic-section>`. The child's module must be imported (or self-imported) before the parent renders it via innerHTML, so the child hydrates SYNCHRONOUSLY as the parent's markup lands. | A later `define()` would still upgrade the created child, but only as a decoupled async surprise — parent code that touches the child right after rendering would race it. Import ordering is the only hydration guarantee; there is no manifest. | app.js:10-20 import list (paper-size before paper-options, theme-toggle before app-bar); topic-section.js imports question-block.js |
 | 2.6 | **S6 getter bus.** `els` in app.js is an object of 20 live getters; `$id` warns `'[els] missing id: …'` on a miss. | A snapshot map goes stale the moment a slice moves an id — the badge-drop regression this replaces. Live getters make stale refs structurally impossible and a missing id a loud wiring bug, not a silent null. | app.js:40-65; T14 (getter-based, loud-null, registry completeness vs usage) |
-| 2.7 | **Storage is exactly four keys; URL is the sheet-content store.** Device prefs: `mw-theme`, `mw-difficulty`, `mw-count`, `mw-paper` (each owned by its component via a `storage-key` attr default). Sheet content: URL params `s,n,d,a,grid,h,p,topics` — `paper-options` deliberately keeps no localStorage because deep-link reproducibility beats device storage for sheet settings. | One browser-prefs surface, one shareable-state surface; a fifth key or an unpersisted device pref breaks the ratified contract (WC-R9 lineage). | index.html:19 (`mw-theme` pre-paint), component `#key` getters, app.js `syncUrl` (writes all 8 params after every generate) |
+| 2.7 | **Storage is exactly five keys; URL is the sheet-content store.** Device prefs: `mw-theme`, `mw-difficulty`, `mw-count`, `mw-paper`, `mw-review`, `mw-guide` (each read/written by the CONTROLLER; the first four are owned by their component via a `storage-key` attr default). Sheet content: URL params `s,n,d,a,grid,h,p,r,g,topics` — `paper-options` holds no storage for header/grid/answers (URL owns them); the ONE exception is `r`/`mw-review`, ratified with S-G: the review page is a parent preference (config class), persisted by the controller while the component stays pure. | One browser-prefs surface, one shareable-state surface; a seventh key, or persisting header/grid/answers to storage, breaks the ratified contract (WC-R9 lineage). | index.html:19 (`mw-theme` pre-paint), component `#key` getters, app.js `syncUrl` (writes all 10 params after every generate) |
 
 ### AM-1 deferred-regeneration policy
 
@@ -120,7 +122,7 @@ aside.no-print
 
 ## 5. Styling layers (AM-9)
 
-Load order in index.html: `tailwind.css → theme.css → print.css → components/attribution.css → components/sheet-band.css → components/topic-multiselect.css` (component file last so its `[data-print]` claims resolve).
+Load order in index.html: `tailwind.css → theme.css → print.css → components/attribution.css → components/sheet-band.css → components/topic-multiselect.css → components/topic-section.css → components/review-sheet.css → components/guide-sheet.css` (component files link last, in DOM-ownership order) (component file last so its `[data-print]` claims resolve).
 
 | File | Owns | Notes |
 |---|---|---|
@@ -207,7 +209,7 @@ and record the sha in `baselines/`.
 
 | Item | Status | Effect when done / notes |
 |---|---|---|
-| favicon / OG tags / `<noscript>` | deferred | head metadata is minimal by design (index.html head) | — DONE 2026-12-01 (icons/, navy sigma tile; OG + noscript still open)
+| favicon ✅ · OG ✅ · noscript ✅ | DONE 2026-12-03 | icons/, navy sigma tile; og/ cards (validated); noscript card; hover-CDP probe still open |
 | ✅ vendored woff2-only 2026-12-03 (vendor/katex/, zero CDN refs) | deferred | KaTeX 0.19.1 is CDN today; `TEX()` HTML fallbacks (`fr/pw/rt`) keep sheets readable when it fails |
 | ✅ done 2026-12-03 — §8 armor deleted with it type tokens | deferred | move `tw-config.js` fontSize tokens to rem → deletes theme.css §8 (the WCAG 1.4.4 resize patch; AM-9 correction: it is NOT "cascade armor") |
 | A4 design QA | in flight | `<paper-size>` ships the `@page` size+margins control (per-format gutters landed `97a2504`: A4 15mm side, 180mm writing measure invariant); remaining A4 typography review tracked by design-specialist (`90-evidence/a4-print-qa.md` lane) |
