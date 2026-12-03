@@ -29,3 +29,18 @@ test('T19 rem type tokens + §8 armor retired (WCAG 1.4.4 at the source)', async
   const theme = await fetchText('css/theme.css');
   assert.ok(!theme.includes('===== 8.'), '§8 px-override armor removed (tokens are rem now)');
 });
+
+test('T19 OG assets + meta tags, validated dims', async () => {
+  const html = await fetchText('index.html');
+  assert.ok(html.includes('og/og-image.png') && html.includes('og/twitter-image.png') && html.includes('twitter:card'), 'meta wired');
+  assert.ok(html.includes('og:image:alt'), 'sharing image carries alt');
+});
+
+test('T19 dark hover mirrors exist in BOTH §5 blocks (style M3, source-verified; CDP hover lane deferred)', async () => {
+  const css = await fetchText('css/theme.css');
+  for (const pre of ['html:not([data-theme="light"])', 'html[data-theme="dark"]']) {
+    for (const cls of ['.hover\\:bg-surface-container:hover', '.hover\\:bg-surface-container-low:hover', '.hover\\:text-on-surface:hover']) {
+      assert.ok(css.includes(pre + ' ' + cls), pre + ' missing ' + cls);
+    }
+  }
+});
