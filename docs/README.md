@@ -143,6 +143,6 @@ Pipeline spec: **[CONTENT-ENGINE.md](CONTENT-ENGINE.md)**.
 
 ---
 
-*Built by a parent, for parents — and offered upward in the hope that a ministry finds it worth
-adopting. If you're from the Ministry: thank you for reading this far; the demo deck lives in
-`../presentation/` and every claim in it is backed by this repo.*
+*Built by a public servant (CITZ), for parents — and offered across the house in the hope that
+the Ministry of Education finds it worth adopting. If that's you: thank you for reading this far;
+the deck lives in `../presentation/` and every claim in it is backed by this repo.*
