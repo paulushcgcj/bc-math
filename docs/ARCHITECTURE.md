@@ -31,7 +31,7 @@ results flow **up as bubbling CustomEvents**. All persisted state lives in exact
 | `<theme-toggle>` | theme-toggle.js | `.value` (`auto`\|`light`\|`dark`); `storage-key` attr | `theme-change` `{value}` (+ native radio `change` bubbles) | `mw-theme` (shared with head pre-paint script, index.html:19) | host carries old `thm` class + `role=radiogroup` (theme §3/§4b/§5 `.thm` rules); writes `html[data-theme]` (§5 hooks) |
 | `<count-stepper>` | count-stepper.js | `.value` (clamps 1–12 here); `storage-key` attr | `change` `{value}` | `mw-count` | ids `#cnt`, `#inc-questions`, `#dec-questions`, `#question-count-display` (§4b hit targets, focus CSS) |
 | `<app-bar>` | app-bar.js | — (since §17.5: no state, no events) | — | — | inner `<header class="no-print …">` (print chrome kill); brand + `<theme-toggle>` placement only (tabs + `#print-top` REMOVED as duplicates) |
-| `<paper-options>` | paper-options.js | `.values` = `{header,grid,answers}` (silent paint); static `IDS` | `options-change` `{header,grid,answers}` | — (URL is its storage: `?h= ?grid= ?a=`) | ids `#opt-header/#opt-grid/#opt-answers` (§4b `label:has(> input[id^="opt-"])`; test hooks) |
+| `<paper-options>` | paper-options.js | `.values` = `{header,grid,answers,review,guide}` (silent paint); static `IDS` (5) | `options-change` `{header,grid,answers,review,guide}` | URL for h/grid/a; controller persists `mw-review`/`mw-guide` (parent prefs) | ids `#opt-header/#opt-grid/#opt-answers/#opt-review/#opt-guide` (§4b `label:has(> input[id^="opt-"])`; five uniform label rows — M1 guard in T22) |
 | `<paper-size>` | paper-size.js (nested in paper-options) | `.value` (`letter`\|`a4`); `storage-key` attr (set by the paper-options template: `mw-paper`) | `paper-change` `{value}` | `mw-paper` | injects one `<style id="page-size-style">` block (`@media print { @page { size: …; margin: … } }`, per-format `MARGIN` letter 19/18/20 · a4 19/15/20 — A4 narrows the gutter, never rescales the grid, per DESIGN.md); cascades over print.css's Letter default; `.paper-btn` classes reuse the difficulty-segment primitive |
 | `<grade-rails>` | grade-rails.js | `.data` = **registry()** rows (§17.7; keeps current pick else first; `templateCount===0` labels "— no questions yet") | `grade-change` `{grade}` (single) | — (grade lives in URL `topics=` prefix) | `<select id="grade-select">` + healed `label[for]`; `#grade-hint` aria-live; `#load-data-btn`→`#file` glue |
 | `<topic-multiselect>` | topic-multiselect.js | `.rows` = `[{key,name,variants,selected}]` (§17.4 dropdown: collapsed panel, live "N of M" summary; catalog knowledge stays controller-side) | `topic-toggle` `{key}`, `topics-select` `{mode}` | — | `#tps` panel (hidden until open), `#tp-trigger` aria-expanded/controls, `.topic-btn` rows verbatim, `#tp-summary` | `#tps`, `.topic-btn`, `[data-tp]` (§3 `#tps .topic-btn` spacing, §4b tool hit areas); focus restored across repaints |
@@ -98,6 +98,7 @@ Content tree (rendered per generate):
 
 ```
 #out                                  (app.js: els.out.replaceChildren)
+├─ <review-sheet>     OPT-IN (r=1) first child of #out: 2-col prose, worked example side-rule, answer bank (numbered in BLOCK order)
 └─ <topic-section class="topic …">    per selected topic (controller stamps host class)
    ├─ h2  [span.gt? · span topic-name]
    ├─ ol.qgrid role=list start=first-n
@@ -106,6 +107,8 @@ Content tree (rendered per generate):
    │       ├─ .space[data-grid=1|0]        student mode only
    │       └─ .sol (steps + answer chip)   key mode only
    └─ .topic-foot (curriculum line · Sheet #)
+    (each .topic gains the curriculum-ref row · S-F)
+<guide-sheet> after #out — OPT-IN (g=1) Parent Guide, printed LAST, break-before page
 ```
 
 Controls tree (static hosts in index.html; components render their content at upgrade):
@@ -122,7 +125,7 @@ aside.no-print
 
 ## 5. Styling layers (AM-9)
 
-Load order in index.html: `tailwind.css → theme.css → print.css → components/attribution.css → components/sheet-band.css → components/topic-multiselect.css → components/topic-section.css → components/review-sheet.css → components/guide-sheet.css` (component files link last, in DOM-ownership order) (component file last so its `[data-print]` claims resolve).
+Load order in index.html: `tailwind.css → theme.css → print.css → components/attribution.css → components/sheet-band.css → components/topic-multiselect.css → components/topic-section.css → components/review-sheet.css → components/guide-sheet.css → components/practice-sheet.css` (component files link last, in DOM-ownership order; sheet-band after print.css so its `[data-print]` claims resolve).
 
 | File | Owns | Notes |
 |---|---|---|
