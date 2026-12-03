@@ -8,7 +8,7 @@ export const GRID_STYLE =
   'background-image: linear-gradient(to right, var(--ws-grid, rgba(195,198,208,0.25)) 1px, transparent 1px), linear-gradient(to bottom, var(--ws-grid, rgba(195,198,208,0.25)) 1px, transparent 1px); background-size: 16px 16px;';
 
 export class QuestionBlock extends HTMLElement {
-  /** @type {{n:number,text:string,marks:number,steps:string[],answer:string,grid:boolean,keyMode:boolean}} */
+  /** @type {{n:number,text:string,marks:number,steps:string[],answer:string,grid:boolean,keyMode:boolean,tier?:number}} */
   set data(d) { this.__d = d; this.render(); }
   get data() { return this.__d; }
 
@@ -29,7 +29,7 @@ export class QuestionBlock extends HTMLElement {
 <span class="font-label-lg text-label-lg text-primary w-6 shrink-0">${d.n}.</span>
 <p class="font-body-lg text-body-lg text-on-surface">${d.text}</p>
 </div>
-<span class="marks font-label-sm text-label-sm text-on-surface-variant shrink-0">[${d.marks} mark${d.marks > 1 ? 's' : ''}]</span>
+<span class="marks font-label-sm text-label-sm text-on-surface-variant shrink-0">[${d.marks} mark${d.marks > 1 ? 's' : ''}]</span>${d.tier >= 3 ? `<span class="stars" role="img" aria-label="Boss question, three stars">★★★</span>` : d.tier === 2 ? `<span class="stars" role="img" aria-label="Spicy question, two stars">★★</span>` : ''}
 </div>
 ${box}
 ${sol}`;

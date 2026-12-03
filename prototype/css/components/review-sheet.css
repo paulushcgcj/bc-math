@@ -18,16 +18,22 @@
 }
 
 @media print {
-  .review-sheet { columns: 2; column-gap: 8mm; break-after: page; background: none !important; border: none !important; padding: 0 !important; border-radius: 0 !important; }
-  .rv-title { columns: 1; column-span: all; font-size: 16pt !important; line-height: 1.2; color: #111 !important; }   /* style M3: print ink, no navy; S2: matches #ptitle hierarchy */
-  .rv-block { break-inside: avoid; border-bottom-color: #999 !important; }
-  .rv-h3 { font-size: 11pt !important; color: #111 !important; }
+  .review-sheet { columns: 2; column-gap: 11mm; break-after: page; background: none !important; border: none !important; padding: 0 !important; border-radius: 0 !important; }
+  .rv-title { columns: 1; column-span: all; font-size: 16pt !important; line-height: 1.2; color: #111 !important; margin-bottom: 4mm; }   /* style: print ink, no navy */
+  .rv-block { break-inside: avoid; margin-bottom: 4.5mm; }   /* preflight zeroed all margins — the river was born here */
+  .rv-h3 { font-size: 11.5pt !important; color: #111 !important; margin-bottom: 1mm; }
   .rv-sub { display: none; }   /* title echo unnecessary on paper — topic name heads the block */
-  #out .rv-what, #out .rv-watch, #out .rv-q, #out .rv-steps li, #out .rv-a { font-size: 10pt !important; line-height: 1.45 !important; color: #111 !important; }  /* S1: #out prefix out-rides theme #out p (1,0,1); S2: prose floor 10pt, not label band */
-  .rv-watch-label, .rv-tag { color: #555 !important; }
-  .rv-answers { break-inside: avoid; border: .75pt solid #999; background: none !important; }
-  #out .rv-ans-lines { color: #444 !important; font-size: 8pt !important; line-height: 1.5 !important; }   /* meta band */
-  .rv-ans-lines { padding-left: 1.1rem; }
-  .rv-foot { columns: 1; column-span: all; }
-  review-sheet + .topic h2 { break-before: auto; }   /* S5: one page break between review and first topic on every engine */
+  #out .rv-what { font-size: 10pt !important; line-height: 1.5 !important; color: #111 !important; text-align: justify; hyphens: auto; margin-bottom: 1.5mm; }
+  #out .rv-watch { font-size: 9.5pt !important; line-height: 1.45 !important; color: #333 !important; margin-bottom: 1.5mm; }
+  .rv-example { border-left: 1.5pt solid #999; padding-left: 2.5mm; margin-left: 1mm; break-inside: avoid; }
+  #out .rv-q { font-size: 10pt !important; line-height: 1.45 !important; color: #111 !important; }
+  #out .rv-steps { margin: 1mm 0; }
+  #out .rv-steps li { font-size: 9.5pt !important; line-height: 1.45 !important; color: #222 !important; }
+  #out .rv-a { font-size: 10pt !important; color: #111 !important; font-weight: 600; margin-top: .5mm; }
+  .rv-watch-label, .rv-tag { font-size: 8.5pt; color: #555 !important; }
+  .rv-answers { break-inside: avoid; border: .75pt solid #999; padding: 2mm 2.5mm; margin-top: 2mm; }
+  #out .rv-ans-lines { color: #444 !important; font-size: 8.5pt !important; line-height: 1.55 !important; padding-left: 4mm; }   /* meta band */
+  .rv-foot { columns: 1; column-span: all; margin-top: 3mm; }
+  #out .rv-foot span { font-size: 8pt !important; color: #555 !important; }
+  review-sheet + .topic h2 { break-before: auto; }   /* one page break between review and first topic, all engines */
 }

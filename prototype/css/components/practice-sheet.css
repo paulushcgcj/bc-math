@@ -1,0 +1,43 @@
+/* css/components/practice-sheet.css — owner spice batch (2026-12-03):
+   A) ★★/★★★ boss stars on question rows, C) CHALLENGE banner + per-page double
+   frame for challenge-only sheets, D) the "how many did you crack?" scoreboard.
+   Print stays ink-only line art (photocopy-proof, no fills) per the ratified doctrine. */
+.chal-banner {
+  display: block;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: .35em;
+  padding: .35rem .75rem;
+  border: 2px solid currentColor;
+  border-radius: .5rem;
+  color: #0e3566;
+  margin-bottom: .25rem;
+}
+.chal-banner[hidden] { display: none; }
+.boss-board {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .75rem;
+  border: 1.5px dashed #0e3566;
+  border-radius: .5rem;
+  padding: .5rem 1rem;
+  font-weight: 600;
+}
+.boss-board[hidden] { display: none; }
+.bb-star { font-size: 1.25rem; line-height: 1; }
+.bb-blank { white-space: nowrap; letter-spacing: .1em; }
+.stars { color: #0e3566; letter-spacing: .1em; }
+body.challenge #sheet { border: 3pt double #2b4c7e; }
+@media print {
+  body.challenge #sheet {
+    border: 3pt double #111 !important;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    padding: 6mm !important;
+    border-radius: 0 !important;
+  }
+  .chal-banner { color: #111 !important; border-color: #111 !important; font-size: 13pt !important; }
+  .boss-board { border-color: #111 !important; color: #111 !important; break-inside: avoid; }
+  .stars { color: #111 !important; font-weight: 700; }
+}

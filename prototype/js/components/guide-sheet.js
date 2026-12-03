@@ -10,7 +10,7 @@ const SECTIONS = [
   ['The graph-paper box', 'It is the working space, not decoration. Encourage writing every step inside it. When you check the work, look at the steps first and the answer last — steps reveal what is understood.'],
   ['Answer key', 'Tick Toggle Answer Key (or open the sheet URL with a=1) and the printed sheet gains worked answers under each question. Use it as a teaching guide: read a step together, then ask for the next one.'],
   ['Printing the same sheet again', 'The sheet ID and the number in the web address after s= are its seed. Same seed = the same sheet, forever. Share the whole web address to send an exact copy to the other parent.'],
-  ['A new sheet', 'Press Generate New Sheet for fresh questions with the same settings, or change grade, topics, difficulty or questions-per-topic first — then generate.'],
+  ['A new sheet', 'Press Generate New Sheet for fresh questions. Changed difficulty or question count since then? Printing still picks those changes up first — same seed, same questions, never a stale sheet.'],
   ['Paper size and review page', 'Letter or A4 changes only the print geometry, never the content. Add Topic Review Page puts a short explanation and a worked example for every topic before the exercises — the forgot-it page.'],
   ['Where the questions come from', 'Topics follow the B.C. Mathematics Curriculum. Each topic line on the sheet names its learning standard and node number, and on screen links to the curriculum page, if you want to see the official wording.'],
   ['A suggested routine', 'Fifteen minutes, three to five questions, let your kid pick which topic runs first. Praise method even when the answer misses — method is what carries to the harder ones.'],

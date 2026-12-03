@@ -11,9 +11,9 @@
 @media print {
   .guide-sheet { columns: 2; column-gap: 8mm; break-before: page; background: none !important; border: none !important; padding: 0 !important; border-radius: 0 !important; }
   .gv-title { columns: 1; column-span: all; font-size: 16pt !important; color: #111 !important; margin-bottom: 2mm; }
-  .gv-block { break-inside: avoid; padding-bottom: 1.5mm; }
+  .gv-block { break-inside: avoid; margin-bottom: 3.5mm; }
   #out .gv-h3 { font-size: 11pt !important; color: #111 !important; }
-  #out .gv-body { font-size: 10pt !important; line-height: 1.45 !important; color: #111 !important; }
+  #out .gv-body { font-size: 10pt !important; line-height: 1.5 !important; color: #111 !important; text-align: justify; hyphens: auto; margin-top: 1mm; }
   .gv-foot { columns: 1; column-span: all; margin-top: 2mm; }
   #out .gv-foot span { font-size: 8pt !important; color: #555 !important; }
 }

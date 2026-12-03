@@ -30,4 +30,9 @@ topic-section .topic-ref a {
     color: #555 !important;
     font-size: 9pt !important;
   }
+
+  /* owner blank-page fix 2026-12-03: the trailing footer band must never stand
+     alone on a final page — it is bound to the last question block */
+  .topic-foot { break-before: avoid; }
+  #out > :last-child { margin-bottom: 0 !important; }
 }

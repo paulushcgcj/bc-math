@@ -117,6 +117,8 @@ function syncBadges(totalQuestions, totalMarks) {
 function syncChrome() {
   document.body.classList.toggle('no-header', !state.header);
   document.body.classList.toggle('key', state.answers);
+  document.body.classList.toggle('challenge', state.difficulty === 3);   // spice C: frame hook for challenge-only sheets
+  if (els.sheet) els.sheet.challenge = state.difficulty === 3;           // banner is chrome: lives in syncChrome, paints on mode AND difficulty change
   if (els.paperOptions) els.paperOptions.values = { header: state.header, grid: state.grid, answers: state.answers, review: state.review === true, guide: state.guide === true };  // silent paint (purity)
 }
 
@@ -141,7 +143,7 @@ function generate() {
   });
   const multi = new Set(keys.map((k) => k.split(':')[0])).size > 1;
   const sections = [];
-  let n = 0, marks = 0;
+  let n = 0, marks = 0, bosses = 0;
   for (const key of keys) {
     const info = resolveTopic(key);
     if (!info) continue;
@@ -158,7 +160,8 @@ function generate() {
       seen.add(out.q);
       i++;
       n++;
-      questions.push({ n, text: out.q, marks: out.marks, steps: out.s, answer: out.a, grid: state.grid, keyMode: state.answers });
+      questions.push({ n, text: out.q, marks: out.marks, steps: out.s, answer: out.a, grid: state.grid, keyMode: state.answers, tier: state.difficulty === 0 ? d : 0 });   // spice A: stars only in MIXED mode (challenge sheets wear the frame instead)
+      if (d === 3) bosses++;   // spice D tally at the source of truth
       marks += out.marks;
     }
     if (questions.length) {
@@ -201,6 +204,7 @@ function generate() {
   }
   els.out.replaceChildren(...sections);
   if (els.sheet) els.sheet.mode = state.answers ? 'key' : 'student';  // WC-3a: mode is component state; sheet-band.css owns the rules
+  if (els.sheet) els.sheet.setBossBoard(state.difficulty === 0 ? bosses : 0);   // data-side (generate)
   if (!sections.length) els.out.innerHTML = '<p class="text-on-surface-variant">Pick at least one topic, then press Generate New Sheet.</p>';
   // WC-2: each <topic-section> already hydrated its question-blocks synchronously (H5);
   // one shared KaTeX pass over the live tree follows in the same tick.
@@ -214,19 +218,21 @@ function syncUrl(){const p=new URLSearchParams();p.set('s',String(state.seed));p
 /* ===== wiring ===== */
 function bindRail() {
   els.countStepper.addEventListener('change', (e) => { state.count = e.detail.value; });  // deferred regen (AM-1)
-  els.diffSeg.addEventListener('change', (e) => { state.difficulty = e.detail.value; syncBadges(null, null); });  // deferred regen (AM-1): chrome only
+  els.diffSeg.addEventListener('change', (e) => { state.difficulty = e.detail.value; syncChrome(); syncBadges(null, null); });   // chrome includes challenge frame+banner (spice fix)  // deferred regen (AM-1): chrome only
   els.paperOptions.addEventListener('options-change', (e) => {   // per-option regen policy stays in the controller (AM-1)
     const v = e.detail;
+    // ALL diffs computed BEFORE any state mutation (guide insert once used guideChanged
+    // above its const declaration -> TDZ ReferenceError killed every paper-options toggle;
+    // owner-reported 2026-12-03. Runtime click-test in T22 is the permanent net.)
     const gridChanged = v.grid !== state.grid;
     const answersChanged = v.answers !== state.answers;
     const reviewChanged = v.review !== state.review;
-    state.header = v.header; state.grid = v.grid; state.answers = v.answers; state.review = v.review; state.guide = v.guide;
-    if (guideChanged) { syncChrome(); generate(); }
-    if (reviewChanged) { try { localStorage.setItem('mw-review', v.review ? '1' : '0'); } catch (_) {} }   // parent preference = config class
     const guideChanged = v.guide !== state.guide;
+    state.header = v.header; state.grid = v.grid; state.answers = v.answers; state.review = v.review; state.guide = v.guide;
+    if (reviewChanged) { try { localStorage.setItem('mw-review', v.review ? '1' : '0'); } catch (_) {} }   // parent preference = config class
     if (guideChanged) { try { localStorage.setItem('mw-guide', v.guide ? '1' : '0'); } catch (_) {} }
     if (gridChanged) generate();
-    else if (answersChanged || reviewChanged) { syncChrome(); generate(); }
+    else if (answersChanged || reviewChanged || guideChanged) { syncChrome(); generate(); }   // guide is a content change too (trigger restored — TDZ rewrite had dropped it)
     else syncChrome();
   });
   els.gradeRails.addEventListener('grade-change', (e) => {
@@ -258,7 +264,7 @@ function bindRail() {
     document.addEventListener('click', (e) => { if (!e.composedPath().includes(hb) && hb.getAttribute('aria-expanded') === 'true') close(); });
     hb.addEventListener('blur', () => setTimeout(() => { if (!hb.matches(':hover')) close(); }, 150));   // hover-intent grace so the tip is readable
   }
-  const doPrint = () => { if (!els.out.children.length) generate(); window.print(); };
+  const doPrint = () => { generate(); window.print(); };   // owner fix 2026-12-03: Print commits pending rail settings (count/difficulty) with the SAME seed — deterministic, idempotent when nothing changed, and never prints a stale sheet
   els.sheetActions.addEventListener('print-request', doPrint);
   $id('load-data-btn').addEventListener('click', () => els.file.click());
   els.file.addEventListener('change', (e) => {

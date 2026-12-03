@@ -78,7 +78,7 @@ not app rules.
 | answers (options-change) | `syncChrome()` + `generate()` | **yes** |
 | seed (seed-change) | `state.seed` + `generate()` — typing/rolling a seed IS an identity commit (§17.1 AM-1 exception) | **yes** |
 | generate (generate-request) | reseed `rollSeed()` (1–999999, shared) + `generate()`, field synced | **yes** |
-| print (print-request) | `generate()` if `#out` empty, then `window.print()` | only if empty |
+| print (print-request) | `generate()` UNCONDITIONALLY then `window.print()` — commits pending rail settings with the same seed (owner fix 2026-12-03; deterministic: same settings ⇒ identical sheet) | yes (same seed) |
 | file load (input#file change) | reload catalogs, reset grades/topics, retitles, `generate()` — file-load replaces the selectable universe | **yes** |
 | grade-change / topic-toggle / All / None | `refreshTopics()` (row repaint) only | no |
 

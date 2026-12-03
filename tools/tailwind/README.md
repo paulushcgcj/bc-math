@@ -15,3 +15,5 @@ template strings, scanner-visible). Custom non-Tailwind classes (qa, sol, marks,
 no-print, fr, gt...) live in math.css by design — out of this tool's scope. @property: absent
 (v3), shadow-DOM re-entry remains deferred (print choreography + outside-in theme are the
 standing grounds, see plan 02 D1).
+
+Gate: `tests/t24-artifact-coverage.node.test.mjs` asserts every utility class referenced by index.html/app/component sources exists in the committed artifact — forgetting this rebuild used to ship silent layout bugs (toggletip incident, 2026-12-03).

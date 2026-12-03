@@ -11,7 +11,7 @@
    4. Every subprocess has a timeout (120s); temp dirs are cleaned here and
       in test files' after() hooks. */
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync, rmSync, statSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -275,4 +275,20 @@ export function pdfText(pdfPath) {
   spawnSync('pdftotext', ['-layout', pdfPath, out], { timeout: SUBPROCESS_TIMEOUT_MS });
   if (!existsSync(out)) throw new Error(`pdfText: pdftotext produced nothing for ${pdfPath}`);
   return readFileSync(out, 'utf8');
+}
+
+/** Runtime-click probe: writes a temp copy of index.html in the served dir with the
+ *  given in-page script appended, dumps it, ALWAYS cleans up. Needed because source
+ *  regexes cannot see handler-time errors (the TDZ incident, 2026-12-03). */
+export function dumpDomWithClicks(query, script) {
+  const proto = path.join(TESTS_DIR, '..', 'prototype');
+  const tmpName = `__probe-${process.pid}.html`;
+  const tmpPath = path.join(proto, tmpName);
+  const base = readFileSync(path.join(proto, 'index.html'), 'utf8');
+  try {
+    writeFileSync(tmpPath, base.replace('</body>', `<script>${script}</script></body>`));
+    return runChrome(['--virtual-time-budget=25000', '--dump-dom', `${BASE}${tmpName}?${query}`]).stdout;
+  } finally {
+    try { rmSync(tmpPath, { force: true }); } catch (e) {}
+  }
 }
