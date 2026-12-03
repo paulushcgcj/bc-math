@@ -246,12 +246,20 @@ function boot() {
   else els.countStepper.value = state.count;                             // URL-wins; programmatic set never persists
   if (query.get('d') === null) state.difficulty = els.diffSeg.value;   // storage-wins (component hydrated itself)
   els.diffSeg.value = state.difficulty;                                 // URL-wins / normalize; programmatic set never persists
-  state.selectedTopics = new Set(allTopicKeys());
+  paintGrades();   // C: grade first (registry select), THEN grade-scoped topic defaults
+  state.selectedTopics = new Set(allTopicKeys().filter((k) => state.selectedGrades.has(k.split(':')[0])));
   if (query.get('topics')) {
     state.selectedTopics = new Set(query.get('topics').split(',').map((s) => s.trim()));
+    // C integration fix: TOPICS IMPLY GRADES. A deep link's topic list overrides the
+    // single-select default, else the selected grade filters cross-grade links to zero
+    // (regression caught by gate: 29pp pinned link printed 1 page).
+    const gs = [...new Set([...state.selectedTopics].map((k) => k.split(':')[0]))];
+    if (gs.length) {
+      state.selectedGrades = new Set(gs);
+      if (els.gradeRails) els.gradeRails.value = gs.sort((x, y) => (+x || 99) - (+y || 99))[0];  // anchor the select to a present grade (silent paint)
+    }
   }
 
-  paintGrades();
   refreshTopics();
   bindRail();
   if (query.get('p') === null) state.paper = els.paperSize.value;   // storage ladder

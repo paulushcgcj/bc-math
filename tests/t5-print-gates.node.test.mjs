@@ -8,8 +8,8 @@ import { makeTempDir, cleanDir, printToPdf, pdfPages, firstPageMeanLuminance } f
 const scratch = makeTempDir('math-t5-');
 after(() => cleanDir(scratch));
 
-test('T5 full-curriculum sheet (s=123456 n=5, all topics) prints exactly 29 pages', () => {
-  const pdf = printToPdf('s=123456&n=5', path.join(scratch, 'all-topics.pdf'));
+test('T5 G8 full corpus (s=123456 n=5, topics pinned) prints exactly 29 pages', () => {
+  const pdf = printToPdf('s=123456&n=5&topics=8:sq,8:rt,8:fr,8:oo,8:ra,8:pc,8:fl,8:ex,8:eqn,8:lin,8:py,8:sv,8:pb,8:st', path.join(scratch, 'all-topics.pdf'));
   assert.equal(pdfPages(pdf), 29);
 });
 
