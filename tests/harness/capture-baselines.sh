@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
-# Baseline capture, run at a FREEZE commit only (then record the sha in baselines/git-sha.txt).
+# Baseline capture, run at a FREEZE commit only. After committing, pin the freeze:
+#   git -C <repo> rev-parse --short HEAD > baselines/git-sha.txt && git add baselines/git-sha.txt && git commit --amend --no-edit
+# NOTE: URLs hit the DEFAULT corpus (registry-first grade, currently G7 => 26pp);
+# the G8 29pp gate lives in T5 with explicitly pinned topics — different corpora, on purpose.
 # Usage: capture-baselines.sh [base-url]   (default http://localhost:8008/math/prototype/)
 # Browser: $CHROME_BIN, default chromium — snap chromium writes only $HOME-visible dirs, and
 # the baselines/ lane below is repo-relative, so outputs never touch the private /tmp.
