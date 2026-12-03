@@ -1,0 +1,5 @@
+
+# KaTeX is vendored ON PURPOSE (zero-CDN posture) — the blanket dist/
+# ignore above must not swallow it; this negation keeps the promise self-consistent.
+!prototype/vendor/**/dist/
+!prototype/vendor/**/dist/**
