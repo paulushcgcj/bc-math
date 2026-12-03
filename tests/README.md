@@ -26,3 +26,6 @@ The bash/python gate scripts now live in this repo at `./harness` (plan-folder o
 - `harness/capture-baselines.sh [base-url]` — re-captures `harness/baselines/*.png` + PDF page counts at a freeze; prototype source resolves repo-relative.
 - `harness/baselines/` — light/dark 1600×1500 pixel baselines + provenance README (plan companions: page-counts/git-sha stay in the plan folder; T5 pins 29/4 here).
 Usage examples and the T1–T14 contract list: `../docs/ARCHITECTURE.md` §6. Snap-chromium output lane rule: write only to $HOME-visible dirs (the repo path qualifies), never /tmp.
+
+## :hover verification
+Dark hover mirrors are guarded at source level (T19 asserts the §5 rules exist in BOTH blocks with identical values) and the mirror MECHANISM is pixel-proven by the M1 dropdown fix. A live CDP cascade probe exists at `tools/curriculum/hover-probe.mjs` (EXPERIMENTAL — snap chromium returns empty matched-CSS lists; run it on a desktop browser to upgrade the guarantee from cascade-read to screenshot-read).
