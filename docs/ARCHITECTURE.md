@@ -125,7 +125,7 @@ Load order in index.html: `tailwind.css → theme.css → print.css → componen
 | File | Owns | Notes |
 |---|---|---|
 | `prototype/tailwind.css` | compiled utilities (AM-8) | committed artifact of v3.4.17 CLI build; rebuild `tools/tailwind/build.sh` → copy per `tools/tailwind/README.md`; theme source of truth `prototype/js/tw-config.js` is **build-time only** — the page never loads it |
-| `prototype/css/theme.css` | cross-cutting: §1 font fallbacks, §1b CE display registry, §2 KaTeX tuning, §3 chips/`.sr-check`/`.thm`, §4/§4b focus + coarse-pointer hit targets, §5 dark overrides, §8 px→rem resize patch | §5 exists in TWO mirrored blocks (system-guard + explicit-guard, 34/34 rule twins) because no matchMedia exists — `auto` resolves in CSS; dark stays global BY DESIGN (one-accent rule reaches many components) |
+| `prototype/css/theme.css` | cross-cutting: §1 font fallbacks, §1b CE display registry, §2 KaTeX tuning, §3 chips/`.sr-check`/`.thm`, §4/§4b focus + coarse-pointer hit targets, §5 dark overrides, §8 ✅ done 2026-12-03 — §8 armor deleted with it resize patch | §5 exists in TWO mirrored blocks (system-guard + explicit-guard, 34/34 rule twins) because no matchMedia exists — `auto` resolves in CSS; dark stays global BY DESIGN (one-accent rule reaches many components) |
 | `prototype/css/print.css` | document-level print choreography ONLY: `@page` Letter default, chrome kill (`.no-print`), structural flattening chains (`main section.flex-1`, `#sheet>div:last-child`), `body.key` plumbing, always-light forcing | a component's own print rules belong in `css/components/` (AM-9 rule) |
 | `prototype/css/components/sheet-band.css` | `<practice-sheet>` band modes | precedent for §2.2; file-linked, not JS-injected (deterministic order, no fetch) — the WC-2-era injector is retired |
 | `prototype/css/components/attribution.css` | `#idfoot` text-only attribution band | zero-mark print policy (matrix branch 4, owner 2026-12-01): footer carries `.no-print`; artwork archived, do not re-serve |
@@ -208,8 +208,8 @@ and record the sha in `baselines/`.
 | Item | Status | Effect when done / notes |
 |---|---|---|
 | favicon / OG tags / `<noscript>` | deferred | head metadata is minimal by design (index.html head) | — DONE 2026-12-01 (icons/, navy sigma tile; OG + noscript still open)
-| KaTeX vendoring for offline | deferred | KaTeX 0.19.1 is CDN today; `TEX()` HTML fallbacks (`fr/pw/rt`) keep sheets readable when it fails |
-| px→rem type tokens | deferred | move `tw-config.js` fontSize tokens to rem → deletes theme.css §8 (the WCAG 1.4.4 resize patch; AM-9 correction: it is NOT "cascade armor") |
+| ✅ vendored woff2-only 2026-12-03 (vendor/katex/, zero CDN refs) | deferred | KaTeX 0.19.1 is CDN today; `TEX()` HTML fallbacks (`fr/pw/rt`) keep sheets readable when it fails |
+| ✅ done 2026-12-03 — §8 armor deleted with it type tokens | deferred | move `tw-config.js` fontSize tokens to rem → deletes theme.css §8 (the WCAG 1.4.4 resize patch; AM-9 correction: it is NOT "cascade armor") |
 | A4 design QA | in flight | `<paper-size>` ships the `@page` size+margins control (per-format gutters landed `97a2504`: A4 15mm side, 180mm writing measure invariant); remaining A4 typography review tracked by design-specialist (`90-evidence/a4-print-qa.md` lane) |
 | A11y pass | queued | residual AAA advisories from the 2026-12-01 gate (PLAN §15 backlog list) |
 | suite re-gating | parked | restore freeze-gate duty when the chrome-158 wedge resolves; self-check recipe in `tests/README.md` §Browser binary |
