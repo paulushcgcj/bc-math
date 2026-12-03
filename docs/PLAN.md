@@ -373,3 +373,12 @@ S-A: item 5 (deletions; header re-baseline) → S-B: items 1+2 (<seed-input> + s
 S-E: item 4 (dropdown topics) → S-F: item 3 (references; needs CONTENT-ENGINE Layer 1
 codes; re-baseline intentional). Items 6/4 could merge into a "rail consolidation" slice
 if the day allows; keep commits separate regardless.
+
+## 18. S-G — Topic Review Page + content library (owner idea 2026-12-03, specced)
+Full spec: plan folder 06-review-content-spec.md. Gist: r=1 checkbox in paper-options adds a
+printed review page BEFORE exercises (what it is / worked example / try-one per selected topic).
+Content lives ONCE at `clients/math/content/review/{CODE}.json`, keyed by LS codes (registry
+join already exists), consumed by the app AND rendered into the MATH docs; examples/figures
+100% ours; concepts-not-copies doctrine extends decision B; T18 guards drift.
+Order: G7 review content → S-G UI slice → G8 content → docs render. Pending on the in-flight
+G7 math goldfish landing first.
