@@ -9,3 +9,12 @@ test('T19 noscript fallback present and honest', async () => {
   assert.match(html, /<noscript>[\s\S]*needs JavaScript[\s\S]*<\/noscript>/);
   assert.ok(html.indexOf('<noscript>') > html.indexOf('<body'), 'early in body, before app chrome');
 });
+
+test('T19 KaTeX fully vendored — zero CDN references, fonts woff2-only', async () => {
+  const html = await fetchText('index.html');
+  assert.ok(!html.includes('cdn.jsdelivr.net'), 'no jsDelivr links remain');
+  assert.ok(html.includes('vendor/katex/dist/katex.min.css') && html.includes('vendor/katex/dist/katex.min.js') && html.includes('vendor/katex/dist/contrib/auto-render.min.js'));
+  const css = await fetchText('vendor/katex/dist/katex.min.css');
+  assert.ok(!/\.(woff|ttf)\)/.test(css), 'legacy font srcs stripped (no 404 chase)');
+  assert.ok((css.match(/\.woff2/g) || []).length >= 20, 'woff2 manifest intact');
+});
