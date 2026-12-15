@@ -16,10 +16,12 @@ kubectl apply -f deploy/kubernetes/{deployment,service,ingress}.yaml
 
 The Ingress serves the app at **http://math.local**. Make the name resolve:
 
-- Pi-hole / local DNS: add `math.local → <ingress-controller IP>`
-- or per-machine `/etc/hosts`: `192.168.x.x  math.local`
+- Pi-hole / local DNS: add `math.local → 10.0.0.100` (any k3s node IP — Traefik
+  LoadBalancer addresses are announced on all nodes)
+- or per-machine `/etc/hosts`: `10.0.0.100  math.local`
 
-If your cluster's IngressClass isn't `nginx`, edit `ingress.yaml`.
+The IngressClass targets k3s' bundled **Traefik**; on a cluster with a different
+default, edit `ingress.yaml`.
 
 ## Private GHCR package?
 

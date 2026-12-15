@@ -30,10 +30,10 @@ spec:
       containers:
         - name: bc-math
           image: ghcr.io/paulushcgcj/bc-math:latest
-          imagePullPolicy: IfNotPresent
+          imagePullPolicy: Always        # :latest tag; always re-resolve on restart
           ports:
             - name: http
-              containerPort: 80
+              containerPort: 8080        # nginx-unprivileged: non-root on 8080
           resources:
             requests:
               cpu: 25m
@@ -54,6 +54,8 @@ spec:
             initialDelaySeconds: 10
             periodSeconds: 20
           securityContext:
+            runAsNonRoot: true
+            runAsUser: 101          # nginx user in nginxinc/nginx-unprivileged
             allowPrivilegeEscalation: false
             capabilities:
               drop: ["ALL"]

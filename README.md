@@ -62,7 +62,7 @@ python3 -m http.server 8010          # from the repo root — any static server 
 Or run the container:
 
 ```bash
-docker run -p 8080:80 ghcr.io/paulushcgcj/bc-math:latest
+docker run -p 8080:8080 ghcr.io/paulushcgcj/bc-math:latest
 # → http://localhost:8080/
 ```
 

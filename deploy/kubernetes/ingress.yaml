@@ -9,7 +9,7 @@ metadata:
   labels:
     app.kubernetes.io/name: bc-math
 spec:
-  ingressClassName: nginx          # adjust if your cluster's class differs
+  ingressClassName: traefik        # k3s default IngressClass; switch to nginx on other clusters
   rules:
     - host: math.local
       http:
