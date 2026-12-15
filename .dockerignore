@@ -1,0 +1,3 @@
+# The image only needs the app itself — keep the build context small.
+*
+!prototype
