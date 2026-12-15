@@ -1,0 +1,16 @@
+# Cluster-internal service in front of the bc-math pods.
+apiVersion: v1
+kind: Service
+metadata:
+  name: bc-math
+  namespace: bc-math
+  labels:
+    app.kubernetes.io/name: bc-math
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: bc-math
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

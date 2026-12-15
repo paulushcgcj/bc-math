@@ -1,0 +1,26 @@
+# Exposes the app at http://math.local
+# No TLS / no secrets: for plain-HTTP local use. If you later add TLS, create the
+# certificate secret on the cluster yourself (e.g. cert-manager) — do not commit it.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: bc-math
+  namespace: bc-math
+  labels:
+    app.kubernetes.io/name: bc-math
+spec:
+  ingressClassName: nginx          # adjust if your cluster's class differs
+  rules:
+    - host: math.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: bc-math
+                port:
+                  name: http
+  # tls:                           # optional, only with a cluster-managed cert secret
+  #   - hosts: [math.local]
+  #     secretName: math-local-tls # create manually; never commit secret values

@@ -1,0 +1,7 @@
+# Namespace for the BC Math Studio deployment.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: bc-math
+  labels:
+    app.kubernetes.io/name: bc-math
