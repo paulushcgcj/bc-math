@@ -1,0 +1,38 @@
+name: Pages
+
+# Publishes the static app (prototype/) to GitHub Pages.
+# Repo Settings → Pages must be set to "GitHub Actions" as the source
+# (done once via `gh api ... -f build_type=workflow`).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write      # deploy to Pages
+  id-token: write   # verification token for the deployment
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Upload Pages artifact (the app lives at the artifact root)
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: prototype
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
