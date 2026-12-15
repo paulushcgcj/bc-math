@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="p-title p-desc">
+  <title id="p-title">Content pipeline: from the published B.C. curriculum to a printed worksheet</title>
+  <desc id="p-desc">Four stages: curriculum harvest into a machine-readable standards map; authored template families; deterministic seeding from the URL; printed paper with answer key and review pages.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#694400"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="300" rx="22" fill="#FBF9F6"/>
+  <rect x="0.5" y="0.5" width="1199" height="299" rx="21.5" fill="none" stroke="#C3C6D0" stroke-opacity="0.6"/>
+
+  <text x="56" y="52" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' font-size="17" letter-spacing="3" fill="#4B2F00">HOW IT WORKS — THE CONTENT ENGINE</text>
+
+  <g font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif'>
+    <!-- stage 1 -->
+    <g transform="translate(56 84)">
+      <rect width="240" height="150" rx="12" fill="#FFFFFF" stroke="#0E3566" stroke-opacity="0.4"/>
+      <rect width="240" height="38" rx="12" fill="#0E3566"/>
+      <rect y="26" width="240" height="12" fill="#0E3566"/>
+      <text x="18" y="26" font-size="19" font-weight="700" fill="#FFFFFF">1 · Harvest</text>
+      <text x="18" y="66" font-size="18" fill="#1B1C1A">curriculum.gov.bc.ca</text>
+      <text x="18" y="92" font-size="18" fill="#43474F">structure.json —</text>
+      <text x="18" y="116" font-size="18" fill="#43474F">139 standards ·</text>
+      <text x="18" y="140" font-size="18" fill="#43474F">50 big ideas</text>
+    </g>
+    <line x1="304" y1="159" x2="336" y2="159" stroke="#694400" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+    <!-- stage 2 -->
+    <g transform="translate(344 84)">
+      <rect width="240" height="150" rx="12" fill="#FFFFFF" stroke="#0E3566" stroke-opacity="0.4"/>
+      <rect width="240" height="38" rx="12" fill="#0E3566"/>
+      <rect y="26" width="240" height="12" fill="#0E3566"/>
+      <text x="18" y="26" font-size="19" font-weight="700" fill="#FFFFFF">2 · Author</text>
+      <text x="18" y="66" font-size="18" fill="#1B1C1A">146 template families</text>
+      <text x="18" y="92" font-size="18" fill="#43474F">answers computed</text>
+      <text x="18" y="116" font-size="18" fill="#43474F">from rolled vars —</text>
+      <text x="18" y="140" font-size="18" fill="#43474F">correct by construction</text>
+    </g>
+    <line x1="592" y1="159" x2="624" y2="159" stroke="#694400" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+    <!-- stage 3 -->
+    <g transform="translate(632 84)">
+      <rect width="240" height="150" rx="12" fill="#FFFFFF" stroke="#0E3566" stroke-opacity="0.4"/>
+      <rect width="240" height="38" rx="12" fill="#0E3566"/>
+      <rect y="26" width="240" height="12" fill="#0E3566"/>
+      <text x="18" y="26" font-size="19" font-weight="700" fill="#FFFFFF">3 · Seed</text>
+      <text x="18" y="66" font-size="18" fill="#1B1C1A">every setting lives</text>
+      <text x="18" y="92" font-size="18" fill="#43474F">in the URL; the seed</text>
+      <text x="18" y="116" font-size="18" fill="#43474F">rolls a deterministic</text>
+      <text x="18" y="140" font-size="18" fill="#43474F">fresh-but-repeatable sheet</text>
+    </g>
+    <line x1="880" y1="159" x2="912" y2="159" stroke="#694400" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+    <!-- stage 4 -->
+    <g transform="translate(920 84)">
+      <rect width="224" height="150" rx="12" fill="#FFFFFF" stroke="#694400"/>
+      <rect width="224" height="38" rx="12" fill="#694400"/>
+      <rect y="26" width="224" height="12" fill="#694400"/>
+      <text x="18" y="26" font-size="19" font-weight="700" fill="#FFFFFF">4 · Print</text>
+      <text x="18" y="66" font-size="18" fill="#1B1C1A">Letter / A4 paper</text>
+      <text x="18" y="92" font-size="18" fill="#43474F">questions + answer</text>
+      <text x="18" y="116" font-size="18" fill="#43474F">key + topic reviews</text>
+      <text x="18" y="140" font-size="18" fill="#43474F">+ parent guide</text>
+    </g>
+  </g>
+
+  <text x="56" y="272" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif' font-size="18" fill="#43474F">Topics carry learning-standard node ids as provenance — no verbatim provincial text ships (automated audit T18).</text>
+</svg>
